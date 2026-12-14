@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en" data-page="dealer_signup">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="same-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create your dealer account — MiracleCoat</title>
+<meta name="description" content="MiracleCoat dealer sign-up">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;800&family=Noto+Sans+KR:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═════ Dealer Sign-up (V223) ═════
+   · 구성·문구·단계: 첨부 영상(3단계: Email → About you → Your shop → Application received)을 따름
+   · 색·글꼴·입력칸·버튼은 Dealer Login 페이지와 동일한 토큰 사용 */
+:root{
+  --ink:#0a0a0b; --paper:#f2f1ee; --card:#fcfcfb; --line:rgba(10,10,11,.16);
+  --mute:rgba(10,10,11,.62); --brand:#60E0E1; --brand-deep:#0f7f80;
+  --err:#b3261e; --warn-bg:#fcefcf; --ok-bg:#dff5ec; --ok-fg:#0d5a3f;
+  --f:'Inter Tight','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100svh}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand-deep);outline-offset:3px;border-radius:3px}
+.wrap{width:min(680px,100%);margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,24px) 64px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(10,10,11,.68)}
+h1{margin:8px 0 6px;font-weight:600;font-size:clamp(30px,5.2vw,44px);line-height:1.08;letter-spacing:-.025em}
+.lede{font-size:15.5px;color:rgba(10,10,11,.7);font-weight:300}
+
+/* 단계 표시 */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 18px}
+.stp{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:6px;text-align:left;cursor:default;transition:border-color .2s,background .2s}
+.stp .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12.5px;font-weight:600;background:#e6e5e0;color:rgba(10,10,11,.7);transition:background .25s,color .25s}
+.stp small{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+.stp b{display:block;font-weight:600;font-size:14.5px;line-height:1.25}
+.stp[aria-current=step]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.stp[aria-current=step] .n{background:var(--ink);color:#fff}
+.stp.done .n{background:var(--brand-deep);color:#fff;font-size:0}
+.stp.done .n::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-2px);display:block}
+.stp.done{cursor:pointer}
+.stp.done:hover{border-color:rgba(10,10,11,.45)}
+
+/* 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,4.4vw,44px)}
+.panel{display:none}
+.panel.on{display:block;animation:pin .3s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.on{animation:none}}
+.panel h2{font-weight:600;font-size:22px;letter-spacing:-.01em}
+.sub{margin-top:6px;font-size:13.5px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:22px}
+.span2{grid-column:1/-1}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.fld label i{color:#a01810;font-style:normal;margin-left:2px}
+.ctl{position:relative;display:flex;gap:10px}
+.ctl .box{flex:1;min-width:0}
+input[type=text],input[type=email],input[type=password],input[type=tel],select{width:100%;height:46px;padding:0 14px;border:1px solid rgba(10,10,11,.45);border-radius:5px;background:#fff;font-size:15px;transition:border-color .15s,box-shadow .15s}
+select{appearance:auto;padding:0 10px}
+input::placeholder{color:rgba(10,10,11,.38)}
+input:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(96,224,225,.45)}
+.bad input,.bad select{border-color:var(--err)}
+.bad input:focus,.bad select:focus{box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+.ferr{margin-top:6px;font-size:12.5px;color:var(--err)}
+.ferr:empty{display:none}
+.hint{margin-top:6px;font-size:12.5px;color:var(--mute)}
+.hint.ok{color:var(--ok-fg)}
+.chip{display:none;align-items:center;gap:6px;height:46px;padding:0 14px;border-radius:999px;background:#d9f4f4;color:#0d5a5a;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.on{display:inline-flex}
+/* 국가 다중 선택 (Step 3 · Countries of Operation) */
+.cty-d{margin:-2px 0 8px}
+.cty{position:relative}
+.cty-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;max-height:min(300px,45svh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid rgba(10,10,11,.45);border-radius:6px;box-shadow:0 14px 34px rgba(10,10,11,.16);padding:4px}
+.cty-list[hidden]{display:none}
+.cty-o{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:4px;font-size:15px;cursor:pointer;scroll-margin:4px}
+.cty-o:hover,.cty-o.act{background:#eef9f9}
+.cty-o.act{box-shadow:0 0 0 2px var(--brand-deep) inset}
+.cty-o .fl{flex:none;width:24px;text-align:center;font-size:19px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.cty-o .nm{flex:1;min-width:0}
+.cty-o .ck{flex:none;font-size:12px;font-weight:600;color:var(--brand-deep);display:none}
+.cty-o.sel{cursor:default;color:rgba(10,10,11,.5)}
+.cty-o.sel .ck{display:inline}
+.cty-o.sel:hover{background:transparent}
+.cty-none{padding:14px 12px;font-size:14px;color:var(--mute)}
+.cty-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cty-tags:empty{display:none}
+.cty-t{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 6px 4px 12px;border-radius:999px;background:#d9f4f4;color:#0d5a5a;font-size:13.5px;font-weight:600;max-width:100%}
+.cty-t .fl{font-size:16px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.cty-t .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cty-t button{flex:none;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(13,90,90,.12);color:#0d5a5a;font-size:17px;line-height:1;cursor:pointer;transition:background .15s}
+.cty-t button:hover{background:rgba(13,90,90,.26)}
+.cty-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.cty-list{max-height:min(280px,42svh)}.cty-o{min-height:48px}.cty-t button{width:32px;height:32px}}
+.ah{margin-top:6px}
+.ah .eyebrow{font-size:11.5px}
+.opt{font-weight:400;color:var(--mute);font-size:12px}
+.fld select[hidden],.fld input[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:5px;border:1px solid #111;background:#17181a;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#2c2e31}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.btn.line{background:#fff;color:var(--ink);border-color:rgba(10,10,11,.55)}
+.btn.line:hover{background:#f1f1ef}
+.btn.sm{height:46px}
+.spin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.actions .end{margin-left:auto}
+.chk{display:flex;align-items:center;gap:10px;font-size:13.5px;margin-top:20px;flex-wrap:wrap}
+.chk input{appearance:none;width:17px;height:17px;border:1px solid rgba(10,10,11,.5);border-radius:3px;background:#fff;display:grid;place-content:center;cursor:pointer;flex:none}
+.chk input:checked{background:var(--brand-deep);border-color:var(--brand-deep)}
+.chk input:checked::after{content:"";width:8px;height:4.5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chk a,.lnk{text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.chk.bad .ferr{flex-basis:100%;margin:0 0 0 27px}
+.have{margin-top:18px;font-size:14px}
+.have a{font-weight:600}
+.mock{margin-top:14px;font-size:12px;color:var(--mute)}
+
+/* 완료 화면 */
+.done-wrap{text-align:center;padding:8px 0 4px}
+.okmark{width:46px;height:46px;border-radius:50%;background:#d9f4f4;color:var(--brand-deep);display:grid;place-items:center;margin:0 auto 14px;font-size:22px}
+.done-wrap h2{font-size:26px}
+.done-wrap p.t{margin:10px auto 0;max-width:430px;font-size:14.5px;color:rgba(10,10,11,.74)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 18px;text-align:left}
+.tl div{padding:11px 13px;border-radius:5px;background:#efeeea;font-size:13px;line-height:1.35;border:1px solid transparent}
+.tl div b{display:block;font-size:11px;letter-spacing:.06em;margin-bottom:3px}
+.tl .d b{color:var(--brand-deep)}
+.tl .n{border-color:var(--brand);background:#eef6f5}
+.tl .n b{color:#8a5b00}
+.tl .x b{color:rgba(10,10,11,.65)}
+.wait{font-size:13px;color:var(--mute);margin-bottom:14px}
+.done-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:#17181a;color:#fff;padding:11px 16px;border-radius:8px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,460px);text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .steps{gap:6px}
+  .stp{flex-direction:column;align-items:flex-start;gap:8px;padding:11px 12px}
+  .stp b{font-size:13px}
+  .grid{grid-template-columns:1fr}
+  .grid .half{grid-column:auto}
+  .grid3{grid-template-columns:1fr 1fr}
+  .ctl{flex-wrap:wrap}
+  .ctl .btn{flex:none}
+  .tl{grid-template-columns:1fr}
+  .actions .btn{flex:1}
+}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+@media (min-width:641px){.grid3{grid-column:1/-1;grid-template-columns:1.1fr .9fr .9fr;gap:20px}}
+@media (max-width:640px){.grid3{grid-column:1/-1}.grid3 .city{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Become a certified installer</p>
+  <h1>Create your dealer account</h1>
+  <p class="lede">About 3 minutes. We review every shop within 1–2 business days.</p>
+
+  <ol class="steps" id="steps" aria-label="Sign-up steps">
+    <li><button class="stp" type="button" data-s="1" aria-current="step"><span class="n">1</span><span><small>Step 1</small><b>Email</b></span></button></li>
+    <li><button class="stp" type="button" data-s="2"><span class="n">2</span><span><small>Step 2</small><b>About you</b></span></button></li>
+    <li><button class="stp" type="button" data-s="3"><span class="n">3</span><span><small>Step 3</small><b>Your shop</b></span></button></li>
+  </ol>
+
+  <div class="card">
+    <!-- STEP 1 -->
+    <form class="panel on" id="p1" novalidate aria-labelledby="h1a">
+      <h2 id="h1a">Verify your email</h2>
+      <p class="sub">We’ll send a 6-digit code. This is the email you’ll log in with.</p>
+      <div class="grid">
+        <div class="fld span2" id="f-email">
+          <label for="email">Email<i aria-hidden="true">*</i></label>
+          <div class="ctl"><div class="box"><input id="email" maxlength="254" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="jlee@yourshop.com"></div><button class="btn line sm" type="button" id="sendCode">Send code</button></div>
+          <p class="ferr" id="e-email" aria-live="polite"></p>
+        </div>
+        <div class="fld span2" id="f-code">
+          <label for="code">Verification code<i aria-hidden="true">*</i></label>
+          <div class="ctl"><div class="box"><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123 456" disabled></div><span class="chip" id="verified">✓ Verified</span></div>
+          <p class="hint" id="codeHint" aria-live="polite"></p>
+          <p class="ferr" id="e-code" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="mock" id="mock1">No email is sent and nothing is verified. Enter any 6 digits to try the next steps.</p>
+      <div class="actions"><span></span><button class="btn end" type="submit">Continue →</button></div>
+    </form>
+
+    <!-- STEP 2 -->
+    <form class="panel" id="p2" novalidate aria-labelledby="h2a">
+      <h2 id="h2a">About you</h2>
+      <div class="grid">
+        <div class="fld" id="f-first"><label for="first">First name<i aria-hidden="true">*</i></label><input id="first" maxlength="60" type="text" autocomplete="given-name"><p class="ferr" id="e-first" aria-live="polite"></p></div>
+        <div class="fld" id="f-last"><label for="last">Last name<i aria-hidden="true">*</i></label><input id="last" maxlength="60" type="text" autocomplete="family-name"><p class="ferr" id="e-last" aria-live="polite"></p></div>
+        <div class="fld" id="f-pw"><label for="pw">Password<i aria-hidden="true">*</i></label><input id="pw" maxlength="128" type="password" autocomplete="new-password" aria-describedby="pwHint e-pw"><p class="ferr" id="e-pw" aria-live="polite"></p></div>
+        <div class="fld" id="f-pw2"><label for="pw2">Confirm password<i aria-hidden="true">*</i></label><input id="pw2" maxlength="128" type="password" autocomplete="new-password"><p class="ferr" id="e-pw2" aria-live="polite"></p></div>
+        <p class="hint span2" id="pwHint" style="margin-top:-6px">At least 8 characters with a number.</p>
+      </div>
+      <div class="actions"><button class="btn line" type="button" data-back="1">← Back</button><button class="btn end" type="submit">Continue →</button></div>
+    </form>
+
+    <!-- STEP 3 -->
+    <form class="panel" id="p3" novalidate aria-labelledby="h3a">
+      <h2 id="h3a">Your shop</h2>
+      <div class="grid">
+        <div class="fld" id="f-biz"><label for="biz">Business name<i aria-hidden="true">*</i></label><input id="biz" maxlength="120" type="text" autocomplete="organization" placeholder="[Shop name]"><p class="ferr" id="e-biz" aria-live="polite"></p></div>
+        <div class="fld" id="f-phone"><label for="phone">Phone<i aria-hidden="true">*</i></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(512) 555-0142"><p class="ferr" id="e-phone" aria-live="polite"></p></div>
+        <div class="span2 ah"><p class="eyebrow">Business address</p></div>
+        <div class="fld span2" id="f-country"><label for="country">Country<i aria-hidden="true">*</i></label><select id="country" autocomplete="country" aria-describedby="countryD"></select><p class="hint" id="countryD">The country where your shop is located. The fields below change to match it.</p></div>
+        <div class="fld span2" id="f-addr"><label for="addr">Address<i aria-hidden="true">*</i></label><input id="addr" maxlength="120" type="text" autocomplete="address-line1" placeholder="1200 Main St"><p class="ferr" id="e-addr" aria-live="polite"></p></div>
+        <div class="fld span2"><label for="addr2">Address line 2</label><input id="addr2" maxlength="120" type="text" autocomplete="address-line2" placeholder="Suite, unit (optional)"></div>
+        <div class="grid3">
+          <div class="fld city" id="f-city"><label for="city">City<i aria-hidden="true">*</i></label><input id="city" maxlength="80" type="text" autocomplete="address-level2" placeholder="Austin"><p class="ferr" id="e-city" aria-live="polite"></p></div>
+          <div class="fld" id="f-state"><label for="state" id="lblState">State<i aria-hidden="true">*</i></label><select id="state" autocomplete="address-level1"></select><input id="stateTxt" maxlength="80" type="text" autocomplete="address-level1" hidden><p class="ferr" id="e-state" aria-live="polite"></p></div>
+          <div class="fld" id="f-zip"><label for="zip" id="lblZip">ZIP code<i aria-hidden="true">*</i></label><input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="12" placeholder="78701"><p class="ferr" id="e-zip" aria-live="polite"></p></div>
+        </div>
+        <div class="span2 ah"><p class="eyebrow">Where you do business</p></div>
+        <div class="fld span2" id="f-countries">
+          <label for="ctyQ" id="ctyL">Countries of Operation<i aria-hidden="true">*</i></label>
+          <p class="hint cty-d" id="ctyD">Select all countries where your business currently operates or distributes MiracleCoat products.</p>
+          <div class="cty" id="cty">
+            <input id="ctyQ" type="text" role="combobox" aria-expanded="false" aria-controls="ctyList" aria-autocomplete="list" aria-describedby="ctyD e-countries" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search countries">
+            <ul class="cty-list" id="ctyList" role="listbox" aria-multiselectable="true" aria-labelledby="ctyL" hidden></ul>
+          </div>
+          <ul class="cty-tags" id="ctyTags" aria-label="Selected countries"></ul>
+          <p class="ferr" id="e-countries" aria-live="polite"></p>
+          <p class="cty-sr" id="ctySr" role="status" aria-live="polite"></p>
+        </div>
+        <div class="fld" id="f-ig"><label for="ig">Instagram</label><input id="ig" maxlength="31" type="text" autocapitalize="off" spellcheck="false" placeholder="@yourshop (optional)"><p class="ferr" id="e-ig" aria-live="polite"></p></div>
+        <div class="fld"><label for="ref">Referral code</label><input id="ref" maxlength="40" type="text" autocapitalize="characters" placeholder="Optional"><p class="hint">Got one from a MiracleCoat rep? Add it here.</p></div>
+        <div class="fld"><label for="films">Films you’re interested in</label><select id="films"></select></div>
+        <div class="fld"><label for="brands">Brands you use now</label><input id="brands" maxlength="120" type="text" placeholder="Optional"></div>
+      </div>
+      <div class="chk" id="f-terms"><input id="terms" type="checkbox"><label for="terms">I agree to the <a href="V322terms.html" id="lnkTerms" target="_blank" rel="noopener">Terms</a> and <a href="V322privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label><p class="ferr" id="e-terms" aria-live="polite"></p></div>
+      <p class="mock" id="mock3">The application is not sent anywhere and no account is created.</p>
+      <div class="actions"><button class="btn line" type="button" data-back="2">← Back</button><button class="btn end" type="submit" id="submitBtn">Submit application</button></div>
+    </form>
+
+    <!-- 완료 -->
+    <div class="panel" id="p4" aria-live="polite">
+      <div class="done-wrap">
+        <div class="okmark" aria-hidden="true">✓</div>
+        <h2>Application received</h2>
+        <p class="t">Thanks, <span id="dName"></span>. Our team reviews every shop within 1–2 business days. We’ll email <b id="dMail"></b> as soon as you’re approved.</p>
+        <div class="tl"><div class="d"><b>DONE</b>Application sent</div><div class="n"><b>NOW</b>Team review · 1–2 business days</div><div class="x"><b>NEXT</b>Log in and see your tier price</div></div>
+        <p class="wait">While you wait, browse the install guide and spec sheets.</p>
+        <div class="done-act"><a class="btn" href="V322dealer-portal.html" id="guides">Guides &amp; downloads</a><a class="btn line" href="sms:+16263667000">Text us · (626) 366-7000</a></div>
+        <p class="mock" id="mock5" hidden><button type="button" class="btn line" id="toDealer">Preview the dealer area</button><br>Real access starts after your account is approved and you log in.</p>
+        <p class="mock" id="mock4">Nothing was submitted, so no email will be sent.</p>
+      </div>
+    </div>
+  </div>
+  <p class="have">Already have an account? <a href="V322dealer-login.html">Log in</a></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═════ Dealer Sign-up 설정 (V223) ═════
+   이 목업에는 가입 서버·계정 DB·메일 발송이 연결되어 있지 않습니다. 입력 검증과 단계 이동, 완료 화면은 실제로 동작하지만
+   "코드 발송 / 이메일 인증 / 계정 생성 / 안내 메일"은 하지 않습니다. 서버를 연결할 때는 아래 SIGNUP_API 의 세 함수만 바꾸면 됩니다.
+   · sendCode(email)          → Promise<{ok:true}>
+   · verifyCode(email, code)  → Promise<{ok:true}|{ok:false}>
+   · submit(payload)          → Promise<{ok:true}|{ok:false, error}>
+   SIGNUP_CONNECTED = true 로 바꾸면 화면의 "Design mockup" 안내가 사라집니다. */
+var SIGNUP_CONNECTED = false;
+var FILM_OPTIONS = ['Clear PPF', 'Matte PPF', 'Black PPF (Gloss / Satin)', 'Color PPF', 'Windshield film'];   /* 영상에는 기본값 'Clear PPF' 만 보여 선택지는 현재 제품 라인업 기준(확인 필요) */
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  $('#films').innerHTML = FILM_OPTIONS.map(function (f) { return '<option>' + f + '</option>'; }).join('');
+  if (SIGNUP_CONNECTED) ['mock1', 'mock3', 'mock4', 'mock5'].forEach(function (i) { $('#' + i).hidden = true; });
+  $('#toDealer').addEventListener('click', function () {   /* V223 목업: 데모 세션 생성 후 딜러 전용 메인으로 (실제 인증 아님) */
+    try { sessionStorage.setItem('mcDealerSession', JSON.stringify({ demo: 1, role: 'dealer', profile: 'new', name: 'Casey N.', exp: Date.now() + 30 * 60 * 1000 })); } catch (e) {}
+    location.href = 'V322dealer-home.html';
+  });
+
+  var API = {
+    sendCode: function (e) { return new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 500); }); },
+    verifyCode: function (e, c) { return new Promise(function (r) { setTimeout(function () { r({ ok: SIGNUP_CONNECTED ? false : /^\d{6}$/.test(c.replace(/\s/g, '')) }); }, 350); }); },
+    submit: function (p) { return new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 700); }); }
+  };
+
+  var toastEl = $('#toast'), tt;
+  function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 3200); }
+  function err(id, msg) { var f = $('#f-' + id), e = $('#e-' + id); if (!f || !e) return !msg; f.classList.toggle('bad', !!msg); e.textContent = msg || ''; return !msg; }
+  $$('input,select').forEach(function (i) { i.addEventListener('input', function () { var f = i.closest('.fld,.chk'); if (f) { f.classList.remove('bad'); var e = f.querySelector('.ferr'); if (e) e.textContent = ''; } }); });
+  function busy(b, on, label) { b.disabled = on; b.innerHTML = on ? '<span class="spin" aria-hidden="true"></span>' : ''; b.appendChild(document.createTextNode(label)); }
+
+  /* ─ 단계 이동 ─ */
+  var cur = 1, maxDone = 0, data = {};
+  var panels = { 1: $('#p1'), 2: $('#p2'), 3: $('#p3'), 4: $('#p4') };
+  function go(n, focus) {
+    cur = n;
+    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('on', +k === n); });
+    $$('.stp').forEach(function (b) {
+      var s = +b.getAttribute('data-s');
+      b.classList.toggle('done', s <= maxDone && s !== n || (n === 4));
+      if (s === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    if (n === 4) $$('.stp').forEach(function (b) { b.classList.add('done'); b.removeAttribute('aria-current'); b.disabled = true; });
+    if (focus !== false) { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); var f = panels[n].querySelector('input:not([disabled]),select,button'); if (f && n !== 4) setTimeout(function () { f.focus({ preventScroll: true }); }, 60); }
+  }
+  $$('.stp').forEach(function (b) { b.addEventListener('click', function () { var s = +b.getAttribute('data-s'); if (cur !== 4 && s < cur) go(s); else if (cur !== 4 && s <= maxDone + 1 && s > cur) { /* 앞 단계는 '다음' 으로만 이동 */ } }); });
+  $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-back')); }); });
+
+  /* ─ Step 1: 이메일 + 코드 ─ */
+  var verified = false, sentTo = '';
+  var codeEl = $('#code'), hint = $('#codeHint'), sendBtn = $('#sendCode');
+  function resetVerify() { verified = false; $('#verified').classList.remove('on'); }
+  $('#email').addEventListener('input', function () { if (this.value.trim() !== sentTo) { resetVerify(); codeEl.value = ''; } });
+  sendBtn.addEventListener('click', function () {
+    var em = $('#email').value.trim();
+    if (!err('email', !em ? 'Enter your email.' : (EMAIL_RE.test(em) ? '' : 'Enter a valid email address.'))) return $('#email').focus();
+    busy(sendBtn, true, 'Sending…');
+    API.sendCode(em).then(function () {
+      sentTo = em; resetVerify(); codeEl.disabled = false; codeEl.value = ''; codeEl.focus();
+      busy(sendBtn, false, 'Resend code');
+      hint.className = 'hint'; hint.textContent = 'Code sent. It expires in 10 minutes.';
+      sendBtn.disabled = true; setTimeout(function () { sendBtn.disabled = false; }, 8000);
+    });
+  });
+  var vt;
+  codeEl.addEventListener('input', function () {
+    var d = codeEl.value.replace(/\D/g, '').slice(0, 6); codeEl.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d;
+    resetVerify(); clearTimeout(vt);
+    if (d.length === 6) vt = setTimeout(checkCode, 150);
+  });
+  function checkCode() {
+    var d = codeEl.value.replace(/\s/g, ''); if (d.length !== 6) return Promise.resolve(false);
+    return API.verifyCode(sentTo, d).then(function (r) {
+      if (r.ok) { verified = true; $('#verified').classList.add('on'); hint.className = 'hint ok'; hint.textContent = 'Your email is verified.'; err('code', ''); }
+      else { err('code', 'That code doesn’t match. Check it or resend a new code.'); }
+      return r.ok;
+    });
+  }
+  $('#p1').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = $('#email').value.trim();
+    var ok = err('email', !em ? 'Enter your email.' : (EMAIL_RE.test(em) ? '' : 'Enter a valid email address.'));
+    if (!ok) return $('#email').focus();
+    if (!sentTo || sentTo !== em) { err('code', 'Send a code to this email first.'); return sendBtn.focus(); }
+    var d = codeEl.value.replace(/\s/g, '');
+    if (!d) { err('code', 'Enter the 6-digit code.'); return codeEl.focus(); }
+    if (d.length !== 6) { err('code', 'The code has 6 digits.'); return codeEl.focus(); }
+    (verified ? Promise.resolve(true) : checkCode()).then(function (okc) {
+      if (!okc) return codeEl.focus();
+      data.email = em; maxDone = Math.max(maxDone, 1); go(2);
+    });
+  });
+
+  /* ─ Step 2: 이름 · 비밀번호 ─ */
+  $('#p2').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = $('#first').value.trim(), l = $('#last').value.trim(), a = $('#pw').value, b = $('#pw2').value, bad = [];
+    if (!err('first', f ? '' : 'Enter your first name.')) bad.push('first');
+    if (!err('last', l ? '' : 'Enter your last name.')) bad.push('last');
+    if (!err('pw', !a ? 'Enter a password.' : ((a.length >= 8 && /\d/.test(a)) ? '' : 'Use at least 8 characters with a number.'))) bad.push('pw');
+    if (!err('pw2', !b ? 'Confirm your password.' : (a === b ? '' : 'Passwords don’t match.'))) bad.push('pw2');
+    if (bad.length) return $('#' + bad[0]).focus();
+    data.first = f; data.last = l; data.password = a; maxDone = Math.max(maxDone, 2); go(3);
+  });
+
+
+  /* ─ Step 3: 국가 다중 선택 (프런트엔드 동작. 서버 저장은 API.submit 연결 시 payload.countriesOfOperation / countryCodes 사용) ─ */
+  var COUNTRIES = ("AF:Afghanistan|AX:Åland Islands|AL:Albania|DZ:Algeria|AS:American Samoa|AD:Andorra|AO:Angola|AI:Anguilla|AQ:Antarctica|AG:Antigua & Barbuda|AR:Argentina|AM:Armenia|AW:Aruba|AU:Australia|AT:Austria|AZ:Azerbaijan|BS:Bahamas|BH:Bahrain|BD:Bangladesh|BB:Barbados|BY:Belarus|BE:Belgium|BZ:Belize|BJ:Benin|BM:Bermuda|BT:Bhutan|BO:Bolivia|BA:Bosnia & Herzegovina|BW:Botswana|BV:Bouvet Island|BR:Brazil|IO:British Indian Ocean Territory|VG:British Virgin Islands|BN:Brunei|BG:Bulgaria|BF:Burkina Faso|BI:Burundi|CV:Cabo Verde|KH:Cambodia|CM:Cameroon|CA:Canada|BQ:Caribbean Netherlands|KY:Cayman Islands|CF:Central African Republic|TD:Chad|CL:Chile|CN:China|CX:Christmas Island|CC:Cocos (Keeling) Islands|CO:Colombia|KM:Comoros|CD:Congo (DRC)|CG:Congo (Republic)|CK:Cook Islands|CR:Costa Rica|CI:Côte d’Ivoire|HR:Croatia|CU:Cuba|CW:Curaçao|CY:Cyprus|CZ:Czechia|DK:Denmark|DJ:Djibouti|DM:Dominica|DO:Dominican Republic|EC:Ecuador|EG:Egypt|SV:El Salvador|GQ:Equatorial Guinea|ER:Eritrea|EE:Estonia|SZ:Eswatini|ET:Ethiopia|FK:Falkland Islands|FO:Faroe Islands|FJ:Fiji|FI:Finland|FR:France|GF:French Guiana|PF:French Polynesia|TF:French Southern Territories|GA:Gabon|GM:Gambia|GE:Georgia|DE:Germany|GH:Ghana|GI:Gibraltar|GR:Greece|GL:Greenland|GD:Grenada|GP:Guadeloupe|GU:Guam|GT:Guatemala|GG:Guernsey|GN:Guinea|GW:Guinea-Bissau|GY:Guyana|HT:Haiti|HM:Heard & McDonald Islands|HN:Honduras|HK:Hong Kong|HU:Hungary|IS:Iceland|IN:India|ID:Indonesia|IR:Iran|IQ:Iraq|IE:Ireland|IM:Isle of Man|IL:Israel|IT:Italy|JM:Jamaica|JP:Japan|JE:Jersey|JO:Jordan|KZ:Kazakhstan|KE:Kenya|KI:Kiribati|XK:Kosovo|KW:Kuwait|KG:Kyrgyzstan|LA:Laos|LV:Latvia|LB:Lebanon|LS:Lesotho|LR:Liberia|LY:Libya|LI:Liechtenstein|LT:Lithuania|LU:Luxembourg|MO:Macao|MG:Madagascar|MW:Malawi|MY:Malaysia|MV:Maldives|ML:Mali|MT:Malta|MH:Marshall Islands|MQ:Martinique|MR:Mauritania|MU:Mauritius|YT:Mayotte|MX:Mexico|FM:Micronesia|MD:Moldova|MC:Monaco|MN:Mongolia|ME:Montenegro|MS:Montserrat|MA:Morocco|MZ:Mozambique|MM:Myanmar|NA:Namibia|NR:Nauru|NP:Nepal|NL:Netherlands|NC:New Caledonia|NZ:New Zealand|NI:Nicaragua|NE:Niger|NG:Nigeria|NU:Niue|NF:Norfolk Island|KP:North Korea|MK:North Macedonia|MP:Northern Mariana Islands|NO:Norway|OM:Oman|PK:Pakistan|PW:Palau|PS:Palestine|PA:Panama|PG:Papua New Guinea|PY:Paraguay|PE:Peru|PH:Philippines|PN:Pitcairn Islands|PL:Poland|PT:Portugal|PR:Puerto Rico|QA:Qatar|RE:Réunion|RO:Romania|RU:Russia|RW:Rwanda|WS:Samoa|SM:San Marino|ST:São Tomé & Príncipe|SA:Saudi Arabia|SN:Senegal|RS:Serbia|SC:Seychelles|SL:Sierra Leone|SG:Singapore|SX:Sint Maarten|SK:Slovakia|SI:Slovenia|SB:Solomon Islands|SO:Somalia|ZA:South Africa|GS:South Georgia & South Sandwich Islands|KR:South Korea|SS:South Sudan|ES:Spain|LK:Sri Lanka|BL:St. Barthélemy|SH:St. Helena|KN:St. Kitts & Nevis|LC:St. Lucia|MF:St. Martin|PM:St. Pierre & Miquelon|VC:St. Vincent & Grenadines|SD:Sudan|SR:Suriname|SJ:Svalbard & Jan Mayen|SE:Sweden|CH:Switzerland|SY:Syria|TW:Taiwan|TJ:Tajikistan|TZ:Tanzania|TH:Thailand|TL:Timor-Leste|TG:Togo|TK:Tokelau|TO:Tonga|TT:Trinidad & Tobago|TN:Tunisia|TR:Türkiye|TM:Turkmenistan|TC:Turks & Caicos Islands|TV:Tuvalu|UM:U.S. Outlying Islands|VI:U.S. Virgin Islands|UG:Uganda|UA:Ukraine|AE:United Arab Emirates|GB:United Kingdom|US:United States|UY:Uruguay|UZ:Uzbekistan|VU:Vanuatu|VA:Vatican City|VE:Venezuela|VN:Vietnam|WF:Wallis & Futuna|EH:Western Sahara|YE:Yemen|ZM:Zambia|ZW:Zimbabwe").split('|').map(function (x) { var i = x.indexOf(':'); return { c: x.slice(0, i), n: x.slice(i + 1) }; });
+  var CTY_ALIAS = { US: 'usa america', GB: 'uk england scotland wales great britain', AE: 'uae emirates', KR: 'korea republic of korea', KP: 'korea dprk', CZ: 'czech republic', TR: 'turkey', CI: 'ivory coast', MM: 'burma', SZ: 'swaziland', NL: 'holland', MK: 'macedonia', CV: 'cape verde', TL: 'east timor', VA: 'holy see', RU: 'russian federation', CD: 'democratic republic of the congo drc', CG: 'republic of the congo', HK: 'hong kong', MO: 'macau', PS: 'gaza west bank', BQ: 'bonaire' };
+  function cnorm(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function cflag(c) { return c.replace(/./g, function (ch) { return String.fromCodePoint(127397 + ch.charCodeAt(0)); }); }
+  COUNTRIES.forEach(function (o) { o.k = cnorm(o.n); o.a = CTY_ALIAS[o.c] || ''; o.f = cflag(o.c); });
+  var ctyBy = {}; COUNTRIES.forEach(function (o) { ctyBy[o.c] = o; });
+  var ctySel = [], ctyQ = $('#ctyQ'), ctyList = $('#ctyList'), ctyTags = $('#ctyTags'), ctySr = $('#ctySr'), ctyAct = -1;
+  function ctyOpen(on) { ctyList.hidden = !on; ctyQ.setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) { ctyAct = -1; ctyQ.removeAttribute('aria-activedescendant'); } }
+  function ctyRender() {
+    var q = cnorm(ctyQ.value.trim());
+    var shown = COUNTRIES.filter(function (o) { return !q || o.k.indexOf(q) > -1 || (o.a && o.a.indexOf(q) > -1) || o.c.toLowerCase() === q; });
+    function rk(o) { return (o.a && (' ' + o.a + ' ').indexOf(' ' + q + ' ') > -1) || o.c.toLowerCase() === q ? 0 : (o.k.indexOf(q) === 0 ? 1 : 2); }   /* 별칭·코드 정확 일치 → 이름 시작 → 포함 */
+    if (q) shown.sort(function (a, b) { return rk(a) - rk(b); });
+    ctyList.innerHTML = shown.length ? shown.map(function (o) {
+      var on = ctySel.indexOf(o.c) > -1;
+      return '<li class="cty-o' + (on ? ' sel' : '') + '" role="option" id="cty-' + o.c + '" data-c="' + o.c + '" aria-selected="' + on + '"><span class="fl" aria-hidden="true">' + o.f + '</span><span class="nm">' + o.n + '</span><span class="ck">Added</span></li>';
+    }).join('') : '<li class="cty-none" role="presentation">No countries found.</li>';
+    ctyAct = -1; ctyQ.removeAttribute('aria-activedescendant');
+  }
+  function ctyTagsRender() {
+    ctyTags.innerHTML = ctySel.map(function (c) {
+      var o = ctyBy[c]; return '<li class="cty-t"><span class="fl" aria-hidden="true">' + o.f + '</span><span class="nm">' + o.n + '</span><button type="button" data-rm="' + c + '" aria-label="Remove ' + o.n + '">×</button></li>';
+    }).join('');
+  }
+  function ctyAdd(c) {
+    if (!ctyBy[c] || ctySel.indexOf(c) > -1) return;   /* 중복 선택 방지 */
+    ctySel.push(c); ctyTagsRender(); err('countries', '');
+    ctySr.textContent = ctyBy[c].n + ' added. ' + ctySel.length + ' selected.';
+    ctyQ.value = ''; ctyRender();
+  }
+  function ctyRemove(c) {
+    var i = ctySel.indexOf(c); if (i < 0) return;
+    ctySel.splice(i, 1); ctyTagsRender(); ctySr.textContent = ctyBy[c].n + ' removed. ' + ctySel.length + ' selected.';
+    if (!ctyList.hidden) ctyRender();
+  }
+  function ctyMove(d) {
+    var els = ctyList.querySelectorAll('.cty-o'); if (!els.length) return;
+    ctyAct = ctyAct < 0 ? (d > 0 ? 0 : els.length - 1) : (ctyAct + d + els.length) % els.length;
+    els.forEach(function (e, i) { e.classList.toggle('act', i === ctyAct); });
+    var a = els[ctyAct]; ctyQ.setAttribute('aria-activedescendant', a.id); a.scrollIntoView({ block: 'nearest' });
+  }
+  ctyQ.addEventListener('focus', function () { ctyRender(); ctyOpen(true); });
+  ctyQ.addEventListener('click', function () { if (ctyList.hidden) { ctyRender(); ctyOpen(true); } });
+  ctyQ.addEventListener('input', function () { ctyRender(); ctyOpen(true); });
+  ctyQ.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (ctyList.hidden) { ctyRender(); ctyOpen(true); } ctyMove(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Enter') {   /* Enter 로 폼이 제출되지 않도록 항상 막음 */
+      e.preventDefault();
+      var els = ctyList.querySelectorAll('.cty-o'), el = ctyAct > -1 ? els[ctyAct] : (ctyQ.value.trim() && els.length === 1 ? els[0] : null);
+      if (el && !el.classList.contains('sel')) ctyAdd(el.getAttribute('data-c'));
+    }
+    else if (e.key === 'Escape') { if (!ctyList.hidden) { e.preventDefault(); ctyOpen(false); } }
+    else if (e.key === 'Tab') ctyOpen(false);
+  });
+  ctyList.addEventListener('mousedown', function (e) { e.preventDefault(); });   /* 입력창 포커스 유지 */
+  ctyList.addEventListener('click', function (e) { var li = e.target.closest('.cty-o'); if (li && !li.classList.contains('sel')) ctyAdd(li.getAttribute('data-c')); });
+  ctyTags.addEventListener('click', function (e) { var b = e.target.closest('button[data-rm]'); if (b) { ctyRemove(b.getAttribute('data-rm')); ctyQ.focus({ preventScroll: true }); ctyOpen(false); } });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#cty')) ctyOpen(false); });
+
+
+  /* ─ Step 3: 사업장 주소 — 국가(단일 선택)에 따라 행정구역·우편번호 항목이 바뀜 (Countries of Operation 과는 완전히 별개) ─ */
+  var US_ST = 'AL:Alabama|AK:Alaska|AZ:Arizona|AR:Arkansas|CA:California|CO:Colorado|CT:Connecticut|DE:Delaware|DC:District of Columbia|FL:Florida|GA:Georgia|HI:Hawaii|ID:Idaho|IL:Illinois|IN:Indiana|IA:Iowa|KS:Kansas|KY:Kentucky|LA:Louisiana|ME:Maine|MD:Maryland|MA:Massachusetts|MI:Michigan|MN:Minnesota|MS:Mississippi|MO:Missouri|MT:Montana|NE:Nebraska|NV:Nevada|NH:New Hampshire|NJ:New Jersey|NM:New Mexico|NY:New York|NC:North Carolina|ND:North Dakota|OH:Ohio|OK:Oklahoma|OR:Oregon|PA:Pennsylvania|RI:Rhode Island|SC:South Carolina|SD:South Dakota|TN:Tennessee|TX:Texas|UT:Utah|VT:Vermont|VA:Virginia|WA:Washington|WV:West Virginia|WI:Wisconsin|WY:Wyoming'.split('|').map(function (x) { return x.split(':'); });
+  var L = function (t) { return t.split('|'); };
+  var REGIONS = {
+    US: US_ST,
+    CA: L('Alberta|British Columbia|Manitoba|New Brunswick|Newfoundland and Labrador|Northwest Territories|Nova Scotia|Nunavut|Ontario|Prince Edward Island|Quebec|Saskatchewan|Yukon'),
+    KR: L('Seoul|Busan|Daegu|Incheon|Gwangju|Daejeon|Ulsan|Sejong|Gyeonggi|Gangwon|North Chungcheong|South Chungcheong|North Jeolla|South Jeolla|North Gyeongsang|South Gyeongsang|Jeju'),
+    AU: L('Australian Capital Territory|New South Wales|Northern Territory|Queensland|South Australia|Tasmania|Victoria|Western Australia'),
+    DE: L('Baden-Württemberg|Bavaria|Berlin|Brandenburg|Bremen|Hamburg|Hesse|Lower Saxony|Mecklenburg-Vorpommern|North Rhine-Westphalia|Rhineland-Palatinate|Saarland|Saxony|Saxony-Anhalt|Schleswig-Holstein|Thuringia'),
+    JP: L('Hokkaido|Aomori|Iwate|Miyagi|Akita|Yamagata|Fukushima|Ibaraki|Tochigi|Gunma|Saitama|Chiba|Tokyo|Kanagawa|Niigata|Toyama|Ishikawa|Fukui|Yamanashi|Nagano|Gifu|Shizuoka|Aichi|Mie|Shiga|Kyoto|Osaka|Hyogo|Nara|Wakayama|Tottori|Shimane|Okayama|Hiroshima|Yamaguchi|Tokushima|Kagawa|Ehime|Kochi|Fukuoka|Saga|Nagasaki|Kumamoto|Oita|Miyazaki|Kagoshima|Okinawa'),
+    MX: L('Aguascalientes|Baja California|Baja California Sur|Campeche|Chiapas|Chihuahua|Coahuila|Colima|Durango|Guanajuato|Guerrero|Hidalgo|Jalisco|Mexico City|Michoacán|Morelos|Nayarit|Nuevo León|Oaxaca|Puebla|Querétaro|Quintana Roo|San Luis Potosí|Sinaloa|Sonora|State of Mexico|Tabasco|Tamaulipas|Tlaxcala|Veracruz|Yucatán|Zacatecas'),
+    BR: L('Acre|Alagoas|Amapá|Amazonas|Bahia|Ceará|Distrito Federal|Espírito Santo|Goiás|Maranhão|Mato Grosso|Mato Grosso do Sul|Minas Gerais|Pará|Paraíba|Paraná|Pernambuco|Piauí|Rio de Janeiro|Rio Grande do Norte|Rio Grande do Sul|Rondônia|Roraima|Santa Catarina|São Paulo|Sergipe|Tocantins'),
+    IN: L('Andaman and Nicobar Islands|Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chandigarh|Chhattisgarh|Dadra and Nagar Haveli and Daman and Diu|Delhi|Goa|Gujarat|Haryana|Himachal Pradesh|Jammu and Kashmir|Jharkhand|Karnataka|Kerala|Ladakh|Lakshadweep|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Puducherry|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal'),
+    AE: L('Abu Dhabi|Ajman|Dubai|Fujairah|Ras Al Khaimah|Sharjah|Umm Al Quwain'),
+    FR: L('Auvergne-Rhône-Alpes|Bourgogne-Franche-Comté|Brittany|Centre-Val de Loire|Corsica|Grand Est|Hauts-de-France|Île-de-France|Normandy|Nouvelle-Aquitaine|Occitanie|Pays de la Loire|Provence-Alpes-Côte d’Azur'),
+    IT: L('Abruzzo|Aosta Valley|Apulia|Basilicata|Calabria|Campania|Emilia-Romagna|Friuli Venezia Giulia|Lazio|Liguria|Lombardy|Marche|Molise|Piedmont|Sardinia|Sicily|Trentino-South Tyrol|Tuscany|Umbria|Veneto'),
+    ES: L('Andalusia|Aragon|Asturias|Balearic Islands|Basque Country|Canary Islands|Cantabria|Castile and León|Castilla-La Mancha|Catalonia|Ceuta|Community of Madrid|Extremadura|Galicia|La Rioja|Melilla|Murcia|Navarre|Valencian Community'),
+    NL: L('Drenthe|Flevoland|Friesland|Gelderland|Groningen|Limburg|North Brabant|North Holland|Overijssel|South Holland|Utrecht|Zeeland'),
+    CH: L('Aargau|Appenzell Ausserrhoden|Appenzell Innerrhoden|Basel-Landschaft|Basel-Stadt|Bern|Fribourg|Geneva|Glarus|Graubünden|Jura|Lucerne|Neuchâtel|Nidwalden|Obwalden|Schaffhausen|Schwyz|Solothurn|St. Gallen|Thurgau|Ticino|Uri|Valais|Vaud|Zug|Zurich'),
+    AT: L('Burgenland|Carinthia|Lower Austria|Salzburg|Styria|Tyrol|Upper Austria|Vienna|Vorarlberg'),
+    NZ: L('Auckland|Bay of Plenty|Canterbury|Gisborne|Hawke’s Bay|Manawatū-Whanganui|Marlborough|Nelson|Northland|Otago|Southland|Taranaki|Tasman|Waikato|Wellington|West Coast')
+  };
+  Object.keys(REGIONS).forEach(function (k) { REGIONS[k] = REGIONS[k].map(function (r) { return typeof r === 'string' ? [r, r] : r; }); });
+  /* 국가별 항목 명칭·우편번호 형식 (z: 우편번호 규칙, zl: 우편번호 명칭, zp: 예시, zn: 숫자 키패드 여부) */
+  var ADDR = {
+    US: { rl: 'State', zl: 'ZIP code', zp: '78701', z: /^\d{5}(-\d{4})?$/, ze: 'Enter a 5-digit ZIP code (or ZIP+4).', zn: 1, cp: '1200 Main St', ci: 'Austin' },
+    CA: { rl: 'Province', zl: 'Postal code', zp: 'M5V 2T6', z: /^[ABCEGHJ-NPRSTVXY]\d[A-Z] ?\d[A-Z]\d$/i, ze: 'Enter a valid postal code, for example M5V 2T6.' },
+    KR: { rl: 'Province / Region', zl: 'Postal code', zp: '06236', z: /^\d{5}$/, ze: 'Enter a 5-digit postal code.', zn: 1 },
+    AU: { rl: 'State / Territory', zl: 'Postcode', zp: '2000', z: /^\d{4}$/, ze: 'Enter a 4-digit postcode.', zn: 1 },
+    DE: { rl: 'State', zl: 'Postal code', zp: '10115', z: /^\d{5}$/, ze: 'Enter a 5-digit postal code.', zn: 1 },
+    JP: { rl: 'Prefecture', zl: 'Postal code', zp: '100-0001', z: /^\d{3}-?\d{4}$/, ze: 'Enter a 7-digit postal code, for example 100-0001.', zn: 1 },
+    MX: { rl: 'State', zl: 'Postal code', zp: '06600', z: /^\d{5}$/, ze: 'Enter a 5-digit postal code.', zn: 1 },
+    BR: { rl: 'State', zl: 'Postal code (CEP)', zp: '01310-100', z: /^\d{5}-?\d{3}$/, ze: 'Enter an 8-digit CEP, for example 01310-100.', zn: 1 },
+    IN: { rl: 'State / Union Territory', zl: 'PIN code', zp: '400001', z: /^\d{6}$/, ze: 'Enter a 6-digit PIN code.', zn: 1 },
+    AE: { rl: 'Emirate', zl: 'Postal code', zp: 'Optional', opt: 1 },
+    FR: { rl: 'Region', zl: 'Postal code', zp: '75001', z: /^\d{5}$/, ze: 'Enter a 5-digit postal code.', zn: 1 },
+    IT: { rl: 'Region', zl: 'Postal code', zp: '00184', z: /^\d{5}$/, ze: 'Enter a 5-digit postal code.', zn: 1 },
+    ES: { rl: 'Region', zl: 'Postal code', zp: '28013', z: /^\d{5}$/, ze: 'Enter a 5-digit postal code.', zn: 1 },
+    NL: { rl: 'Province', zl: 'Postal code', zp: '1012 AB', z: /^\d{4} ?[A-Za-z]{2}$/, ze: 'Enter a valid postal code, for example 1012 AB.' },
+    CH: { rl: 'Canton', zl: 'Postal code', zp: '8001', z: /^\d{4}$/, ze: 'Enter a 4-digit postal code.', zn: 1 },
+    AT: { rl: 'State', zl: 'Postal code', zp: '1010', z: /^\d{4}$/, ze: 'Enter a 4-digit postal code.', zn: 1 },
+    NZ: { rl: 'Region', zl: 'Postcode', zp: '1010', z: /^\d{4}$/, ze: 'Enter a 4-digit postcode.', zn: 1 },
+    GB: { rl: 'County / Region', zl: 'Postcode', zp: 'SW1A 1AA', z: /^[A-Za-z]{1,2}\d[A-Za-z\d]? ?\d[A-Za-z]{2}$/, ze: 'Enter a valid postcode, for example SW1A 1AA.' },
+    HK: { rl: 'District / Region', zl: 'Postal code', zp: 'Optional', opt: 1 },
+    QA: { rl: 'State / Province / Region', zl: 'Postal code', zp: 'Optional', opt: 1 }
+  };
+  var ADDR_DEF = { rl: 'State / Province / Region', zl: 'ZIP / Postal code', zp: '', z: /^[A-Za-z0-9][A-Za-z0-9 \-]{1,11}$/, ze: 'Enter a valid postal code.' };
+  var aCty = $('#country'), aSt = $('#state'), aStT = $('#stateTxt'), aZip = $('#zip');
+  aCty.innerHTML = COUNTRIES.map(function (o) { return '<option value="' + o.c + '"' + (o.c === 'US' ? ' selected' : '') + '>' + o.f + '  ' + o.n + '</option>'; }).join('');
+  function aCfg() { return ADDR[aCty.value] || ADDR_DEF; }
+  function aApply(reset) {
+    var c = aCty.value, cfg = aCfg(), list = REGIONS[c], req = list ? '<i aria-hidden="true">*</i>' : '';
+    $('#lblState').innerHTML = cfg.rl + (list ? '' : ' <span class="opt">(optional)</span>') + req;
+    $('#lblState').setAttribute('for', list ? 'state' : 'stateTxt');
+    aSt.hidden = !list; aStT.hidden = !!list;
+    if (list) aSt.innerHTML = '<option value="">Select</option>' + list.map(function (r) { return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('');
+    aStT.placeholder = list ? '' : cfg.rl;
+    if (reset) { aSt.value = ''; aStT.value = ''; err('state', ''); err('zip', ''); }   /* 국가를 바꾸면 이전 국가의 행정구역 값 초기화 */
+    $('#lblZip').innerHTML = cfg.zl + (cfg.opt ? ' <span class="opt">(optional)</span>' : '<i aria-hidden="true">*</i>');
+    aZip.placeholder = cfg.zp || ''; aZip.inputMode = cfg.zn ? 'numeric' : 'text'; aZip.maxLength = 12;
+    var d = ADDR[c] && ADDR[c].cp ? ADDR[c] : null;
+    $('#addr').placeholder = d ? d.cp : 'Street address'; $('#city').placeholder = d ? d.ci : '';
+  }
+  aCty.addEventListener('change', function () { aApply(true); });
+  aApply(false);
+  function aRegion() { return REGIONS[aCty.value] ? aSt.value : aStT.value.trim(); }
+
+  /* ─ Step 3: 매장 정보 ─ */
+  $('#phone').addEventListener('input', function () {
+    var d = this.value.replace(/\D/g, '').replace(/^1(?=\d{10})/, '').slice(0, 10), o = d;
+    if (d.length > 6) o = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); else if (d.length > 3) o = '(' + d.slice(0, 3) + ') ' + d.slice(3); else if (d.length) o = '(' + d;
+    this.value = o;
+  });
+  /* V322: Terms 링크는 실제 페이지(V322terms.html)로 이동합니다. */
+  $('#p3').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return $('#' + id).value.trim(); }, bad = [];
+    if (!err('biz', v('biz') ? '' : 'Enter your business name.')) bad.push('biz');
+    if (!err('phone', v('phone').replace(/\D/g, '').length === 10 ? '' : (v('phone') ? 'Enter a 10-digit US phone number.' : 'Enter your phone number.'))) bad.push('phone');
+    if (!err('addr', v('addr') ? '' : 'Enter your street address.')) bad.push('addr');
+    if (!err('city', v('city') ? '' : 'Enter your city.')) bad.push('city');
+    var cfg = aCfg(), hasList = !!REGIONS[aCty.value];
+    if (hasList) { if (!err('state', aSt.value ? '' : 'Select a ' + cfg.rl.toLowerCase() + '.')) bad.push('state'); }
+    if (!err('zip', cfg.opt && !v('zip') ? '' : (cfg.z || ADDR_DEF.z).test(v('zip')) ? '' : (v('zip') ? (cfg.ze || ADDR_DEF.ze) : 'Enter your ' + cfg.zl.toLowerCase() + '.'))) bad.push('zip');
+    if (!err('countries', ctySel.length ? '' : 'Select at least one country.')) bad.push('ctyQ');
+    var ig = v('ig'); if (!err('ig', !ig || /^@?[A-Za-z0-9._]{1,30}$/.test(ig) ? '' : 'Use letters, numbers, periods or underscores.')) bad.push('ig');
+    var t = $('#terms').checked; $('#f-terms').classList.toggle('bad', !t); $('#e-terms').textContent = t ? '' : 'Please agree to the Terms and Privacy Policy to continue.'; if (!t) bad.push('terms');
+    if (bad.length) return $('#' + bad[0]).focus();
+    var btn = $('#submitBtn'); busy(btn, true, 'Submitting…');
+    var payload = { email: data.email, first: data.first, last: data.last, business: v('biz'), phone: v('phone'), country: aCty.options[aCty.selectedIndex].text.replace(/^\S+\s+/, ''), countryCode: aCty.value, countriesOfOperation: ctySel.map(function (c) { return ctyBy[c].n; }), countryCodes: ctySel.slice(), address: v('addr'), address2: v('addr2'), city: v('city'), state: aRegion(), zip: v('zip'), instagram: ig, referral: v('ref'), films: $('#films').value, brands: v('brands') };
+    API.submit(payload).then(function (r) {
+      busy(btn, false, 'Submit application');
+      if (!r.ok) return toast(r.error || 'Something went wrong. Please try again.');
+      $('#dName').textContent = data.first; $('#dMail').textContent = data.email;
+      maxDone = 3; go(4);
+    });
+  });
+
+  go(1, false);
+})();
+</script>
+<script src="assets/reading-progress.js" defer></script>
+</body>
+</html>

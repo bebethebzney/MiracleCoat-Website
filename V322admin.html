@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="same-origin">
+<title>Admin · MiracleCoat</title>
+<link rel="icon" href="media/miraclecoat-logo-2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/admin.css">
+<!-- 접근 확인(목업): 세션이 없거나 만료되면 로그인으로, 딜러 역할이면 403 화면. 실제 서비스에서는 /admin 경로 자체를 서버가 역할 검증 후에만 내려줘야 합니다. -->
+<script src="assets/dealer-guard.js" data-role="admin"></script>
+</head>
+<body class="ad">
+<noscript><p style="padding:24px;font-family:sans-serif">The admin console needs JavaScript. Please enable it and sign in again.</p></noscript>
+<div id="adApp"></div>
+<script src="assets/products-data.js"></script>
+<script src="assets/products-eternal.js"></script>
+<script src="assets/dealer-accounts.js"></script>
+<script src="assets/dealer-data.js"></script>
+<script src="assets/promo-banner.js"></script>
+<script src="assets/admin-data.js"></script>
+<script src="assets/admin-ext.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

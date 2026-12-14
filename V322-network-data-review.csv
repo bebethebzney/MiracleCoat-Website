@@ -1,0 +1,49 @@
+﻿shop_id,shop_name,city,state,status,note
+1,shoptest,Mountain View,CA,excluded,"test/internal name, no coordinates"
+2,Enssel,Mountain View,CA,excluded,"test/internal name, no coordinates"
+44,Enssel Korea,Berkeley,CA,excluded,"test/internal name, no coordinates"
+45,shoptest,Mountain View,CA,excluded,"test/internal name, no coordinates"
+209,rtest,test,test,excluded,"test/internal name, no coordinates"
+210,tests,tests,testse,excluded,"test/internal name, no coordinates"
+211,etesese,tsets,tests,excluded,"dummy name (etesese/tsets/tests), no coordinates"
+248,enssel,Berkeley,CA,excluded,"test/internal name, no coordinates"
+262,Admin,Berkeley,CA,excluded,"Admin account, no coordinates"
+335,enssel,Hanam,경기도,excluded,"test/internal name, no coordinates"
+345,enssel,Hanam,경기도,excluded,"test/internal name, no coordinates"
+349,enssel,Hanam,경기도,excluded,"test/internal name, no coordinates"
+350,enssel,Hanam,경기도,excluded,"test/internal name, no coordinates"
+351,enssel,Hanam,경기도,excluded,"test/internal name, no coordinates"
+354,엔셀,서울특별시,서울특별시,excluded,"internal (엔셀 = Enssel), no coordinates"
+357,엔셀,서울특별시,서울특별시,excluded,"internal (엔셀 = Enssel), no coordinates"
+362,붉은악마,서울,,excluded,"dummy (붉은악마), no coordinates"
+366,xxx,,,excluded,"dummy (xxx), no coordinates"
+368,와우,Hanam,경기도,excluded,"dummy (와우), no coordinates"
+370,Test,Jurupa valley,Ca,excluded,approved test/internal row (with coordinates)
+379,winner,Faisalabad,punjab,excluded,"dummy (winner; country_id 37 conflicts with Faisalabad), no coordinates"
+392,derh,Hanam,경기도,excluded,"dummy (derh), no coordinates"
+393,coke,서울,,excluded,"dummy (coke), no coordinates"
+403,test,24939 Flensburg-Westliche Höhe,24939 Flensburg-Westliche Höhe,excluded,approved test/internal row (with coordinates)
+404,new,Hanam,경기도,excluded,"dummy (new), no coordinates"
+445,enssel,하남시,,excluded,approved test/internal row (with coordinates)
+447,enssel,서울,,excluded,approved test/internal row (with coordinates)
+484,enssel,하남시,,excluded,approved test/internal row (with coordinates)
+491,enssel,하남시,,excluded,approved test/internal row (with coordinates)
+536,enssel,하남시,,excluded,approved test/internal row (with coordinates)
+597,enssel,Hanam,경기도,excluded,"test/internal name, no coordinates"
+111,premium tint world,,,duplicate-review,KEPT SEPARATE (phone differs)
+244,premium tint world,,,duplicate-review,KEPT SEPARATE (phone differs)
+161,victory auto spa,,,duplicate-review,KEPT SEPARATE (phone differs)
+292,victory auto spa,,,duplicate-review,KEPT SEPARATE (phone differs)
+196,envy premium detailing,,,duplicate-review,MERGED (same address and phone)
+302,envy premium detailing,,,duplicate-review,MERGED (same address and phone)
+343,sapphire customs,,,duplicate-review,MERGED (same address and phone)
+344,sapphire customs,,,duplicate-review,MERGED (same address and phone)
+386,ezkoh performance,,,duplicate-review,MERGED (same address and phone)
+387,ezkoh performance,,,duplicate-review,MERGED (same address and phone)
+480,미라클코트,,,duplicate-review,MERGED (same address and phone)
+481,미라클코트,,,duplicate-review,MERGED (same address and phone)
+165,PPF ProCare,Courbevoie,Ile De France,country-not-shown,country_id 7 not verified
+203,Adams polishes kuwait,Shuwaikh Industrial 3,Al Asimah Governorate,country-not-shown,country_id 1 not verified
+219,Italia Custom,Milano,Italia,country-not-shown,country_id 8 not verified
+290,Boulevard Garage,Juana Diaz,Puertos Rico,country-not-shown,country_id 1 not verified
+559,Esteticar Italia,Caronno Pertusella,Varese,country-not-shown,country_id 8 not verified

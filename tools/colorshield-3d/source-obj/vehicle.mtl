@@ -1,0 +1,70 @@
+newmtl body_silver
+Ka 0.18 0.18 0.18
+Kd 0.72 0.75 0.78
+Ks 0.85 0.85 0.85
+Ns 180
+illum 2
+
+newmtl glass
+Ka 0.02 0.025 0.03
+Kd 0.08 0.11 0.14
+Ks 0.75 0.78 0.82
+Ns 220
+d 0.78
+illum 2
+
+newmtl tire
+Ka 0.01 0.01 0.01
+Kd 0.025 0.028 0.03
+Ks 0.12 0.12 0.12
+Ns 35
+illum 2
+
+newmtl rim
+Ka 0.12 0.12 0.12
+Kd 0.48 0.50 0.53
+Ks 0.9 0.9 0.9
+Ns 200
+illum 2
+
+newmtl hub
+Ka 0.08 0.08 0.08
+Kd 0.18 0.18 0.18
+Ks 0.8 0.8 0.8
+Ns 180
+illum 2
+
+newmtl dark_trim
+Ka 0.01 0.01 0.01
+Kd 0.035 0.04 0.045
+Ks 0.25 0.25 0.25
+Ns 70
+illum 2
+
+newmtl grille
+Ka 0.01 0.01 0.01
+Kd 0.06 0.065 0.07
+Ks 0.35 0.35 0.35
+Ns 90
+illum 2
+
+newmtl lamp
+Ka 0.4 0.4 0.4
+Kd 0.82 0.86 0.9
+Ks 0.9 0.9 0.9
+Ns 220
+illum 2
+
+newmtl chrome
+Ka 0.25 0.25 0.25
+Kd 0.65 0.67 0.7
+Ks 0.95 0.95 0.95
+Ns 250
+illum 2
+
+newmtl roof_trim
+Ka 0.12 0.12 0.12
+Kd 0.28 0.30 0.32
+Ks 0.85 0.85 0.85
+Ns 180
+illum 2

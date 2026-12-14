@@ -1,0 +1,2367 @@
+<!doctype html>
+<html lang="en" data-page="dealer_portal">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dealer Information — MiracleCoat</title>
+<meta name="description" content="MiracleCoat Dealer Information (public, before login)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.miraclecoat-usa.com/dealer-portal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MiracleCoat">
+<meta property="og:title" content="Dealer Information | MiracleCoat">
+<meta property="og:description" content="Join the MiracleCoat dealer network. See the film lineup, dealer pricing tiers and how to get started.">
+<meta property="og:url" content="https://www.miraclecoat-usa.com/dealer-portal/">
+<meta property="og:image" content="https://www.miraclecoat-usa.com/media/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;800&family=Noto+Sans+KR:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script>
+/* ═════════ Analytics & Consent (V45) ═════════
+   · GA4_ID 가 비어 있으면 Google 스크립트를 전혀 불러오지 않습니다. 발급받은 측정 ID(G-XXXXXXXXXX)를 아래 한 곳에만 넣으면 작동합니다.
+   · CONSENT_MODEL 'opt-in'(기본): 방문자가 Accept 를 누르기 전에는 분석을 켜지 않음 / 'opt-out': 거부하기 전까지 켬 (미국 주법 적용 방식은 법률 검토 후 결정)
+   · Global Privacy Control(GPC) 신호가 켜진 브라우저는 분석을 켜지 않습니다. */
+window.MC_CONFIG = Object.assign({ GA4_ID: '', CONSENT_MODEL: 'opt-in', CONSENT_BANNER: true, DEBUG: false }, window.MC_CONFIG || {});
+(function () {
+  'use strict';
+  var C = window.MC_CONFIG, KEY = 'mc_consent_v1', de = document.documentElement;
+  var page = de.getAttribute('data-page') || 'other';
+  var DEALER_EVENTS = { dealer_portal_enter: 1, dealer_portal_view: 1, dealer_login_click: 1, dealer_apply_click: 1, dealer_application_submit: 1 };
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function state() {
+    var s = read(); if (s && typeof s.analytics === 'boolean') return s.analytics ? 'granted' : 'denied';
+    if (navigator.globalPrivacyControl === true) return 'denied';
+    return C.CONSENT_MODEL === 'opt-out' ? 'granted' : 'unset';
+  }
+  var loaded = false;
+  function load() {
+    if (loaded || !C.GA4_ID) return;
+    if (!/^G-[A-Z0-9]{4,}$/.test(C.GA4_ID) || /^G-X+$/.test(C.GA4_ID)) { console.warn('[MC] GA4_ID is missing, a placeholder, or malformed — analytics not loaded:', C.GA4_ID); return; }   /* V322: G-XXXXXXXXXX 같은 자리표시자는 실제 ID로 쓰지 않음 */
+    var h = location.hostname || '', nonProd = location.protocol === 'file:' || h === 'localhost' || /^127\./.test(h) || h === '[::1]' || h === '::1' || /\.(localhost|test|local)$/.test(h);
+    if (nonProd && !C.ALLOW_NON_PRODUCTION) return;   /* V322: 로컬·검토 환경에서는 측정 ID가 있어도 수집하지 않음(필요 시 MC_CONFIG.ALLOW_NON_PRODUCTION: true) */
+    loaded = true;
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.GA4_ID); document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', C.GA4_ID, { page_type: page, audience: page === 'dealer_portal' ? 'dealer' : 'visitor', transport_type: 'beacon', allow_google_signals: false, allow_ad_personalization_signals: false });
+  }
+  function apply() {
+    var st = state();
+    gtag('consent', 'update', { analytics_storage: st === 'granted' ? 'granted' : 'denied' });
+    if (st === 'granted') load();
+  }
+  function track(name, params) {
+    if (state() !== 'granted') return;
+    var p = Object.assign({ page_type: page, audience: DEALER_EVENTS[name] || page === 'dealer_portal' ? 'dealer' : 'visitor' }, params || {});
+    if (DEALER_EVENTS[name]) gtag('set', 'user_properties', { audience: 'dealer' });
+    if (C.DEBUG) console.log('[MC track]', name, p);
+    if (C.GA4_ID && loaded) gtag('event', name, p);
+  }
+  window.mcTrack = track;
+
+  /* 클릭 이벤트 (위임) */
+  var PRODUCT_NAMES = { 'miracle-coat': 'Miracle Clear', 'miracle-eternal': 'Miracle Eternal', 'miracle-phantom': 'Miracle Phantom', 'miracle-m': 'Miracle Clear Satin', 'miracle-colorshield': 'Miracle ColorShield', 'miracle-vision': 'Miracle Vision' };
+  function where(el) {
+    if (el.closest('#hdr')) return 'header'; if (el.closest('#mnav')) return 'mobile_menu'; if (el.closest('footer')) return 'footer';
+    if (el.closest('.dl-sv')) return 'side_nav'; var s = el.closest('section[id]'); return s ? s.id : 'page';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a,button'); if (!a) return;
+    var href = a.getAttribute('href') || '', dl = a.getAttribute('data-link') || '', loc = where(a);
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), m;
+    if (a.hasAttribute('data-mc-consent-open')) return;
+    if (a.hasAttribute('data-dealer-portal')) return track('dealer_portal_enter', { link_location: loc });
+    if (dl === 'login' || /\/login(\/|$|\?|#)/.test(href)) return track('dealer_login_click', { link_location: loc });
+    if (dl === 'apply' || dl === 'join') return track('dealer_apply_click', { link_location: loc });
+    if (/\/miraclecoat-network/.test(href)) return track('find_installer_click', { link_location: loc });
+    if (/\/join-miraclecoat/.test(href)) return track('become_installer_click', { link_location: loc });
+    if (/^mailto:/.test(href)) return track('contact_click', { method: 'email', link_location: loc });
+    if (/^tel:/.test(href)) return track('contact_click', { method: 'phone', link_location: loc });
+    if (/\/contact(\/|$|\?|#)/.test(href)) return track('contact_click', { method: 'contact_page', link_location: loc, link_text: label });
+    if ((m = href.match(/\/product\/([^/?#]+)/))) { var nm = PRODUCT_NAMES[m[1]] || m[1]; return track('view_item', { item_name: nm, item_id: m[1], items: [{ item_id: m[1], item_name: nm }], link_location: loc }); }
+    if (a.classList.contains('pnl-b')) { nm = (a.getAttribute('aria-label') || '').split(' — ')[0]; if (nm) return track('view_item', { item_name: nm, items: [{ item_name: nm }], link_location: 'products_grid' }); }
+    if (a.classList.contains('dl-tab')) return track('view_item', { item_name: label, items: [{ item_name: label }], link_location: 'dealer_lineup' });
+  }, true);
+  /* 폼 제출 (폼이 생기면 data-ga-form 속성만 붙이면 작동) */
+  document.addEventListener('submit', function (e) {
+    var f = e.target && e.target.getAttribute && e.target.getAttribute('data-ga-form'); if (!f) return;
+    track(f === 'dealer-application' ? 'dealer_application_submit' : 'contact_form_submit', { form_id: f });
+  }, true);
+
+  /* 섹션 조회 */
+  function sections() {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { track('section_view', { section_id: x.target.id }); io.unobserve(x.target); } }); }, { threshold: .5 });
+    Array.prototype.forEach.call(document.querySelectorAll('section[id]'), function (s) { io.observe(s); });
+  }
+
+  /* 동의 배너 */
+  function banner() { return document.getElementById('mcCb'); }
+  function show(focus) { var b = banner(); if (!b) return; b.hidden = false; requestAnimationFrame(function () { b.classList.add('on'); }); if (focus) { var f = b.querySelector('[data-mc="accept"]'); if (f) f.focus(); } }
+  function hide() { var b = banner(); if (!b) return; b.classList.remove('on'); setTimeout(function () { b.hidden = true; }, 300); }
+  function choose(v) {
+    write({ analytics: v, ts: new Date().toISOString() }); hide(); apply();
+  }
+  window.mcOpenConsent = function () { show(true); };
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = banner();
+    if (b) {
+      b.addEventListener('click', function (e) { var t = e.target.closest('[data-mc]'); if (!t) return; choose(t.getAttribute('data-mc') === 'accept'); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+      var cur = state(); var chosen = read();
+      var b2 = b.querySelector('[data-mc-state]'); if (b2) b2.textContent = chosen ? (chosen.analytics ? 'Analytics: on' : 'Analytics: off') : (navigator.globalPrivacyControl === true ? 'Global Privacy Control detected: analytics off' : '');
+      if (C.CONSENT_BANNER && !chosen && cur === 'unset') show(false);
+    }
+    document.addEventListener('click', function (e) { var l = e.target.closest && e.target.closest('[data-mc-consent-open]'); if (l) { e.preventDefault(); show(true); var s = banner() && banner().querySelector('[data-mc-state]'); var r = read(); if (s) s.textContent = r ? (r.analytics ? 'Current choice: analytics on' : 'Current choice: analytics off') : ''; } });
+    apply(); sections();
+    if (page === 'dealer_portal') track('dealer_portal_view', {});
+  });
+})();
+</script>
+<!-- Dealer Portal 랜딩 페이지 (V33) · 독립 파일. 헤더·푸터·CSS 토큰·번역 사전은 메인 페이지(V322miraclecoat-integrated-preview.html)에서 그대로 가져왔고, 아래 'Dealer Portal 전용 스타일'과 본문·설정만 이 페이지의 고유 내용입니다. -->
+<script>
+/* ═════════ 번역 (EN / KR) ═════════
+   · 모든 사용자 노출 문구는 아래 DICT 한 곳에서 관리합니다. (en / ko 키가 서로 같아야 합니다)
+   · HTML 에서는 data-i18n="키" (안쪽 글자), data-i18n-attr="속성:키;속성:키" (aria-label · alt 등), data-i18n-words="키" (단어 단위 등장 문장) 로 연결합니다.
+   · 처음 방문하면 영어, 이전에 고른 언어는 localStorage('mc-lang') 에 저장되어 새로고침 후에도 유지됩니다.
+   · 키가 없으면 영어 → (그래도 없으면) HTML 에 들어 있는 기본 문구를 그대로 둡니다. 빈 글자로 바꾸지 않습니다.
+   · 언어를 바꾸면 페이지를 새로 불러오지 않고 'i18n:change' 이벤트를 보냅니다. 각 스크립트가 이 이벤트로 필요한 부분만 다시 계산합니다.
+   · 브랜드명(MiracleCoat, Miracle Clear · Phantom · M · ColorShield · Vision), STRETCH / TACK / PERFECTION, Hexa-Layer Construction, 레이어 명칭은 번역하지 않습니다. */
+(function () {
+  var DICT = {
+ "en": {
+  "doc.title": "MiracleCoat",
+  "doc.desc": "MiracleCoat",
+  "a11y.skip": "Skip to content",
+  "a11y.top": "MiracleCoat — back to top",
+  "a11y.nav": "Main menu",
+  "a11y.mnav": "Mobile menu",
+  "a11y.menuOpen": "Open menu",
+  "a11y.menuClose": "Close menu",
+  "a11y.lang": "Language",
+  "ph.image": "Image placeholder",
+  "ph.video": "Video / poster placeholder",
+  "nav.products": "Products ▾",
+  "nav.technology": "Technology",
+  "nav.about": "About",
+  "nav.installer": "Find an Installer",
+  "nav.contact": "Contact",
+  "nav.warranty": "Warranty",
+  "nav.dealer": "Dealer Login",
+  "nav.home": "Home",
+  "nav.find": "Find Installer",
+  "nav.dealerPortal": "Dealer Portal",
+  "nav.shop": "Shop",
+  "nav.menu": "Menu",
+  "cat.ppf": "Paint Protection Film",
+  "cat.gpf": "Glass Protection Film",
+  "cat.clear": "Clear PPF",
+  "cat.color": "Color PPF",
+  "cat.black": "Black PPF",
+  "cat.wind": "Windshield PPF",
+  "facts.series": "Product Categories",
+  "facts.products": "Products",
+  "hero.label": "MiracleCoat exhibition promotional video",
+  "hero.video": "Promotional video of the MiracleCoat exhibition booth and installation scenes (no audio)",
+  "vh.pause": "Pause autoplay",
+  "vh.play": "Resume autoplay",
+  "cc.eyebrow": "Explore Our Films",
+  "cc.h2": "Find Your Finish",
+  "cc.sub": "Compare two finish options, Gloss and Matte, by dragging the handle left or right across the vehicle.",
+  "cc.a": "Gloss",
+  "cc.b": "Matte",
+  "cc.alt1": "Vehicle with a gloss finish",
+  "cc.alt2": "Same vehicle with a matte finish",
+  "cc.grp": "Gloss and matte finish comparison: drag to compare",
+  "cc.opts": "Finish options",
+  "cc.knob": "Comparison position",
+  "nav.brand": "Brand",
+  "nav.productsMenu": "Products menu",
+  "nav.productsLink": "Products",
+  "nav.aboutus": "About Us",
+  "nav.support": "Support",
+  "nav.pending": "This page is currently in development.",
+  "nav.network": "Find Installer",
+  "nav.dealerInfo": "Dealer Information",
+  "nav.becomeInstaller": "Become an Installer",
+  "nav.aboutOfficial": "About (official site)",
+  "vh.tabs": "Hero categories",
+  "vh.tabgo": "Show {name}",
+  "vh.e1": "01 — Automotive",
+  "vh.e2": "02 — Marine",
+  "vh.e3": "03 — Lifestyle",
+  "vh.n1": "Automotive",
+  "vh.n2": "Marine",
+  "vh.n3": "Lifestyle",
+  "vh.d1": "Premium paint protection film for vehicles.",
+  "vh.d2": "Protection solutions for marine environments.",
+  "vh.d3": "Premium protection for everyday products and spaces.",
+  "vh.cta": "Explore more",
+  "vh.pending": "Link to be added",
+  "vh.scroll": "Scroll",
+  "scene.h1a": "Protection,",
+  "scene.h1b": "Perfected.",
+  "scene.sub": "Engineered to protect. Designed to perform.",
+  "scene.svgalt": "Placeholder car visual (shown only if the photo fails to load)",
+  "scene.photoalt": "Side view of a black Porsche 911 coupe in a bright studio",
+  "co.stretch.pt": "STRETCH · front fender",
+  "co.tack.pt": "TACK · door panel",
+  "co.perf.pt": "PERFECTION · rear fender",
+  "co.stretch.d": "Highly stretchable TPU material",
+  "co.tack.d": "Specialized adhesive technology",
+  "co.perf.d": "Stable, clean installation on heavily contoured areas",
+  "co.hint": "Tap a point or a label to see its description.",
+  "facts.label": "Key figures from the existing site",
+  "facts.layer": "Layer Construction",
+  "facts.colors": "Colors *",
+  "facts.note": "* Miracle ColorShield",
+  "cta.products": "View Products",
+  "brand.eyebrow": "02 — About MiracleCoat",
+  "brand.statement": "Beyond simple protection — elevating the value and finish of the product itself.",
+  "brand.sub": "That is the standard MiracleCoat pursues.",
+  "brand.p1": "MiracleCoat is a global brand leading premium protection solutions, offering high-performance protective films with outstanding durability, a refined finish and precise installability.",
+  "brand.p2": "Trusted by professionals worldwide, our technology is applied across premium fields including automotive, marine and furniture, delivering excellent protection and a refined appearance at once.",
+  "brand.areas": "Applications",
+  "brand.auto": "Automotive",
+  "brand.marine": "Marine",
+  "brand.furn": "Furniture",
+  "brand.more": "Learn more",
+  "adv.imgalt": "Advantage image (placeholder)",
+  "adv.t1": "Durability",
+  "adv.l1": "High-performance protective film with outstanding durability.",
+  "adv.s1": "Premium protection built from six layers.",
+  "adv.t2": "Core Technology II: Self-Healing TPU Coating — Temperature Comparison",
+  "adv.e2": "CORE II · SELF-HEALING",
+  "adv.2an": "MiracleCoat Smart Coating",
+  "adv.2av": "36.5°C",
+  "adv.2ad": "Self-heals at approx. 36.5°C",
+  "adv.2a1": "Light scratches self-heal at room temperature or in direct sunlight",
+  "adv.2a2": "No special tools, no installation risk",
+  "adv.2a3": "Practical for everyday use, saving time and effort",
+  "adv.2bn": "Standard Coatings",
+  "adv.2bv": "65°C",
+  "adv.2bd": "Recovery threshold",
+  "adv.2b1": "Needs manual heating equipment, a cumbersome job",
+  "adv.2b2": "Risk of film damage when used by non-professionals",
+  "adv.2b3": "Inconvenient; can’t address sudden scratches",
+  "adv.t3": "Orange Peel?",
+  "adv.e3": "DEFINITION",
+  "adv.l3": "A film surface that isn’t smooth, with a bumpy, dimpled texture like the skin of an orange.",
+  "adv.h3": "Key Benefits",
+  "adv.3a": "Gloss: Clear, mirror-like reflections so transparent you can hardly tell a film is there.",
+  "adv.3b": "Minimal paint distortion: Keeps the body’s original design lines and color true and sharp, elevating the vehicle’s premium look.",
+  "adv.t4": "Trusted Worldwide",
+  "sema.eyebrow": "Showcase",
+  "sema.h2": "<span class=\"sr\">SEMA 2025 — <\/span>Showcasing the future<br>of paint protection",
+  "sema.imgalt": "SEMA 2025 exhibition image",
+  "prod.eyebrow": "03 — Our Products",
+  "prod.h2": "Our Products",
+  "prod.legend": "Category legend",
+  "prod.prev": "Previous product",
+  "prod.next": "Next product",
+  "prod.rail": "Product list. Browse with the left/right arrow keys or by dragging",
+  "prod.desc": "Official description to be added after verification (specifications unconfirmed)",
+  "prod.view": "View",
+  "prod.desc.coat": "Perfect balance of professional-grade quality, easy installation, and affordability",
+  "prod.open": "Expand view",
+  "prod.close": "Close",
+  "prod.more": "View more",
+  "prod.official": "View product page",
+  "prod.list": "Products",
+  "prod.imgalt": "{name} product image",
+  "tech.eyebrow": "04 — Technology",
+  "tech.lede": "Premium protection built from six layers. Each layer works in harmony to deliver outstanding protection and a high-quality finish.",
+  "tech.note": "Graphic diagram · not an actual cross-section; layer thickness is not to scale",
+  "layer.1": "LAYER 01 · TOP",
+  "layer.2": "LAYER 02",
+  "layer.3": "LAYER 03",
+  "layer.4": "LAYER 04",
+  "layer.5": "LAYER 05",
+  "layer.6": "LAYER 06 · BOTTOM",
+  "layer.desc": "Layer description to be added after verifying official materials.",
+  "layer.tag": "Name per brief · cross-check needed",
+  "trust.eyebrow": "05 — Trusted by Installers",
+  "trust.h2": "Trusted by<br>Installers",
+  "trust.lede": "Films designed for the professionals who apply them, for a more stable installation experience.",
+  "trust.p1": "Professional-grade quality",
+  "trust.p2": "Easy installation",
+  "trust.p3": "Six-layer Hexa-Layer construction",
+  "trust.link": "Find Installer",
+  "ts.grp": "Installer videos",
+  "ts.prev": "Previous video",
+  "ts.next": "Next video",
+  "ts.goto": "Go to video",
+  "ts.play": "Play video with sound",
+  "ts.pause": "Pause video",
+  "ts.hint": "Tap for sound",
+  "ts.ph": "Installer video",
+  "ts.ph2": "9:16 vertical video · MP4 not found",
+  "ts.ig": "Instagram",
+  "ts.igl": "View on Instagram",
+  "part.eyebrow": "06 — Installer Network",
+  "part.h2": "Find your<br>installer.",
+  "part.lede": "Protection, completed together with professional installers.",
+  "part.cta2": "Partnership Inquiry",
+  "part.video": "Video of professional installers applying clear protection film to a vehicle (no audio)",
+  "pv.pause": "Pause background video",
+  "pv.play": "Play background video",
+  "contact.eyebrow": "07 — Contact",
+  "contact.h2": "Contact Us",
+  "contact.lede": "Have questions about MiracleCoat products or installer partnerships? Our expert team will guide you to the right solution.",
+  "contact.btn": "Request a Consultation",
+  "contact.tel": "Tel",
+  "contact.email": "Email",
+  "contact.hours": "Hours",
+  "contact.note": "Contact details follow the existing site footer and have not been changed. Verify before publishing.",
+  "foot.tagline": "Premium Paint Protection Film &amp; Glass Protection Film",
+  "foot.email": "Email",
+  "foot.tel": "Tel",
+  "foot.hours": "Business Hours",
+  "foot.brand": "Brand",
+  "foot.explore": "Explore",
+  "foot.installer": "Find Installer",
+  "foot.privacy": "Privacy Policy",
+  "foot.products": "Products",
+  "foot.social": "Social"
+ },
+ "ko": {
+  "doc.title": "MiracleCoat",
+  "doc.desc": "MiracleCoat",
+  "a11y.skip": "본문으로 건너뛰기",
+  "a11y.top": "MiracleCoat 맨 위로",
+  "a11y.nav": "주 메뉴",
+  "a11y.mnav": "모바일 메뉴",
+  "a11y.menuOpen": "메뉴 열기",
+  "a11y.menuClose": "메뉴 닫기",
+  "a11y.lang": "언어",
+  "ph.image": "이미지 교체 영역",
+  "ph.video": "영상 / 포스터 교체 영역",
+  "nav.products": "제품 ▾",
+  "nav.technology": "기술",
+  "nav.about": "소개",
+  "nav.installer": "시공점 찾기",
+  "nav.contact": "문의",
+  "nav.warranty": "품질 보증",
+  "nav.dealer": "딜러 로그인",
+  "nav.home": "홈",
+  "nav.find": "시공점 찾기",
+  "nav.dealerPortal": "딜러 포털",
+  "nav.shop": "스토어",
+  "nav.menu": "메뉴",
+  "cat.ppf": "페인트 프로텍션 필름 (PPF)",
+  "cat.gpf": "글라스 프로텍션 필름 (GPF)",
+  "cat.clear": "클리어 PPF",
+  "cat.color": "컬러 PPF",
+  "cat.black": "블랙 PPF",
+  "cat.wind": "윈드실드 PPF",
+  "facts.series": "제품 카테고리",
+  "facts.products": "제품",
+  "hero.label": "MiracleCoat 전시 홍보 영상",
+  "hero.video": "MiracleCoat 전시 부스와 시공 장면을 담은 홍보 영상 (음성 없음)",
+  "vh.pause": "자동 재생 일시정지",
+  "vh.play": "자동 재생 다시 시작",
+  "cc.eyebrow": "필름 둘러보기",
+  "cc.h2": "나에게 맞는 마감을 찾아보세요",
+  "cc.sub": "글로스와 매트, 두 가지 마감 옵션을 핸들을 좌우로 끌어 차량 위에서 비교해 보세요.",
+  "cc.a": "Gloss",
+  "cc.b": "Matte",
+  "cc.alt1": "글로스 마감의 차량",
+  "cc.alt2": "매트 마감의 같은 차량",
+  "cc.grp": "글로스와 매트 마감 비교: 드래그하여 비교",
+  "cc.opts": "마감 옵션",
+  "cc.knob": "비교 위치",
+  "nav.brand": "브랜드",
+  "nav.productsMenu": "제품 메뉴",
+  "nav.productsLink": "제품",
+  "nav.aboutus": "회사 소개",
+  "nav.support": "고객 지원",
+  "nav.pending": "이 페이지는 현재 개발 중입니다.",
+  "nav.network": "시공점 찾기",
+  "nav.dealerInfo": "딜러 정보",
+  "nav.becomeInstaller": "시공점 등록하기",
+  "nav.aboutOfficial": "소개 (공식 사이트)",
+  "vh.tabs": "첫 화면 카테고리",
+  "vh.tabgo": "{name} 보기",
+  "vh.e1": "01 — 자동차",
+  "vh.e2": "02 — 선박",
+  "vh.e3": "03 — 라이프스타일",
+  "vh.n1": "자동차",
+  "vh.n2": "선박",
+  "vh.n3": "라이프스타일",
+  "vh.d1": "차량을 위한 프리미엄 페인트 보호 필름.",
+  "vh.d2": "해양 환경을 위한 보호 솔루션.",
+  "vh.d3": "일상의 제품과 공간을 위한 프리미엄 보호.",
+  "vh.cta": "더 알아보기",
+  "vh.pending": "링크 추가 예정",
+  "vh.scroll": "스크롤",
+  "scene.h1a": "보호,",
+  "scene.h1b": "그 완성.",
+  "scene.sub": "보호를 위해 설계하고, 성능을 위해 완성합니다.",
+  "scene.svgalt": "자동차 비주얼 (사진을 불러오지 못했을 때만 표시)",
+  "scene.photoalt": "밝은 스튜디오에 놓인 검은색 포르쉐 911 쿠페의 옆모습",
+  "co.stretch.pt": "STRETCH · 차량 앞 펜더",
+  "co.tack.pt": "TACK · 차량 도어",
+  "co.perf.pt": "PERFECTION · 차량 뒤 펜더",
+  "co.stretch.d": "뛰어난 신축성의 TPU소재",
+  "co.tack.d": "특수 점착 기술",
+  "co.perf.d": "굴곡이 많은 부위도 안정적이고 깔끔하게 시공",
+  "co.hint": "점이나 항목명을 탭하면 설명이 표시됩니다.",
+  "facts.label": "기존 사이트에서 확인된 핵심 정보",
+  "facts.layer": "레이어 구조",
+  "facts.colors": "컬러 *",
+  "facts.note": "* Miracle ColorShield",
+  "cta.products": "제품 보기",
+  "brand.eyebrow": "02 — 미라클코트 소개",
+  "brand.statement": "단순한 보호를 넘어, 제품 본연의 가치와 완성도를 더욱 높이는 것.",
+  "brand.sub": "그것이 미라클코트가 추구하는 기준입니다.",
+  "brand.p1": "미라클코트는 프리미엄 보호 솔루션을 선도하는 글로벌 브랜드로, 뛰어난 내구성과 완성도 높은 마감, 정밀한 시공성을 갖춘 고성능 보호 필름을 제공합니다.",
+  "brand.p2": "전 세계 전문가들에게 신뢰받는 기술력은 자동차를 비롯해 마린, 가구 등 다양한 프리미엄 분야에 적용되어, 탁월한 보호 성능과 세련된 외관을 동시에 구현합니다.",
+  "brand.areas": "적용 분야",
+  "brand.auto": "자동차",
+  "brand.marine": "마린",
+  "brand.furn": "가구",
+  "brand.more": "더 알아보기",
+  "adv.imgalt": "핵심 장점 이미지",
+  "adv.t1": "내구성",
+  "adv.l1": "뛰어난 내구성을 갖춘 고성능 보호 필름.",
+  "adv.s1": "6개의 레이어가 완성하는 프리미엄 보호 성능.",
+  "adv.t2": "핵심기술 II: TPU 코팅 — 자가복원 온도 비교",
+  "adv.e2": "CORE II · SELF-HEALING",
+  "adv.2an": "미라클코트 스마트 코팅",
+  "adv.2av": "36.5°C",
+  "adv.2ad": "약 36.5°C에서 자가복원",
+  "adv.2a1": "상온 또는 직사광선만으로 미세 스크래치 자동 복원",
+  "adv.2a2": "별도 도구 불필요, 작업 리스크 없음",
+  "adv.2a3": "일상 사용에 매우 실용적이며 시간과 노력 절약",
+  "adv.2bn": "일반 시중 코팅",
+  "adv.2bv": "65°C",
+  "adv.2bd": "복원 임계온도",
+  "adv.2b1": "수동 가열 장비가 필요해 작업이 번거로움",
+  "adv.2b2": "비전문가 사용 시 필름 자체 손상 우려",
+  "adv.2b3": "불편하며 돌발 스크래치 대응 불가",
+  "adv.t3": "오렌지필?",
+  "adv.e3": "DEFINITION",
+  "adv.l3": "필름 표면이 매끄럽지 않고, 마치 오렌지 껍질처럼 울퉁불퉁하고 자글자글하게 보이는 현상",
+  "adv.h3": "주요 장점",
+  "adv.3a": "광택: 필름을 붙였는지 모를 정도로 맑고 투명한 거울 같은 반사광을 보여줍니다.",
+  "adv.3b": "도장면 왜곡 최소화: 차체 고유의 디자인 라인과 색감을 왜곡 없이 선명하게 살려주어, 차량의 고급스러움을 한층 끌어올립니다.",
+  "adv.t4": "전문가의 신뢰",
+  "sema.eyebrow": "쇼케이스",
+  "sema.h2": "<span class=\"sr\">SEMA 2025 — <\/span>페인트 프로텍션 필름의<br>미래를 선보입니다",
+  "sema.imgalt": "SEMA 2025 전시 이미지",
+  "prod.eyebrow": "03 — 제품",
+  "prod.h2": "제품 라인업",
+  "prod.legend": "분류 범례",
+  "prod.prev": "이전 제품",
+  "prod.next": "다음 제품",
+  "prod.rail": "제품 목록. 좌우 방향키 또는 드래그로 탐색",
+  "prod.desc": "공식 설명 확인 후 입력 (사양 미확인)",
+  "prod.view": "자세히 보기",
+  "prod.desc.coat": "Perfect balance of professional-grade quality, easy installation, and affordability",
+  "prod.open": "크게 보기",
+  "prod.close": "닫기",
+  "prod.more": "자세히 보기",
+  "prod.official": "제품 페이지 보기",
+  "prod.list": "제품",
+  "prod.imgalt": "{name} 제품 이미지",
+  "tech.eyebrow": "04 — 기술",
+  "tech.lede": "6개의 레이어가 완성하는 프리미엄 보호 성능. 각 레이어가 조화를 이루며 뛰어난 보호 성능과 완성도 높은 품질을 완성합니다.",
+  "tech.note": "그래픽 다이어그램 · 실제 단면 이미지가 아니며 층 두께는 실제와 무관합니다",
+  "layer.1": "레이어 01 · 최상단",
+  "layer.2": "레이어 02",
+  "layer.3": "레이어 03",
+  "layer.4": "레이어 04",
+  "layer.5": "레이어 05",
+  "layer.6": "레이어 06 · 최하단",
+  "layer.desc": "레이어 설명은 공식 자료 확인 후 입력합니다.",
+  "layer.tag": "명칭: 기획서 기준 · 대조 필요",
+  "trust.eyebrow": "05 — 시공자의 신뢰",
+  "trust.h2": "Trusted by<br>Installers",
+  "trust.lede": "시공하는 전문가를 위해 설계된 필름, 더 안정적인 시공 경험을 위해.",
+  "trust.p1": "전문가급 품질",
+  "trust.p2": "쉬운 시공",
+  "trust.p3": "6개 레이어의 Hexa-Layer 구조",
+  "trust.link": "시공점 네트워크",
+  "ts.grp": "시공자 영상",
+  "ts.prev": "이전 영상",
+  "ts.next": "다음 영상",
+  "ts.goto": "영상 이동",
+  "ts.play": "소리와 함께 영상 재생",
+  "ts.pause": "영상 일시정지",
+  "ts.hint": "탭하면 소리가 켜집니다",
+  "ts.ph": "시공자 영상",
+  "ts.ph2": "9:16 세로 영상 · MP4 파일을 찾을 수 없음",
+  "ts.ig": "Instagram",
+  "ts.igl": "인스타그램에서 보기",
+  "part.eyebrow": "06 — 시공점 네트워크",
+  "part.h2": "가까운 시공점을<br>찾아보세요.",
+  "part.lede": "전문 시공점과 함께 완성하는 보호.",
+  "part.cta2": "파트너십 문의",
+  "part.video": "전문 시공팀이 차량에 보호 필름을 시공하는 장면 영상 (음성 없음)",
+  "pv.pause": "배경 영상 일시정지",
+  "pv.play": "배경 영상 재생",
+  "contact.eyebrow": "07 — 문의",
+  "contact.h2": "문의하기",
+  "contact.lede": "MiracleCoat 제품 및 시공 파트너십에 대해 궁금하신가요? 전문 팀이 최적의 솔루션을 안내해드립니다.",
+  "contact.btn": "상담 문의",
+  "contact.tel": "전화",
+  "contact.email": "이메일",
+  "contact.hours": "운영 시간",
+  "contact.note": "연락처는 기존 사이트 푸터 기준이며 변경하지 않았습니다. 게시 전 확인 필요.",
+  "foot.tagline": "프리미엄 페인트 프로텍션 필름 &amp; 글라스 프로텍션 필름",
+  "foot.email": "이메일",
+  "foot.tel": "전화",
+  "foot.hours": "영업시간",
+  "foot.brand": "브랜드",
+  "foot.explore": "둘러보기",
+  "foot.installer": "시공점",
+  "foot.privacy": "개인정보처리방침",
+  "foot.products": "제품",
+  "foot.social": "소셜"
+ }
+};
+  var KEY = 'mc-lang', root = document.documentElement;
+  function stored() { try { var v = localStorage.getItem(KEY); return v === 'ko' || v === 'en' ? v : null; } catch (e) { return null; } }
+  var lang = 'en';   /* 영문 전용 운영: 저장된 언어값은 무시합니다. 한국어 사전(DICT.ko)은 나중을 위해 코드에 남겨 두었습니다 */
+  root.lang = lang;
+  function has(k) { return (DICT[lang] && DICT[lang][k] != null) || DICT.en[k] != null; }
+  function t(k, vars) {
+    var v = DICT[lang] && DICT[lang][k];
+    if (v == null) v = DICT.en[k];
+    if (v == null) return '';
+    if (vars) for (var n in vars) v = v.split('{' + n + '}').join(vars[n]);
+    return v;
+  }
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function apply() {
+    root.lang = lang;
+    document.title = t('doc.title');
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', t('doc.desc'));
+    all('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (has(k)) el.innerHTML = t(k); });
+    all('[data-i18n-words]').forEach(function (el) { var k = el.getAttribute('data-i18n-words'); if (has(k)) el.textContent = t(k); });
+    all('[data-i18n-attr]').forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (p) {
+        var i = p.indexOf(':'); if (i < 0) return;
+        var a = p.slice(0, i), k = p.slice(i + 1);
+        if (has(k)) el.setAttribute(a, t(k));
+      });
+    });
+    all('[data-alt-key]').forEach(function (el) {                      /* 이미지 교체 영역의 대체 글자 (제품명은 번역하지 않음) */
+      var a = t(el.getAttribute('data-alt-key'), { name: el.getAttribute('data-name') || '' });
+      el.setAttribute('data-alt', a);
+      var im = el.querySelector('img'); if (im) im.alt = a;
+    });
+    all('.lang-b').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+  }
+  function set(l) {
+    if ((l !== 'en' && l !== 'ko') || l === lang) return;
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    apply();
+    window.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang: l } }));
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('.lang-b');
+    if (b) set(b.getAttribute('data-lang'));
+  });
+  window.I18N = { t: t, set: set, apply: apply, get lang() { return lang; } };
+})();
+</script>
+<style>
+:root{
+  --ink:#0a0a0b; --ink2:#151517; --paper:#f2f1ee; --paper2:#e7e5e0;
+  --fg-d:#f4f3f0; --mute-d:rgba(244,243,240,.68); --mute-l:rgba(10,10,11,.68);
+  --line-d:rgba(255,255,255,.16); --line-l:rgba(10,10,11,.18);
+  /* 브랜드 컬러: 공식 로고 이미지(PNG)의 실제 픽셀값에서 추출. 로고는 단색 #60E0E1 한 가지입니다.
+     --brand-hi 는 로고에서 확인된 색이 아니라, 호버·눌림 상태용으로 이 사이트에서 정한 밝은 보조 톤(공식 컬러 아님). */
+  --brand:#60E0E1; --brand-hi:#B4F3F3; --on-brand:#0a0a0b;
+  --bg-dark:var(--ink); --text-main:var(--fg-d); --text-sub:var(--mute-d);
+  --gut:max(clamp(20px,4.2vw,72px),calc((100vw - 1680px) / 2)); --hh:68px; --ease:cubic-bezier(.2,.7,.2,1);
+  --f:'Inter Tight','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* 글자 크기 체계 (화면 크기에 따라 clamp로 유연하게 변함)
+     display: 첫 화면 헤드라인 · h2: 섹션 제목 · h3: 카드/단계 제목 · lede: 도입 문장 · body: 본문 · ui: 메뉴·버튼 · label: 영문 보조 문구·분류 */
+  --fs-display:clamp(52px,9vw,156px);
+  --fs-h2:clamp(38px,5.4vw,92px);
+  --fs-h3:clamp(26px,2.9vw,46px);
+  --fs-lede:clamp(17px,1.45vw,22px);
+  --fs-body:clamp(16px,1.1vw,18px);
+  --fs-ui:clamp(12.5px,.9vw,14px);
+  --fs-label:clamp(12px,.82vw,13px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--f);background:var(--ink);color:var(--fg-d);line-height:1.6;font-weight:300;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul{list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.light :focus-visible{outline-color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;text-decoration:none;font-size:14px}
+.skip:focus{top:12px}
+
+/* 시안 표시 */
+.badge{position:fixed;right:14px;bottom:14px;z-index:40;font:500 11.5px/1 var(--mono);letter-spacing:.08em;padding:8px 11px;border:1px solid var(--line-d);background:rgba(10,10,11,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--mute-d);pointer-events:none}
+.badge .short{display:none}
+@media (max-width:760px){.badge .long{display:none}.badge .short{display:inline}.badge{right:10px;bottom:10px}}
+
+/* 헤더 */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--hh);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);color:var(--fg-d);transition:transform .5s var(--ease),background .4s,border-color .4s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(10,10,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line-d)}
+.hdr.hide{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;flex:none;font-weight:400;font-size:14px;letter-spacing:.2em;color:var(--brand);text-decoration:none;padding:6px 0}
+.logo img{display:block;height:clamp(22px,2.1vw,30px);width:auto;max-width:56vw}
+.nav,.util{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
+.nav a,.nav .dd,.util a{font-size:var(--fs-ui);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:none;border:0;cursor:pointer;padding:10px 0;position:relative;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5);transition:color .3s}
+.nav a:hover,.nav .dd:hover,.util a:hover,.has-dd.open .dd{color:var(--brand-hi)}
+.nav a:active,.nav .dd:active,.util a:active{color:#fff}
+.nav a:focus-visible,.nav .dd:focus-visible,.util a:focus-visible,.logo:focus-visible,.burger:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:2px}
+.nav a::after,.nav .dd::after,.util a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a:hover::after,.nav .dd:hover::after,.util a:hover::after,.has-dd.open .dd::after{transform:scaleX(1)}
+.has-dd{position:relative}
+.dd-panel{position:absolute;top:calc(100% + 6px);left:-26px;min-width:300px;padding:22px 26px 14px;background:rgba(10,10,11,.97);border:1px solid var(--line-d);display:none}
+.has-dd.open .dd-panel{display:block}
+.dd-panel h3{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.18em;color:var(--mute-d);margin:0 0 10px;text-transform:uppercase}
+.dd-panel ul{margin-bottom:18px}
+.dd-panel a{display:block;padding:7px 0;letter-spacing:.14em}
+.dd-panel a::after{display:none}
+.burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:1px;background:var(--brand);transition:transform .45s var(--ease),top .45s var(--ease)}
+.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:25px}
+.menu-open .burger i:nth-child(1){top:22px;transform:rotate(45deg)}
+.menu-open .burger i:nth-child(2){top:22px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--ink);padding:calc(var(--hh) + 28px) var(--gut) 40px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.menu-open .mnav{opacity:1;visibility:visible}
+.menu-open{overflow:hidden}
+.mnav h3{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.18em;color:var(--mute-d);margin:26px 0 8px;text-transform:uppercase}
+.mnav a{display:block;font-size:clamp(26px,7.4vw,40px);font-weight:200;letter-spacing:-.02em;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line-d)}
+.mnav .sm a{font-size:17px;font-weight:300;padding:11px 0}
+@media (max-width:1180px){.nav,.util{display:none}.burger{display:block}}
+
+/* 공통 */
+section{position:relative}
+.dark{background:var(--ink);color:var(--fg-d)}
+.light{background:var(--paper);color:var(--ink)}
+.light2{background:var(--paper2);color:var(--ink)}
+.pad{padding:clamp(84px,9vw,150px) var(--gut)}
+.eyebrow{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;display:flex;gap:18px;align-items:center;opacity:.8}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.h2{font-size:var(--fs-h2);font-weight:200;letter-spacing:-.04em;line-height:1;text-transform:uppercase;text-wrap:balance}
+.lede{font-size:var(--fs-lede);line-height:1.7;color:var(--mute-d);max-width:34em}
+.light .lede,.light2 .lede{color:var(--mute-l)}
+.tag{display:inline-block;font:500 var(--fs-label)/1 var(--mono);letter-spacing:.12em;padding:6px 8px;border:1px solid currentColor;opacity:.7;vertical-align:middle;text-transform:none}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:var(--fs-ui);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:18px 28px;border:1px solid currentColor;transition:background .4s,color .4s,border-color .4s;min-height:52px}
+.btn svg{width:18px;height:10px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.dark .btn:hover{background:#fff;color:#000;border-color:#fff}
+.light .btn:hover,.light2 .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.fill{background:#fff;color:#000;border-color:#fff}
+.dark .btn.fill:hover{background:transparent;color:#fff}
+.link{display:inline-flex;gap:12px;align-items:center;font-size:var(--fs-ui);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:1px solid currentColor}
+
+/* 임시 비주얼 */
+.frame{position:relative;overflow:hidden}
+.r45{aspect-ratio:4/5}.r32{aspect-ratio:3/2}.r169{aspect-ratio:16/9}
+.par{position:absolute;inset:-9% 0;will-change:transform}
+.ph{position:absolute;inset:0;background:linear-gradient(160deg,#2c2e33,#0e0f11 72%)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.1) 47%,transparent 60%);pointer-events:none}
+.ph::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.14);pointer-events:none;z-index:1}
+.lab{position:absolute;left:26px;bottom:24px;z-index:3;font:400 var(--fs-label)/1.5 var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.72);text-transform:uppercase;pointer-events:none}
+.bg .lab{top:calc(var(--hh) + 24px);bottom:auto}
+.lab.dk{color:rgba(10,10,11,.72)}
+.t2{background:linear-gradient(160deg,#93979d,#2b2d31 80%)}
+.t3{background:linear-gradient(160deg,#dcdddb,#8b8e91 85%)}
+.t4{background:linear-gradient(160deg,#3d3a36,#11100e 80%)}
+.t5{background:linear-gradient(160deg,#323840,#0c0e11 80%)}
+.t6{background:linear-gradient(160deg,#ecebe7,#a8abae 85%)}
+.t3::before,.t6::before{border-color:rgba(10,10,11,.2)}
+.ph.has-img::before,.ph.has-img::after{display:none}
+.ph img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+
+/* ═════════ SECTION 01 — VIDEO HERO ═════════
+   영상이 첫 화면을 가득 채웁니다. 영상 아래에는 같은 장면의 포스터 이미지가 깔려 있어,
+   영상이 느리게 뜨거나 불러오기에 실패해도 빈 화면이 되지 않습니다. */
+.vhero{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#0b0b0c;color:#fff}
+.vh-poster,.vh-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.vh-video{opacity:0;transition:opacity .9s var(--ease)}
+.vh-video.on{opacity:1}
+/* 위: 헤더 글자가 밝은 장면에서도 읽히도록 / 아래: 다음 섹션의 어두운 배경과 이어지도록 */
+.vh-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.6) var(--hh),rgba(0,0,0,0) calc(var(--hh) + 20vh)),radial-gradient(100% 80% at 0 100%,rgba(0,0,0,.94) 0,rgba(0,0,0,.84) 45%,rgba(0,0,0,0) 90%),linear-gradient(0deg,rgba(0,0,0,.78) 0,rgba(0,0,0,.62) 30%,rgba(0,0,0,0) 58%),linear-gradient(0deg,#0f0f0f 0,rgba(15,15,15,0) 26%)}
+/* 영상 위 브랜드 타이포: 좌측 하단 오버레이. 재생 여부와 상관없이 항상 표시됩니다(영상과 별개의 HTML 텍스트). */
+.vh-brand{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(64px,7vw,104px);display:flex;flex-direction:column;gap:clamp(10px,1.1vw,18px);color:#fff;pointer-events:none}
+.vh-name{color:var(--brand);font-size:clamp(38px,min(8vw,15vh),132px);font-weight:500;line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.vh-cat{color:#fff;font-size:clamp(11px,min(1.05vw,2.2vh),15px);font-weight:400;line-height:1.5;letter-spacing:.34em;text-transform:uppercase}
+@media (max-width:760px){.vh-brand{bottom:clamp(76px,12vh,110px)}.vh-name{font-size:clamp(36px,11.6vw,72px)}.vh-cat{font-size:11px;letter-spacing:.2em}}
+/* 재생 버튼·스크롤 안내는 우측 하단으로 옮겨 브랜드 텍스트와 겹치지 않게 함 */
+.vh-ui{position:absolute;z-index:2;right:var(--gut);bottom:clamp(60px,5vw,76px);display:flex;align-items:center;gap:20px}
+.vh-toggle{width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
+.vh-toggle:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.vh-toggle svg{width:14px;height:14px;fill:#fff}
+.vh-toggle .i-play{display:none}
+.vh-toggle[data-state=pause] .i-pause{display:none}
+.vh-toggle[data-state=pause] .i-play{display:block}
+.vhero.vfail .vh-toggle{display:none}
+.vh-cue{display:flex;align-items:center;gap:14px;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.vh-cue i{display:block;width:1px;height:38px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.vh-cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff}
+@media (prefers-reduced-motion:no-preference){.vh-cue i::after{animation:cue 2.4s var(--ease) infinite}}
+@media (max-width:900px){
+  .vh-poster,.vh-video{object-position:var(--vx,42%) 50%}
+}
+@media (max-width:760px){.vh-cue{display:none}.vh-ui{bottom:auto;top:calc(var(--hh) + 14px)}}
+
+/* ═════════ SECTION 02 — SCROLL INTERACTION ═════════
+   구조: .scene(스크롤 길이를 만드는 바깥 틀) > .scene-stage(화면에 고정되는 무대) + .scene-fade(다음 섹션으로 이어지는 그라데이션)
+   스크롤 진행도 --p(0~1)는 아래쪽 '자동차 스크롤 연동' 스크립트가 넣어 줍니다.
+   확대·이동·글자 등장은 모두 이 값 하나에서 CSS가 계산합니다 (스크롤을 멈추면 멈추고, 올리면 되돌아옵니다). */
+/* V8: 기존 구간(--run) 뒤에 확대·암전 구간(--zrun)을 더했습니다. 기존 진행도 --p 는 그대로이고, 새 구간은 별도 진행도 --zr(0~1)로 계산합니다. */
+.scene{--run:290svh;--fade:0px;height:calc(max(100svh,540px) + var(--run) + var(--zrun) + var(--fade));background:#050505;color:var(--ink)}
+:root{--zrun:160svh;--ovl:calc(var(--zrun) * .34)}   /* --ovl: About 섹션이 확대 장면 위로 올라타며 겹치는 길이(윤곽선이 사라지는 구간과 같음) */
+.scene-stage{--p:0;--e:0;--hl:0;--smax:1.3;--dyr:0px;
+  --zr:0;--zsc:1;--zg:0;--zb:0;--zp:1;--zl:0;--zk:clamp(0,calc(1 - var(--zr) * 8),1);   /* V8 확대 구간: 진행도·확대·이동·배경암전·사진 투명도·윤곽선 투명도·콜아웃/하단정보 사라짐 */
+  --c:clamp(0,calc(1 - (var(--p) - .1) * 4.5),1);   /* 헤드라인: p .10→.32 사이에 서서히 사라짐 */
+  --k:clamp(0,calc((var(--p) - .72) * 4.5),1);       /* 하단 정보: p .72→.94 사이에 서서히 나타남 (콜아웃이 먼저) */
+  position:sticky;top:0;height:max(100svh,540px);overflow:hidden;
+  /* 밝은 스튜디오 배경: 새 사진(옆모습)의 배경색과 같은 계열 */
+  background:linear-gradient(180deg,#eff0f2 0%,#ecedf0 45%,#e5e6e9 100%)}
+.scene-copy{position:absolute;z-index:3;left:var(--gut);right:var(--gut);top:calc(var(--hh) + clamp(20px,5vh,64px));display:grid;grid-template-columns:auto minmax(220px,1fr);column-gap:clamp(24px,3vw,48px);align-items:end;
+  opacity:var(--c);translate:0 calc(var(--p) * -4svh)}
+.h-hero{font-size:clamp(30px,min(4.4vw,8vh),68px);font-weight:300;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase}
+.h-hero .ln{display:block;padding-bottom:.06em}
+.h-hero i{display:block;font-style:normal}
+.hero-sub{display:flex;flex-direction:column;align-items:flex-start;gap:12px;align-self:end;padding-bottom:.4em}
+.hero-sub p{font-size:clamp(14px,1.05vw,17px);color:var(--mute-l);font-weight:300;line-height:1.55;letter-spacing:.01em}
+
+/* 자동차: 크기(--cw)와 위치(--cy)·이동량(--dyr)·최대 확대(--smax)는 스크립트가 화면 크기에 맞춰 계산합니다. */
+.scene-car{--cw:min(1100px,100vw);position:absolute;z-index:2;left:50%;top:var(--cy,58%);width:var(--cw);margin-left:calc(var(--cw) * -1 * var(--xc,.5));transform-origin:calc(var(--xc,.5) * 100%) 50%;
+  translate:0 calc(-50% - var(--e) * var(--dyr));scale:calc(1 + var(--e) * (var(--smax) - 1));will-change:translate,scale}
+.scene-car svg{width:100%;height:auto;display:block;overflow:visible}
+.scene-car .hl{transform:translateX(calc(240px + var(--hl) * 820px))}
+/* 실사 사진 (media/porsche-911-side.jpg · 1920×1080). 사진 가장자리는 마스크로 무대 배경에 녹입니다.
+   --xc = 사진 안에서 차체 가운데의 가로 위치(0~1). 사진을 바꾸면 스크립트의 IMGK 값과 함께 수정하세요. */
+/* V8: 확대 구간 */
+.zprobe{position:absolute;left:0;top:0;width:0;height:var(--zrun);visibility:hidden;pointer-events:none}
+.scene-stage::before{content:"";position:absolute;inset:0;z-index:1;background:#050505;opacity:var(--zb);pointer-events:none}   /* 밝은 스튜디오 → 검정 */
+.car-zoom{position:relative;transform-origin:0 0;
+  transform:translate(calc(var(--Fx,0px) * (1 - var(--zsc)) + var(--zg) * (var(--Lx,0px) - var(--Fx,0px))),calc(var(--Fy,0px) * (1 - var(--zsc)) + var(--zg) * (var(--Ly,0px) - var(--Fy,0px)))) scale(var(--zsc))}
+.scene-car .hero-photo,.scene-car svg{opacity:var(--zp);filter:brightness(calc(1 - var(--zb) * .94))}
+.callouts{opacity:var(--zk)}
+.rim{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:var(--zl);visibility:hidden;overflow:hidden}
+.rim.on{visibility:visible}
+.scene-car .hero-photo{display:none}
+.scene-car.has-img{--xc:.499;aspect-ratio:1920/1080}
+.scene-car.has-img svg{display:none}
+.scene-car.has-img img{display:block;width:100%;height:auto;aspect-ratio:1920/1080;
+  -webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 76%,transparent 100%);
+  mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 76%,transparent 100%)}
+/* 차체 위를 지나가는 하이라이트: 스크롤 진행도(--hl)에 따라 앞쪽에서 뒤쪽으로 이동. 검은 차체 윤곽 안쪽에만 보입니다 */
+.scene-car.has-img::after{--hp:calc(14% + var(--hl) * 72%);content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:calc(.34 * var(--zp) * (1 - var(--zb)));
+  background:linear-gradient(100deg,rgba(255,255,255,0) calc(var(--hp) - 12%),rgba(255,255,255,.5) var(--hp),rgba(255,255,255,0) calc(var(--hp) + 12%));
+  clip-path:polygon(11.5% 55.6%,13.8% 50.6%,16.0% 50.1%,18.3% 46.8%,20.6% 44.6%,22.9% 44.3%,25.2% 44.1%,27.5% 43.4%,29.8% 43.1%,32.1% 43.0%,34.4% 42.9%,36.7% 42.8%,39.0% 41.0%,41.2% 38.2%,43.5% 35.6%,45.8% 33.2%,48.1% 31.3%,50.4% 30.4%,52.7% 29.9%,55.0% 29.8%,57.3% 29.9%,59.6% 30.3%,61.9% 30.9%,64.2% 31.8%,66.5% 32.5%,68.8% 33.4%,71.0% 34.4%,73.3% 35.6%,75.6% 36.7%,77.9% 37.9%,80.2% 38.4%,82.5% 39.9%,84.8% 44.2%,87.1% 44.5%,89.4% 46.9%,89.4% 63.2%,87.1% 64.3%,84.8% 65.0%,82.5% 70.1%,80.2% 71.0%,77.9% 71.0%,75.6% 71.0%,73.3% 71.0%,71.0% 71.0%,68.8% 71.0%,66.5% 71.0%,64.2% 71.0%,61.9% 71.0%,59.6% 71.0%,57.3% 71.0%,55.0% 71.0%,52.7% 71.0%,50.4% 71.0%,48.1% 71.0%,45.8% 71.0%,43.5% 71.0%,41.2% 71.0%,39.0% 71.0%,36.7% 71.0%,34.4% 71.0%,32.1% 71.0%,29.8% 71.0%,27.5% 71.0%,25.2% 71.0%,22.9% 71.0%,20.6% 71.0%,18.3% 71.0%,16.0% 70.9%,13.8% 70.6%,11.5% 65.9%)}
+.scene-stage.photo{background:linear-gradient(180deg,#eff0f2 0%,#ecedf0 45%,#e5e6e9 100%)}
+
+/* ═════════ 차량 콜아웃 (STRETCH · TACK · PERFECTION) ═════════
+   점·연결선·글자는 스크립트가 '차량이 최종 위치에 도착했을 때의 사진 상자' 기준으로 px 좌표를 계산해 넣습니다.
+   점 위치는 HTML의 data-x / data-y(사진 안의 비율 0~1)에서 가져오므로, 사진을 바꾸면 이 값만 고치면 됩니다.
+   등장 순서(점 → 연결선 → 글자)는 스크롤 진행도에서 CSS 변수 --pt / --lb 와 선의 stroke-dashoffset으로 계산됩니다. */
+.callouts{position:absolute;inset:0;z-index:4;pointer-events:none}
+.co-list{list-style:none;margin:0;padding:0}
+.co-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;mix-blend-mode:difference}
+.co-lines path{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-width .25s,stroke-opacity .25s}
+.co-lines path.on{stroke-width:2.2}
+.co-lines path.dim{stroke-opacity:.35}
+.co{--pt:0;--lb:0}
+.co-pt{position:absolute;left:var(--px,0);top:var(--py,0);width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;opacity:var(--pt);scale:calc(.4 + .6 * var(--pt));-webkit-tap-highlight-color:transparent}
+.co-pt i{display:block;width:11px;height:11px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 1.5px rgba(255,255,255,.92),0 0 0 6px rgba(96,224,225,.28);transition:transform .3s var(--ease),box-shadow .3s}
+.co.is-active .co-pt i{transform:scale(1.45);box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(96,224,225,.42)}
+.co-pt:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.co-label{position:absolute;left:var(--lx,0);top:var(--ly,0);width:max-content;max-width:min(236px,calc(100vw - 2 * var(--gut)));pointer-events:auto;cursor:default;color:var(--ink);opacity:var(--lb);translate:0 calc((1 - var(--lb)) * 8px);transition:color .25s}
+.co-label.flip{text-align:right}
+.co-n{display:block;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;color:var(--mute-l);margin-bottom:6px}
+.co-t{display:block;font-size:clamp(15px,1.15vw,19px);font-weight:400;letter-spacing:.16em;text-transform:uppercase;line-height:1.2}
+.co-d{margin-top:7px;font-size:clamp(13px,.95vw,15px);line-height:1.5;color:var(--mute-l);font-weight:300;word-break:keep-all}
+.co-list.has-active .co:not(.is-active) .co-label{opacity:calc(var(--lb) * .38)}
+.co-list.has-active .co:not(.is-active) .co-pt{opacity:calc(var(--pt) * .55)}
+.co.is-active .co-t{font-weight:500}
+.co-desc{display:none}
+@media (max-width:760px){
+  .co-d,.co-n{display:none}
+  .co-label{max-width:44vw}
+  .co-t{font-size:12.5px;letter-spacing:.14em}
+  .co-desc{display:block;position:absolute;left:var(--gut);right:var(--gut);top:var(--dy,60%);font-size:13.5px;line-height:1.55;color:var(--mute-l);font-weight:300;min-height:3em;opacity:var(--lbm,0);word-break:keep-all}
+  .co-desc b{font-weight:500;color:var(--ink);letter-spacing:.14em;margin-right:8px}
+}
+/* 밝은 배경 위의 버튼 */
+.scene .btn.fill{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scene .btn:hover,.scene .btn.fill:hover{background:transparent;color:var(--ink);border-color:var(--ink)}
+.scene .btn:not(.fill):hover{background:var(--ink);color:#fff}
+.scene :focus-visible{outline-color:var(--ink)}
+
+/* 하단 정보: 자동차가 충분히 커진 뒤(p>.6) 서서히 나타남 */
+.scene-end{position:absolute;z-index:4;left:var(--gut);right:var(--gut);bottom:clamp(64px,8.5vh,84px);display:grid;grid-template-columns:1fr auto;gap:18px clamp(24px,4vw,64px);align-items:end;
+  opacity:calc(var(--k) * var(--zk));translate:0 calc((1 - var(--k)) * 22px)}
+.facts{display:flex;gap:clamp(18px,3.6vw,56px);align-items:flex-end;flex-wrap:wrap}
+.facts li{display:flex;flex-direction:column;gap:4px}
+.facts b{font-size:clamp(22px,2vw,32px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.facts span{font:400 var(--fs-label)/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute-l)}
+.fn{grid-column:1;font:400 var(--fs-label)/1.5 var(--mono);letter-spacing:.06em;color:var(--mute-l)}
+.scene-cta{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.scene-cta .btn{justify-content:space-between}
+.cue{position:absolute;z-index:4;right:var(--gut);top:50%;width:1px;height:64px;background:var(--line-l);overflow:hidden;opacity:clamp(0,calc(1 - var(--p) * 14),1)}
+.cue::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.cue::after{animation:cue 2.4s var(--ease) infinite}}
+@keyframes cue{0%{top:-40%}100%{top:110%}}
+
+/* 다음 섹션(밝은 배경)으로 이어지는 그라데이션: 자동차 구간이 끝난 뒤 아래에서 올라와 부드럽게 덮습니다 */
+.scene-fade{display:none;position:absolute;left:0;right:0;bottom:0;height:var(--fade);z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,0),#050505)}
+
+@media (max-width:1180px){
+  .scene-copy{display:block}
+  .hero-sub{margin-top:clamp(10px,1.6vh,18px);flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-bottom:0}
+}
+@media (max-width:760px){
+  .scene{--run:230svh}
+  :root{--zrun:130svh}
+  .h-hero{font-size:clamp(28px,8.6vw,46px)}
+  .scene-end{grid-template-columns:1fr;gap:16px;bottom:46px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+  .facts b{font-size:22px}
+  .fn,.cue{display:none}
+  .scene-cta{grid-column:1;grid-row:auto;flex-direction:row;gap:10px}
+  .scene-cta .btn{flex:1 1 0;padding:13px 14px;min-height:46px;letter-spacing:.12em;gap:8px;justify-content:space-between}
+}
+/* 높이가 낮은 모바일(작은 폰) */
+@media (max-width:760px) and (max-height:700px){
+  .scene-copy{top:calc(var(--hh) + 6px)}
+  .h-hero{font-size:clamp(26px,8vw,38px)}
+  .hero-sub p{font-size:13px}
+  .facts{gap:8px 14px}
+  .facts b{font-size:20px}
+  .scene-end{bottom:36px;gap:12px}
+}
+/* 움직임 줄이기: 고정(sticky)과 긴 스크롤 구간을 없애고, 글자·자동차·하단 정보를 한 화면에 정지 상태로 보여 줍니다 */
+@media (prefers-reduced-motion:reduce){
+  .scene{height:auto;--fade:clamp(120px,22svh,260px);background:var(--paper)}
+  .rim,.zprobe{display:none}
+  .scene-stage::before{display:none}
+  #brand{margin-top:0;background:#050505}
+  .scene-stage{position:relative;height:max(100svh,640px)}
+  .scene-copy{opacity:1;translate:none}
+  .scene-end{opacity:1;translate:none}
+  .scene-car{translate:0 -50%;scale:1}
+  .co{--pt:1;--lb:1}
+  .co-lines path{stroke-dashoffset:0!important}
+  .co-desc{--lbm:1}
+  .scene-fade{position:relative;display:block}
+}
+
+/* 브랜드 소개 */
+.statement{font-size:clamp(30px,4.6vw,76px);font-weight:300;letter-spacing:-.04em;line-height:1.16;max-width:16em;text-wrap:balance}
+.statement-sub{margin-top:clamp(20px,3vw,40px);font-size:var(--fs-lede);color:var(--mute-l)}
+.areas{display:flex;gap:10px;flex-wrap:wrap}
+.areas li{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.16em;padding:10px 14px;border:1px solid var(--line-l);text-transform:uppercase}
+.areas li.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* About (어두운 배경 · V8): 확대 장면과 하나로 이어지도록 위쪽은 투명 → 검정으로 번지고, 장면 위로 올라타며 겹칩니다 */
+.about{position:relative;z-index:6;margin-top:calc(var(--ovl) * -1);color:#fff;background:linear-gradient(180deg,rgba(5,5,5,0) 0,#050505 calc(var(--ovl) * .9),#050505 100%)}
+.about .statement-sub{color:rgba(255,255,255,.62)}
+.about .lede{color:rgba(255,255,255,.64)}
+.about .areas li{border-color:rgba(255,255,255,.24)}
+.about .areas li.main{background:#fff;color:#050505;border-color:#fff}
+.about .eyebrow{opacity:.7}
+.about :focus-visible{outline-color:#fff}
+.js .about .rv{transform:none}
+
+/* ───── V10: 핵심 장점 4장면 (레퍼런스 영상 방식) ─────
+   고정된 화면을 왼쪽(글) · 오른쪽(이미지) 반반으로 나눕니다.
+   · 이미지: 다음 이미지가 아래에서 위로 올라와 이전 이미지를 덮고, 이전 이미지는 살짝 위로 밀리며 어두워집니다 (--w · --pw)
+   · 글: 스크롤과 거의 같은 속도로 계속 위로 올라가며, 아래에서 들어올 때 글자가 하나씩 켜지고 위에서 나갈 때 흐려집니다 (--u · --to · --ti)
+   값은 스크립트가 스크롤 위치에서 계산해 장면(article)마다 넣습니다. 스크립트가 없거나 움직임 줄이기이면 장면이 위에서 아래로 쌓이는 일반 레이아웃입니다. */
+.about-intro{padding:clamp(120px,14vw,220px) var(--gut) clamp(64px,9vw,130px)}
+.about-intro .lede{margin-top:clamp(28px,3.4vw,48px);max-width:34em}
+.adv-s{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(48px,7vw,100px) var(--gut);border-top:1px solid rgba(255,255,255,.1)}
+.adv-prog{display:none}
+.adv-fig{grid-column:1/6;aspect-ratio:4/5;background:#0b0c0e}
+.adv-in{position:absolute;inset:0}
+.adv-in .ph{inset:0}
+.adv-txt{grid-column:7/13}
+.adv-s:nth-of-type(even) .adv-fig{grid-column:8/13;grid-row:1}
+.adv-s:nth-of-type(even) .adv-txt{grid-column:1/7;grid-row:1}
+.adv-num{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.22em;color:rgba(255,255,255,.62)}
+.adv-title{margin-top:clamp(14px,1.6vw,24px);font-size:clamp(38px,5.6vw,92px);font-weight:300;letter-spacing:-.045em;line-height:1.04;text-wrap:balance;word-break:keep-all}
+.adv-title .wd{display:inline-block;white-space:nowrap}
+.adv-body{margin-top:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
+.adv-line{font-size:clamp(17px,1.6vw,25px);font-weight:300;letter-spacing:-.02em;line-height:1.5;color:#fff;max-width:26em;word-break:keep-all}
+.adv-sub{font-size:var(--fs-lede);line-height:1.7;color:rgba(255,255,255,.62);max-width:32em;word-break:keep-all}
+.adv-x{margin-top:clamp(6px,1vw,14px)}
+@media (max-width:900px){
+  .adv-fig,.adv-s:nth-of-type(even) .adv-fig{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+  .adv-txt,.adv-s:nth-of-type(even) .adv-txt{grid-column:1/-1;grid-row:auto}
+}
+
+
+/* 장점 2·3번 (V28): 이미지 시안의 문구 구성 — 기존 .adv 타이포·정렬·스크롤 동작은 그대로 */
+.adv-eb{font:400 var(--fs-label)/1.2 var(--mono);letter-spacing:.18em;color:var(--brand);text-transform:none}
+.adv-s .adv-eb{margin-top:clamp(14px,1.6vw,24px)}
+.adv-num + .adv-eb{margin-top:10px}
+.adv-num + .adv-eb::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brand);margin-right:10px;vertical-align:1px}
+.adv-body > .adv-eb{margin-top:0}
+#adv-t2{font-size:clamp(24px,2.7vw,44px);line-height:1.2;margin-top:clamp(8px,.9vw,14px);letter-spacing:-.035em}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,22px)}
+.cmp-c{border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.035);padding:clamp(14px,1.5vw,24px);min-width:0}
+.cmp-n{font-size:clamp(13px,1vw,16px);font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.55);word-break:keep-all}
+.cmp-v{margin-top:clamp(8px,1vw,16px);font-size:clamp(34px,3.7vw,60px);font-weight:600;letter-spacing:-.03em;line-height:1;color:#fff;white-space:nowrap}
+.cmp-d{margin-top:clamp(10px,1.1vw,16px);font-size:clamp(13px,1vw,16px);font-weight:500;color:#fff;word-break:keep-all;padding-bottom:clamp(10px,1.1vw,16px);border-bottom:1px solid rgba(255,255,255,.12)}
+.cmp-c.is-us .cmp-n,.cmp-c.is-us .cmp-v{color:var(--brand)}
+.cmp-l{list-style:none;margin:clamp(10px,1.1vw,16px) 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(6px,.7vw,10px);font-size:clamp(12px,.92vw,14.5px);line-height:1.55;color:rgba(255,255,255,.62);word-break:keep-all}
+.cmp-l li{position:relative;padding-left:.9em}
+.cmp-l li::before{content:"·";position:absolute;left:0}
+.adv-card{background:#1a1a1a;border-radius:14px;padding:clamp(16px,1.6vw,26px);max-width:34em}
+.adv-ch{font-size:clamp(15px,1.2vw,19px);font-weight:600;color:#fff}
+.adv-card .cmp-l{margin-top:clamp(8px,.9vw,14px)}
+@media (min-width:901px) and (max-height:760px){
+  #adv-t2{font-size:clamp(22px,2.2vw,34px)}
+  .cmp-v{font-size:clamp(30px,3vw,46px)}
+  .cmp-c{padding:12px 14px}
+  .cmp-l{gap:5px;margin-top:8px}
+  .cmp-d{margin-top:8px;padding-bottom:8px}
+}
+@media (max-width:900px){
+  #adv-t2{font-size:clamp(19px,5.4vw,30px);margin-top:8px}
+  .cmp{gap:8px}
+  .cmp-c{padding:11px 11px;border-radius:12px}
+  .cmp-n{font-size:12px}
+  .cmp-v{font-size:clamp(26px,8vw,38px);margin-top:6px}
+  .cmp-d{font-size:12px;margin-top:7px;padding-bottom:7px}
+  .cmp-l{font-size:11.5px;line-height:1.45;gap:4px;margin-top:7px}
+  .adv-card{padding:12px 14px}
+  .adv-ch{font-size:14px}
+  .adv.live #adv-t3{font-size:clamp(30px,8.6vw,44px)}
+}
+@media (max-width:900px) and (max-height:700px){
+  .cmp-l{font-size:11px;line-height:1.4;gap:3px}
+  .cmp-v{font-size:26px}
+  #adv-t2{font-size:18px}
+}
+
+/* 고정 무대 (스크립트가 .live 를 붙인 경우) */
+.adv.live{--S:100svh;--tr:100svh;height:calc(100svh + (var(--n) - .9) * var(--S))}
+.adv.live .adv-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#050505}
+.adv.live .adv-s{display:contents}
+/* 오른쪽 이미지 창: 창은 고정, 안쪽 .adv-in 이 아래에서 올라오며 이전 장면을 덮습니다 */
+.adv.live .adv-fig{position:absolute;z-index:2;top:0;right:0;bottom:0;width:50%;aspect-ratio:auto;grid-column:auto;visibility:hidden;background:none}
+.adv.live .adv-s.sl .adv-fig{visibility:visible}
+.adv.live .adv-in{will-change:transform;transform:translate3d(0,calc((1 - var(--w,1)) * 100% - var(--pw,0) * 24%),0);background:#0b0c0e}
+.adv.live .adv-in .ph{inset:-11% 0;transform:translate3d(0,calc((1 - var(--w,1)) * -9%),0)}
+.adv.live .adv-in::after{content:"";position:absolute;inset:0;background:#050505;opacity:calc(var(--pw,0) * .62);pointer-events:none}
+.adv.live .adv-fig .lab{z-index:2}
+/* 왼쪽 글: 한 덩어리로 위로 올라가며 나타나고 사라집니다 */
+.adv.live .adv-txt{position:absolute;z-index:1;top:0;left:0;bottom:0;width:50%;grid-column:auto;visibility:hidden}
+.adv.live .adv-s.on .adv-txt{visibility:visible}
+.adv.live .adv-blk{position:absolute;left:var(--gut);right:clamp(24px,5vw,90px);top:30%;opacity:var(--to,0);transform:translate3d(0,calc(var(--u,0) * -.9 * var(--tr)),0);will-change:transform,opacity}
+.adv.live .adv-title .c{opacity:clamp(0, calc((var(--ti,1) * (var(--len,8) + 5) - var(--n,0)) / 5), 1)}
+.adv.live .adv-prog{display:block;position:absolute;z-index:3;left:var(--gut);width:calc(50% - var(--gut) - clamp(24px,5vw,90px));bottom:clamp(18px,3.4svh,34px);height:1px;background:rgba(255,255,255,.14)}
+.adv.live .adv-prog i{position:absolute;inset:0;background:rgba(255,255,255,.75);transform-origin:0 50%;transform:scaleX(var(--ap,0))}
+/* 낮은 데스크톱 화면(노트북 가로 화면 등): 글 덩어리를 조금 위로, 제목을 조금 작게 */
+@media (min-width:901px) and (max-height:760px){
+  .adv.live .adv-blk{top:19%}
+  .adv.live .adv-title{font-size:clamp(34px,4.6vw,70px);margin-top:12px}
+  .adv.live .adv-body{margin-top:16px;gap:10px}
+}
+/* 모바일: 위쪽 이미지 창 + 아래쪽 글 영역 (글은 이미지 창 아래에서만 올라가므로 겹치지 않음) */
+@media (max-width:900px){
+  .adv.live{--tr:calc(100svh - 44svh)}
+  .adv.live .adv-fig{left:0;right:0;bottom:auto;width:auto;height:44svh}
+  .adv.live .adv-txt{top:44svh;left:0;right:0;bottom:0;width:auto;z-index:1}
+  .adv.live .adv-blk{top:11%;left:var(--gut);right:var(--gut)}
+  .adv.live .adv-title{font-size:clamp(32px,9.8vw,56px);margin-top:12px}
+  .adv.live .adv-body{margin-top:clamp(10px,1.8svh,18px);gap:9px}
+  .adv.live .adv-line{font-size:clamp(15px,4.2vw,19px)}
+  .adv.live .adv-sub{font-size:13.5px;line-height:1.6}
+  .adv.live .adv-prog{left:var(--gut);right:var(--gut);width:auto;bottom:14px}
+}
+@media (max-width:900px) and (max-height:700px){
+  .adv.live{--tr:calc(100svh - 36svh)}
+  .adv.live .adv-fig{height:36svh}
+  .adv.live .adv-txt{top:36svh}
+  .adv.live .adv-blk{top:6%}
+  .adv.live .adv-title{font-size:clamp(28px,8.6vw,40px);margin-top:8px}
+  .adv.live .adv-sub{display:none}
+}
+
+.adv.live .adv-s:nth-of-type(2) .adv-blk{top:22%}
+@media (min-width:901px) and (max-height:760px){.adv.live .adv-s:nth-of-type(2) .adv-blk{top:14%}}
+@media (max-width:900px){.adv.live .adv-s:nth-of-type(2) .adv-blk{top:4%}.cmp-v{font-size:clamp(24px,7.2vw,34px)}}
+@media (max-width:900px) and (max-height:700px){.adv.live .adv-s:nth-of-type(2) .adv-blk{top:2%}}
+@media (max-width:900px) and (max-height:700px){
+  .cmp-c{padding:9px 9px}.cmp-n{font-size:11px}.cmp-d{font-size:11px;margin-top:5px;padding-bottom:5px}
+  .cmp-l{font-size:10.5px;line-height:1.38;gap:3px;margin-top:5px}.cmp-v{font-size:24px;margin-top:4px}
+  #adv-t2{font-size:16.5px;margin-top:5px}.adv-num + .adv-eb{margin-top:6px}.adv-card{padding:10px 12px}
+}
+/* SEMA */
+.sema{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.sema .bg{position:absolute;inset:0}
+.sema .bg .par{inset:-12% 0}
+/* V31 스크롤 연동 SEMA 타이포그래피 (JS 가 .live 를 붙인 경우에만): 고정 무대 + 글자 모양 구멍으로 영상이 보이는 검정 커버 */
+.sema.live{display:block;min-height:0;height:calc(100svh + var(--run,240svh));overflow:visible;background:var(--ink)}
+.sema.live .sema-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink)}
+.sema.live .bg .par{inset:0;transform:scale(var(--vs,1.1));transform-origin:50% 50%;will-change:transform}
+.sema.live .bg .lab{display:none}
+.sema.live .shade{opacity:var(--co,0)}
+.sema.live .sema-dim{position:absolute;inset:0;background:#000;opacity:var(--dim,.4);z-index:1;pointer-events:none}
+.sema.live .sema-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:none}
+.sema.live .sema-in{opacity:var(--co,0);transform:translate3d(0,calc((1 - var(--co,0)) * 24px),0);z-index:3}
+.sema-svg,.sema-dim{display:none}
+.sema.live .sema-svg,.sema.live .sema-dim{display:block}
+.sema .bg .ph{background:linear-gradient(180deg,#1a1c20,#08090a)}
+.sema-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease);pointer-events:none;background:#08090a}
+.sema-video.on{opacity:1}
+.sema.vid-on .bg .lab{display:none}
+.sema .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.82),rgba(10,10,11,.1) 60%);z-index:1}
+.sema-in{position:relative;z-index:2;padding:0 var(--gut) clamp(48px,8vw,110px)}
+.sema .yr{font-size:clamp(64px,9vw,150px);font-weight:200;letter-spacing:-.05em;line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6);margin:22px 0 26px}
+.sema h2{font-size:var(--fs-h3);font-weight:300;letter-spacing:-.02em;line-height:1.15;text-transform:uppercase}
+
+/* 제품 */
+.p-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:0 var(--gut)}
+.p-ctrl{display:flex;align-items:center;gap:22px}
+.count{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.14em;min-width:74px}
+.arrow{width:54px;height:54px;border:1px solid var(--line-l);background:none;cursor:pointer;display:grid;place-items:center;transition:background .35s,color .35s,opacity .3s}
+.arrow:hover:not([aria-disabled=true]){background:var(--ink);color:#fff}
+.arrow[aria-disabled=true]{opacity:.28;cursor:default}
+.arrow svg{width:20px;height:12px}
+.legend{display:flex;gap:26px;margin-top:26px;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;background:var(--ink)}
+.legend span+span::before{background:transparent;border:1px solid var(--ink)}
+.rail{display:flex;gap:clamp(14px,2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(40px,5vw,72px) var(--gut) 8px;scroll-padding-left:var(--gut);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+/* V11: 제품 카드 — 레퍼런스 영상 방식
+   기본: 이미지 위에 분류·이름만 보임 / 올리면: 나머지 카드는 어둡고 채도가 낮아지며 물러나고(크기·위치는 그대로),
+   올린 카드에는 설명 → 가는 세로선 → 링크가 차례로 나타나고 브랜드 마크가 아래에서 올라옴. 상태는 .is-act 한 곳에서만 바뀝니다. */
+.pcard{position:relative;flex:0 0 clamp(280px,31vw,500px);scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);background:transparent}
+.pcard .frame{margin:0;flex:none}   /* V17: 사진 영역(위) / 글 영역(.pc-txt, 아래)을 분리 */
+.pcard .pc-txt{position:relative;z-index:2;flex:1 1 auto;display:flex;flex-direction:column;padding:clamp(20px,1.9vw,28px) clamp(18px,1.9vw,28px) clamp(20px,1.8vw,26px) 0;color:var(--ink);transition:color .45s var(--ease)}   /* V19: 왼쪽 안쪽 여백 0 → 글이 사진 왼쪽 끝과 같은 기준선 */
+/* 호버(.is-act) 때만 글 영역(제품명·설명·링크)에 어두운 그라디언트 — 사진 영역은 건드리지 않음 */
+.pcard .pc-txt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#2b2c30 0,#0b0c0e 72%);opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.pcard.is-act .pc-txt,.pcard.is-open .pc-txt{color:#fff}
+.pcard.is-act .pc-txt::before,.pcard.is-open .pc-txt::before{opacity:1}
+.pcard .cat{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px;display:flex;gap:10px;align-items:center;opacity:.78}
+.pcard .cat::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pcard.gpf .cat::before{background:transparent;border:1px solid currentColor}
+.pcard h3{font-size:clamp(22px,2.1vw,34px);font-weight:200;letter-spacing:-.03em;line-height:1.08;text-transform:uppercase;margin:0;text-wrap:balance}
+.pc-more{flex:1 1 auto;margin-top:clamp(12px,1.2vw,16px);display:flex;flex-direction:column;align-items:flex-start}
+.pc-desc{font-size:var(--fs-body);line-height:1.55;opacity:.74;max-width:24em;margin:0 0 clamp(16px,1.6vw,22px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc-more .link{color:inherit;margin-top:auto;pointer-events:auto;position:relative}   /* 링크는 항상 보이고 바로 누를 수 있음(모바일 포함) */
+.pcard :focus-visible{outline-color:var(--ink)}
+.pcard:has(.pc-open:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+/* V14 헤더: 드롭다운(BRAND · RESOURCES) · 캐럿 · 모바일 아코디언 */
+.car{display:inline-block;width:6px;height:6px;margin-left:9px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
+.has-dd.open .car{transform:translateY(1px) rotate(225deg)}
+.nav .dd{display:inline-flex;align-items:center;font-family:inherit}
+.dd-panel{min-width:250px;padding:16px 26px 10px}
+.dd-panel::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd-panel li a{padding:9px 0}
+.dd-split{display:inline-flex;align-items:center}
+#dd-prod{min-width:310px}
+.nav .dd-split .dd{padding:10px 0 10px 4px;margin-left:2px}
+.nav .dd-split .dd::after{display:none}
+.nav .dd-split .dd .car{margin-left:5px}
+.dd-split:hover .dd-l,.dd-split.open .dd-l{color:var(--brand-hi)}
+.dd-split:hover .dd-l::after,.dd-split.open .dd-l::after{transform:scaleX(1)}
+.m-acc-b{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:56px;background:none;border:0;border-bottom:1px solid var(--line-d);color:inherit;font:inherit;font-size:clamp(26px,7.4vw,40px);font-weight:200;letter-spacing:-.02em;padding:9px 0;text-align:left;cursor:pointer}
+.m-acc-b .car{width:9px;height:9px;margin-right:6px}
+.m-acc-b[aria-expanded=true] .car{transform:translateY(2px) rotate(225deg)}
+.m-acc-p{padding:2px 0 8px 14px}
+.mnav .m-acc-p a{font-size:clamp(18px,5vw,24px);font-weight:300;padding:11px 0;color:rgba(255,255,255,.82)}
+#technology,#products,#brand,#contact,#trusted{scroll-margin-top:8px}
+@media (max-width:360px){.logo img{height:21px}}
+/* V14 히어로: 3개 카테고리(영상 · 글 · 탭이 하나의 상태(.is-cur)로 함께 바뀜) */
+.vh-media{position:absolute;inset:0;z-index:0;opacity:0;visibility:hidden;transition:opacity .95s var(--ease),visibility 0s .95s}
+.vh-media.is-cur{opacity:1;visibility:visible;z-index:2;transition:opacity .95s var(--ease),visibility 0s}
+.vh-media.is-prev{opacity:1;visibility:visible;z-index:1;transition:none}
+.vh-ph{position:absolute;inset:0}
+.vh-ph-marine{background:radial-gradient(120% 90% at 70% 20%,#17434d 0,#0b1d24 48%,#04090c 100%)}
+.vh-ph-life{background:radial-gradient(120% 90% at 30% 20%,#3a342d 0,#1a1613 50%,#080706 100%)}
+.vh-media .lab{left:auto;right:var(--gut);top:calc(var(--hh) + 28px);bottom:auto;text-align:right}
+.vh-shade{z-index:3}
+.vh-copy{position:absolute;z-index:4;left:var(--gut);right:var(--gut);bottom:calc(var(--vcb) + var(--vch) + clamp(20px,2.2vw,32px));pointer-events:none}
+.vh-ctabar{position:absolute;z-index:5;left:var(--gut);bottom:var(--vcb);pointer-events:none}
+.vh-ctabar .vh-cta{pointer-events:auto}
+.vh-txt{position:absolute;left:0;bottom:0;max-width:min(100%,760px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.1vw,18px);color:#fff;visibility:hidden}
+.vh-txt.is-cur{position:relative;visibility:visible;pointer-events:auto}
+.vh-txt > *{opacity:0;transform:translateY(22px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.vh-txt.is-cur > *{opacity:1;transform:none;transition:opacity .8s var(--ease) calc(.3s + var(--k,0)*.09s),transform .9s var(--ease) calc(.3s + var(--k,0)*.09s)}
+.vh-txt > :nth-child(2){--k:1}.vh-txt > :nth-child(3){--k:2}
+.vh-txt:not(.is-cur){transition:visibility 0s .4s}
+.vh-eyebrow{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.vh-desc{max-width:34em;font-size:clamp(14px,min(1.15vw,2.4vh),18px);line-height:1.55;color:rgba(255,255,255,.92)}
+.vh-desc .tag{margin-left:10px;font-size:10px;padding:5px 7px}
+.vh-cta{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 26px;border:1px solid rgba(255,255,255,.78);background:rgba(8,8,9,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:var(--fs-ui);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .35s,color .35s,border-color .35s}
+.vh-cta[href]:hover{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.vh-cta:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.vh-cta:not([href]){opacity:.6;cursor:default}
+.vhero{--vtb:clamp(18px,2.4vw,34px);--vch:54px;--vcb:calc(var(--vtb) + 56px + clamp(26px,3.2vw,48px))}
+.vh-tabs{position:absolute;z-index:5;left:var(--gut);right:var(--gut);bottom:var(--vtb);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,26px)}
+.vh-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:56px;padding:14px 0 0;background:none;border:0;color:rgba(255,255,255,.62);cursor:pointer;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;text-align:left;transition:color .35s}
+.vh-tab .n{opacity:.8}
+.vh-tab .t{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vh-tab:hover,.vh-tab.is-cur{color:#fff}
+.vh-tab .bar{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.vh-tab .bar b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.vh-tab.is-cur .bar b{transform:scaleX(1)}
+.vhero.vh-auto .vh-tab.is-cur .bar b{animation:vhbar var(--vh-dur,7000ms) linear forwards}
+.vhero.vh-hold .vh-tab.is-cur .bar b{animation-play-state:paused}
+@keyframes vhbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vh-tab:focus-visible{outline:2px solid var(--brand);outline-offset:6px}
+@media (min-width:761px){.vh-ui{bottom:calc(var(--vtb) + 56px + 18px)}}
+@media (max-width:760px){
+  .vhero{--vtb:52px;--vch:52px;--vcb:calc(var(--vtb) + 64px + 24px)}
+  .vh-media .lab{top:calc(var(--hh) + 74px)}
+  .vh-name{font-size:clamp(36px,11.6vw,72px)}
+  .vh-tab{min-height:64px;letter-spacing:.12em;font-size:10px}
+  .vh-cta{min-height:52px;padding:0 20px;letter-spacing:.12em}
+  .vh-desc .tag{display:inline-block;margin:6px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .vh-media,.vh-media.is-cur,.vh-txt > *,.vh-txt.is-cur > *{transition-duration:.01s;transition-delay:0s}
+  .vh-txt > *{transform:none}
+}
+/* V16: 제품 리스트는 V14 동작 그대로(시차 · 호버). 사진 카드만: 사진 전체를 덮던 어두운 그라디언트·호버 막을 없애고, 글자 뒤에만 약한 그림자를 둠 */
+.pcard .ph.has-img img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.pcard .ph[data-ph="PRODUCT-01"] img{object-position:50% 52.5%}
+.pcard .ph[data-ph="PRODUCT-02"] img{object-position:50% 50.5%}
+.pcard .ph[data-ph="PRODUCT-03"] img{object-position:50% 56%}
+/* V18: TRUSTED BY INSTALLERS — 왼쪽 글 / 오른쪽 9:16 영상 슬라이더 */
+.trust{position:relative;padding:clamp(84px,9vw,150px) var(--gut);overflow:hidden}
+.trust-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;grid-template-areas:"copy player" "ctrl player";column-gap:clamp(36px,7vw,120px);row-gap:clamp(28px,3vw,44px);align-items:start}
+.trust-copy{grid-area:copy}
+.trust h2{font-size:clamp(44px,7.4vw,128px);font-weight:200;letter-spacing:-.05em;line-height:.92;text-transform:uppercase;margin:clamp(24px,3vw,44px) 0 clamp(24px,2.6vw,38px)}
+.trust .lede{max-width:27em;margin:0}
+.trust-pts{list-style:none;margin:clamp(26px,2.8vw,42px) 0 clamp(22px,2.4vw,34px);padding:0;max-width:34em;counter-reset:tp}
+.trust-pts li{display:flex;gap:clamp(16px,2vw,28px);align-items:baseline;padding:clamp(14px,1.4vw,20px) 0;border-top:1px solid var(--line-d);font-size:var(--fs-body);letter-spacing:.01em;color:rgba(255,255,255,.88)}
+.trust-pts li:last-child{border-bottom:1px solid var(--line-d)}
+.trust-pts li::before{counter-increment:tp;content:"0" counter(tp);font:400 var(--fs-label)/1 var(--mono);letter-spacing:.16em;color:rgba(255,255,255,.5)}
+/* 슬라이드별 정보(후기·이름·지역·인스타) — 값이 있는 줄만 나타남. 모든 슬라이드가 같은 칸에 겹쳐 있어 높이는 가장 긴 것에 맞춰 고정 */
+.ts-details{display:grid}
+.ts-details.has{margin-top:clamp(28px,3.2vw,48px)}
+.ts-d{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s;min-width:0}
+.ts-d.on{opacity:1;visibility:visible;transition:opacity .6s var(--ease) .1s,visibility 0s}
+.ts-d:empty{display:none}
+.ts-q{margin:0 0 clamp(18px,2vw,28px);font-size:clamp(22px,2.5vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.22;max-width:21em;text-wrap:balance}
+.ts-who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.ts-name{font-size:var(--fs-body);font-weight:500;letter-spacing:.01em}
+.ts-loc{font:400 var(--fs-label)/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.ts-ig{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:var(--fs-ui);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#fff;border-bottom:1px solid currentColor;padding:6px 0}
+.ts-ig:hover{color:var(--brand-hi)}
+.ts-ig svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+.ts-ctrl{grid-area:ctrl;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ts-arrow{width:54px;height:54px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.ts-arrow:hover{background:#fff;color:var(--ink);border-color:#fff}
+.ts-arrow svg{width:20px;height:12px}
+.ts-dots{display:flex;align-items:center;margin-left:8px}
+.ts-dot{position:relative;width:34px;height:44px;border:0;background:none;cursor:pointer;padding:0}
+.ts-dot::before{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.3);transition:background .3s}
+.ts-dot[aria-current=true]{width:58px}
+.ts-dot[aria-current=true]::before{background:#fff}
+.ts-dot:hover::before{background:rgba(255,255,255,.7)}
+.ts-arrow:focus-visible,.ts-dot:focus-visible,.tv-hit:focus-visible,.ts-ig:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ts-player{grid-area:player;width:clamp(250px,26vw,420px)}
+.ts-view{position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;background:#111214}
+.ts-view:active{cursor:grabbing}
+.ts-track{display:flex;transition:transform .6s var(--ease);will-change:transform}
+.ts-track.is-drag{transition:none}
+.tv{position:relative;flex:0 0 100%;aspect-ratio:9/16;margin:0;overflow:hidden;background:#111214}
+.tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#111214}
+.tv-ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#17181b;border:1px dashed rgba(255,255,255,.28);font-size:var(--fs-ui);color:rgba(255,255,255,.7);letter-spacing:.04em}
+.tv-ph small{font:400 var(--fs-label)/1.5 var(--mono);letter-spacing:.1em;opacity:.8}
+.tv.is-miss .tv-ph{display:flex}
+.tv.is-miss video{visibility:hidden}
+.tv-hit{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tv.is-miss .tv-hit{display:none}
+.tv-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(10,10,11,.78);border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.tv-play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.tv.is-playing .tv-play{opacity:0;transform:scale(.8)}
+.tv-hint{position:absolute;left:14px;bottom:14px;display:none;align-items:center;gap:8px;padding:8px 12px;background:rgba(10,10,11,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:400 var(--fs-label)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;pointer-events:none}
+.tv-hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4}
+.tv.is-playing.is-muted .tv-hint{display:inline-flex}
+@media (max-width:900px){
+  .trust-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"copy" "player" "ctrl"}
+  .trust h2{font-size:clamp(44px,13vw,84px)}
+  .ts-player{width:min(100%,360px);margin:0 auto}
+  .ts-ctrl{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.ts-track,.ts-d,.ts-d.on,.tv-play,.ts-arrow{transition-duration:.01s;transition-delay:0s}}
+/* V16: 컬러 비교 섹션 */
+.cc-col{clip-path:inset(0 0 0 var(--cc));will-change:clip-path}
+.cc-bar{position:absolute;top:0;bottom:0;left:var(--cc);width:0;pointer-events:none;will-change:left}
+.cc{position:relative;padding:clamp(8px,1.4vw,24px) 0 clamp(64px,7.5vw,120px);overflow:hidden;scroll-margin-top:8px}
+.cc::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(24px,3vw,48px);background:linear-gradient(180deg,var(--paper),rgba(242,241,238,0));pointer-events:none}   /* 위 OUR PRODUCTS 와 같은 종이색 — 경계에서만 아주 미세하게 이어 줌 */
+.cc-head{padding:0 var(--gut);margin-bottom:clamp(20px,3vw,44px);position:relative}
+.cc-h{font-size:clamp(34px,5.2vw,84px);font-weight:200;letter-spacing:-.04em;line-height:1;text-transform:uppercase;margin:clamp(22px,2.6vw,38px) 0 clamp(14px,1.6vw,22px);text-wrap:balance}
+.cc-sub{font-size:var(--fs-body);line-height:1.65;color:var(--mute-l);max-width:36em;margin:0}
+.cc-stage{position:relative;width:min(calc(100% - 2 * var(--gut)),960px);margin:0 auto;aspect-ratio:1715/860;--cc:50%;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+/* 사진은 양끝이 잘린 누끼라서, 줄어든 크기에서는 양 끝을 부드럽게 풀어 줌(경계선이 보이지 않게) */
+.cc-pic{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.cc-floor{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 58% 11% at 52% 80%,rgba(10,10,11,.1) 0,rgba(10,10,11,0) 100%)}
+.cc-shadow,.cc-img{position:absolute;left:0;width:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.cc-shadow{top:0;height:100%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%)}
+.cc-img{top:4.651%;height:87.791%}
+.cc-col{clip-path:inset(0 0 0 var(--cc));will-change:clip-path}
+.cc-bar{position:absolute;top:0;bottom:0;left:var(--cc);width:0;pointer-events:none;will-change:left}
+.cc-bar::before{content:"";position:absolute;left:-.5px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(10,10,11,0) 0,rgba(10,10,11,.7) 18%,rgba(10,10,11,.7) 82%,rgba(10,10,11,0) 100%);box-shadow:0 0 0 .5px rgba(255,255,255,.5)}
+.cc-knob{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1px solid rgba(10,10,11,.85);background:rgba(255,255,255,.94);box-shadow:0 2px 16px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;gap:5px;color:var(--ink);pointer-events:auto;cursor:ew-resize;transition:background .3s,transform .3s var(--ease)}
+.cc-knob svg{width:7px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2}
+.cc-stage.is-drag .cc-knob,.cc-knob:hover{background:#fff;transform:scale(1.06)}
+.cc-opts{display:flex;justify-content:space-between;width:min(calc(100% - 2 * var(--gut)),960px);margin:clamp(6px,1.2vw,16px) auto 0}
+.cc-opt{appearance:none;background:none;border:0;border-bottom:1px solid transparent;padding:12px 2px;min-height:44px;color:var(--ink);font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;opacity:.5;transition:opacity .3s,border-color .3s}
+.cc-opt:hover,.cc-opt.is-on{opacity:1}
+.cc-opt.is-on{border-bottom-color:var(--ink)}
+.cc-opt:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cc-knob:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.cc-stage.is-drag{cursor:grabbing}
+@media (max-width:760px){.cc-knob{width:44px;height:44px;margin:-22px 0 0 -22px}}
+@media (prefers-reduced-motion:reduce){.cc-knob,.cc-opt{transition:none}}
+/* V12: 확대 버튼(카드 전체를 덮음 → 마우스 클릭·터치 탭·키보드 Enter 가 모두 같은 경로) */
+/* V19: 확대 상태 고화질 이미지(thumbnail 위에 겹쳐 서서히 나타남) */
+.pcard .frame .pc-detail{position:absolute;inset:0;width:100%;height:100%;z-index:1;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity .6s var(--ease);pointer-events:none;background:#0b0c0e}
+.pcard .frame .pc-detail.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.pcard .frame .pc-detail{transition-duration:.01s}}
+.pcard .pc-txt{pointer-events:none}
+.pc-open{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pc-open:focus-visible{outline:none}
+.pc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pc-close{position:absolute;z-index:4;top:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,24px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(10,10,11,.38);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s,background .25s}
+.pc-close:hover{background:rgba(10,10,11,.7)}
+.pc-close svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.2;fill:none}
+.pcard.is-open .pc-close{opacity:1;visibility:visible;transition:opacity .45s .12s,visibility 0s,background .25s}
+.pcard.is-open .pc-open{pointer-events:none}
+/* 확대 상태: 리스트 컨테이너 자체가 재배치 — 나머지 카드는 폭 0으로 접히고 선택 카드가 왼쪽 끝에서 넓어짐(폭·간격·스크롤 위치는 JS 가 한 진행값 p 로 계산) */
+.rail.is-open{overflow-x:hidden;scroll-snap-type:none;cursor:default}
+.rail.is-open .pcard{height:var(--ph);flex-shrink:0;min-width:0}
+.rail.is-open::after{content:"";flex:0 0 100vw}  /* 스크롤 범위 확보용 빈 칸(폭에는 영향 없음) */
+.rail.is-open .pcard .frame{aspect-ratio:auto;flex:1 1 0;min-height:0}
+.rail.is-open .pcard .pc-txt{flex:none;height:var(--pth);overflow:hidden}
+.rail.is-open .pcard:not(.is-sel){pointer-events:none;filter:none}
+/* 링 커서(영상: 올리면 작은 링, 누르면 큰 링) — 마우스 + 호버 가능한 기기에서만 */
+.pc-ring{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid rgba(255,255,255,.92);border-radius:50%;pointer-events:none;z-index:70;opacity:0;scale:.4;transition:opacity .25s,scale .35s var(--ease);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.pc-ring.on{opacity:1;scale:1}
+.pc-ring.on.press{scale:2.5}
+.rail.ring-on .pc-open{cursor:none}
+/* 처음 보일 때 왼쪽부터 순서대로 아래→위로 등장(영상 2.4~3.6초) */
+.rail.pc-pre .pcard{clip-path:inset(100% 0 0 0)}
+.rail.pc-pre .pcard.pc-in{clip-path:inset(0 0 0 0);transition:clip-path 1.05s var(--ease) calc(var(--i,0)*.1s),filter .5s var(--ease)}
+@media (max-width:920px){
+  .pcard .frame{aspect-ratio:4/5.7}
+}
+@media (prefers-reduced-motion:reduce){
+  .pcard,.pcard .pc-txt,.pcard .pc-txt::before{transition-duration:.01s;transition-delay:0s}
+  .pc-ring{display:none}
+}
+
+/* ── V25 제품 갤러리 (레퍼런스: 사선 패널) ─────────────────────────────── */
+#products .legend{margin-top:clamp(16px,1.8vw,24px)}
+#products .legend>span>span::before{display:none}
+#products .legend>span::before{background:currentColor}
+#products .legend>span+span::before{background:transparent;border:1px solid currentColor}
+.pgal{position:relative;margin:clamp(28px,3.4vw,48px) var(--gut) 0;--H:clamp(420px,64vh,660px);--s:min(calc(var(--H)*.22),8.5vw)}
+.pgal-list{display:flex;height:var(--H);margin:0;padding:0;list-style:none}
+.pnl{position:relative;flex:0 0 calc((100% + 4 * var(--s)) / 5);height:100%;margin-left:calc(-1 * var(--s));clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:#0e0f11}
+.pnl:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.pnl:last-child{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+.pnl+.pnl::after{content:"";position:absolute;inset:0;z-index:3;background:var(--ink);clip-path:polygon(var(--s) 0,calc(var(--s) + 3px) 0,3px 100%,0 100%);pointer-events:none}
+.pnl-b{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+.pnl-b:focus-visible{outline:none}
+.pnl .frame{position:absolute;inset:0;margin:0}
+.pnl .ph{filter:grayscale(100%);transition:filter .4s ease}
+.pnl .lab{top:16px;bottom:auto;left:calc(var(--s) + 14px);z-index:1}
+.pnl .ph img{object-position:50% 50%}
+.pnl .ph[data-ph="PRODUCT-01"] img{object-position:33% 50%}
+.pnl .ph[data-ph="PRODUCT-02"] img{object-position:28% 50%}
+.pnl .ph[data-ph="PRODUCT-03"] img{object-position:100% 50%}
+.pnl .ph[data-ph="PRODUCT-05"] img{object-position:55% 50%}
+.pnl .ph[data-ph="PRODUCT-06"] img{object-position:50% 50%}   /* 전면 유리 오버레이(SVG)와 같은 기준(가운데) */
+.pnl-t{position:absolute;z-index:2;left:calc(var(--s) * .25 + clamp(20px,2.2vw,34px));bottom:clamp(34px,6vh,60px);display:block;color:#fff;pointer-events:none}
+.pnl-t{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.pnl .frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5));pointer-events:none;z-index:1}   /* 글자 뒤 바닥 쪽만 살짝 어둡게(밝은 사진에서도 글자가 읽히도록) */
+.pnl-l1,.pnl-n{display:block;white-space:nowrap;font-size:clamp(14px,1.3vw,20px);font-weight:500;letter-spacing:.04em;line-height:1.3;text-transform:uppercase}
+.pnl-v{display:block;margin-top:clamp(12px,2vh,20px);white-space:nowrap;font-size:clamp(11px,.85vw,13px);font-weight:400;letter-spacing:.14em;line-height:1.3;text-transform:uppercase;opacity:.86;width:max-content;border-bottom:1px solid transparent;transition:border-color .3s}
+.pnl-b:focus-visible .pnl-t{outline:2px solid currentColor;outline-offset:8px}
+.pnl-b:focus-visible .pnl-v{border-bottom-color:currentColor}
+.pnl-b:focus-visible .ph{filter:grayscale(0%)}
+@media (hover:hover){.pnl:hover .ph{filter:grayscale(0%)}.pnl:hover .pnl-v{border-bottom-color:currentColor}}
+.pnl:has(.gl-hit:focus-visible) .ph{filter:grayscale(0%)}
+.pnl.is-mid .ph,.pnl-b:active .ph{filter:grayscale(0%)}
+/* V32 호버 확대: 컬러 전환과 같은 시간·같은 곡선으로 동시에 시작. 확대는 이미지(.ph)와 전면 유리 오버레이(.glass)에만 적용 → 유리 좌표가 사진과 항상 일치.
+   패널 자체(li)·글자·VIEW MORE 는 움직이지 않고, 패널의 clip-path 가 확대된 이미지를 사선 패널 안에서 잘라 줍니다. */
+.pnl .ph,.pnl .glass{transform:scale(1);transform-origin:50% 50%;transition:filter .45s var(--ease),transform .45s var(--ease)}
+@media (hover:hover){.pnl:hover .ph,.pnl:hover .glass{transform:scale(1.05)}}
+.pnl-b:focus-visible .ph,.pnl:has(.pnl-b:focus-visible) .glass,.pnl:has(.gl-hit:focus-visible) .ph,.pnl:has(.gl-hit:focus-visible) .glass{transform:scale(1.05)}
+.pnl.is-mid .ph,.pnl.is-mid .glass{transform:scale(1.05)}
+.pnl-b:active .ph{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.pnl .ph,.pnl .glass{transform:none !important;transition:filter .01s}}
+/* 상세 화면 */
+.pdet{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:calc(var(--H) * .8) minmax(0,1fr);background:var(--ink);color:var(--fg-d);visibility:hidden;opacity:0;clip-path:inset(0 var(--r,0px) 0 var(--l,0px));transition:clip-path .6s var(--ease),opacity .35s,visibility 0s .6s}
+.pdet.is-on{visibility:visible;opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .6s var(--ease),opacity .3s,visibility 0s}
+.pdet-media{position:relative;margin:0;overflow:hidden;min-height:0}
+.pdet-media .ph{position:absolute;inset:0}
+.pdet-media .ph img{object-position:50% 50%}
+.pdet-txt{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(28px,3.4vw,56px);gap:0;min-width:0}
+.pdet .cat{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;opacity:.78}
+.pdet h3{font-size:clamp(26px,2.8vw,44px);font-weight:200;letter-spacing:-.03em;line-height:1.08;text-transform:uppercase;margin:0 0 clamp(14px,1.6vw,22px)}
+.pdet-desc{font-size:var(--fs-body);line-height:1.6;opacity:.74;max-width:26em;margin:0 0 clamp(24px,2.6vw,38px)}
+.pdet .link{color:inherit}
+.pdet-close{position:absolute;z-index:6;top:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,24px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(10,10,11,.38);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.pdet-close:hover{background:rgba(10,10,11,.7)}
+.pdet-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pdet-close svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.2;fill:none}
+@media (max-width:820px){
+  .pgal{--s:26px;--ph:clamp(250px,36svh,320px)}
+  .pnl .ph[data-ph="PRODUCT-01"] img{object-position:50% 86%}
+  .pnl .ph[data-ph="PRODUCT-02"] img{object-position:50% 100%}
+  .pnl .ph[data-ph="PRODUCT-03"] img{object-position:50% 89%}
+  .pnl .ph[data-ph="PRODUCT-05"] img{object-position:50% 95%}
+  .pnl .ph[data-ph="PRODUCT-06"] img{object-position:50% 50%}
+  .pnl .lab{left:20px}
+  .pgal-list{flex-direction:column;height:auto}
+  .pnl{flex:0 0 var(--ph);width:100%;height:var(--ph);margin-left:0;margin-top:calc(-1 * var(--s));clip-path:polygon(0 var(--s),100% 0,100% calc(100% - var(--s)),0 100%)}
+  .pnl:first-child{margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
+  .pnl:last-child{clip-path:polygon(0 var(--s),100% 0,100% 100%,0 100%)}
+  .pnl+.pnl::after{clip-path:polygon(0 var(--s),100% 0,100% 3px,0 calc(var(--s) + 3px))}
+  .pnl-t{left:20px;bottom:calc(var(--s) + 12px);max-width:calc(100% - 40px)}
+  .pnl:last-child .pnl-t{bottom:24px}
+  .pnl-l1,.pnl-n{font-size:17px}
+  .pnl-v{font-size:12px;margin-top:12px}
+  .pdet{position:fixed;inset:0;z-index:90;grid-template-columns:1fr;grid-template-rows:minmax(0,52svh) auto;overflow-y:auto;clip-path:inset(0);transition:opacity .35s,visibility 0s .35s}
+  .pdet.is-on{clip-path:inset(0);transition:opacity .3s,visibility 0s}
+  .pdet-txt{justify-content:flex-start;padding:26px var(--gut) 40px}
+}
+body.pdet-lock{overflow:hidden}
+/* V27: MIRACLE VISION 전면 유리 — 클릭하면 유리 영역 안에서만 빛이 번짐 (SVG 가 사진과 같은 좌표계 1600×2000 · 같은 방식(slice)으로 늘어나 어긋나지 않음) */
+.glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.pnl .glass{z-index:2}
+.pdet-media .glass{z-index:2}
+.gl-hit{pointer-events:all;cursor:pointer;fill:transparent;outline:none;-webkit-tap-highlight-color:transparent}
+.gl-hit:focus-visible{fill:rgba(255,255,255,.1);stroke:#fff;stroke-width:3px;vector-effect:non-scaling-stroke}
+.gl-fx{pointer-events:none}   /* 흰 선루프 천 위에서도 보이도록 차가운 푸른 톤의 빛(화이트 + 쿨블루) */
+.gl-core,.gl-wash,.gl-sheen{opacity:0;pointer-events:none}
+.gl-core{transform-box:fill-box;transform-origin:center}
+
+@media (prefers-reduced-motion:reduce){.pnl .ph,.pnl-v,.pdet,.pdet.is-on{transition-duration:.01s}}
+.prog{height:1px;background:var(--line-l);margin:30px var(--gut) 0;position:relative}
+.prog i{position:absolute;left:0;top:-.5px;height:2px;background:var(--ink);width:16%;transition:width .2s}
+
+/* 기술 — V26: 6 Layers (V21 구성 복구) */
+.tech-top{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;margin-bottom:clamp(40px,6vw,90px)}
+.tech-top .h2{grid-column:1/9}
+.tech-top .lede{grid-column:9/13;align-self:end}
+.tech-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,6vw,110px);align-items:start}
+.sticky{position:sticky;top:calc(var(--hh) + 3vh);height:calc(100svh - var(--hh) - 6vh);min-height:480px;display:flex;flex-direction:column;justify-content:space-between}
+.stage{perspective:1500px;flex:1;display:grid;place-items:center;min-height:300px}
+.stack{--zs:36px;position:relative;width:min(320px,62%);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-36deg) translateY(10%)}
+.layer{position:absolute;inset:0;border:1px solid rgba(10,10,11,.5);background:rgba(10,10,11,.06);transform:translateZ(calc(var(--z)*var(--zs)));transition:transform .7s var(--ease),background .5s,opacity .5s,border-color .5s;opacity:.55}
+.layer span{position:absolute;right:12px;top:10px;font:400 12px/1 var(--mono);letter-spacing:.1em;transform:rotate(36deg)}
+.layer.on{transform:translateZ(calc(var(--z)*var(--zs) + 28px));background:rgba(10,10,11,.9);border-color:var(--ink);opacity:1;color:#fff}
+.layer:not(.on) span{color:var(--ink)}
+.cnt{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line-l);padding-top:16px}
+.cnt b{font-size:clamp(46px,6vw,92px);font-weight:200;letter-spacing:-.05em;line-height:.9}
+.cnt small{font:400 var(--fs-label)/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute-l);text-align:right;max-width:220px}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line-l);padding:40px 0;opacity:.34;transition:opacity .6s}
+.step.on{opacity:1}
+.step:last-child{min-height:60vh}
+.step .no{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;margin-bottom:22px}
+.step h3{font-size:clamp(28px,3.6vw,58px);font-weight:200;letter-spacing:-.04em;line-height:1.02;text-wrap:balance;margin-bottom:22px}
+.step p{font-size:var(--fs-body);color:var(--mute-l);max-width:30em}
+@media (max-width:900px){
+  .tech-top .h2,.tech-top .lede{grid-column:1/-1}
+  .tech-grid{grid-template-columns:1fr}
+  .sticky{position:static;height:auto;min-height:0}
+  .stage{min-height:400px;margin-top:40px}
+  .stack{--zs:26px;width:min(240px,58%);transform:rotateX(60deg) rotateZ(-36deg) translateY(18%)}
+  .step{min-height:0;opacity:1;padding:30px 0}
+  .step:last-child{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.layer,.step{transition:none}}
+
+/* V26: 6 Layers 를 현재 사이트의 블랙·다크 톤에 맞춤(색만 바꿈, 구조·동작은 V21 그대로) */
+#technology.dark .layer{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.05)}
+#technology.dark .layer.on{background:rgba(242,241,238,.94);border-color:#fff;color:var(--ink)}
+#technology.dark .layer:not(.on) span{color:rgba(255,255,255,.7)}
+#technology.dark .cnt{border-top-color:var(--line-d)}
+#technology.dark .cnt small{color:var(--mute-d)}
+#technology.dark .step{border-top-color:var(--line-d)}
+#technology.dark .step p{color:var(--mute-d)}
+#technology.dark .lede{color:var(--mute-d)}
+
+/* 파트너십 */
+.partner{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.partner .bg{position:absolute;inset:0;background:#0b0c0e;overflow:hidden}
+/* 시공 영상: 포스터(아래) + 영상(위). 영상은 재생이 시작되면 부드럽게 나타납니다. object-position 은 스크립트가 장면마다 정합니다(--vx, --vy). */
+.pv-poster,.pv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--vx,50%) var(--vy,50%)}
+.pv-video{opacity:0;transition:opacity .9s var(--ease)}
+.pv-video.on{opacity:1}
+.partner.pfail .pv-video,.partner.pfail .pv-toggle{display:none}
+.pv-toggle{position:absolute;z-index:3;right:var(--gut);top:calc(var(--hh) + 16px)}
+/* 어두운 시네마틱 톤: 전체를 살짝 어둡게(30%) + 아래쪽(글자 영역) + 왼쪽(글자 영역)만 더 어둡게. 블러·비네팅은 쓰지 않습니다. */
+.partner .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.52) 30%,rgba(10,10,11,0) 60%),linear-gradient(90deg,rgba(10,10,11,.42) 0%,rgba(10,10,11,0) 55%),rgba(10,10,11,.30)}
+.partner-in{position:relative;z-index:2;padding:0 var(--gut) clamp(56px,8vw,120px);width:100%}
+.partner h2{margin:24px 0 28px;max-width:11em}
+.partner .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:36px}
+
+/* 문의 */
+.contact-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.contact-grid .h2{grid-column:1/8}
+.contact-grid .side{grid-column:8/13;display:flex;flex-direction:column;gap:30px}
+.clist{border-top:1px solid var(--line-l)}
+.clist li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line-l);font-size:var(--fs-body)}
+.clist span{font:400 var(--fs-label)/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute-l)}
+.clist a{text-decoration:none}
+.note{font:400 var(--fs-label)/1.6 var(--mono);letter-spacing:.06em;color:var(--mute-l)}
+@media (max-width:900px){.contact-grid .h2,.contact-grid .side{grid-column:1/-1}}
+
+/* 푸터 */
+footer{background:var(--ink);padding:clamp(64px,8vw,120px) var(--gut) 90px;border-top:1px solid var(--line-d)}
+.f-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:40px}
+.f-grid h3{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute-d);margin-bottom:18px}
+.f-grid a{display:block;text-decoration:none;font-size:clamp(14px,1vw,16px);padding:6px 0;color:var(--mute-d);transition:color .3s}
+.f-grid a:hover{color:#fff}
+.f-logo{font-size:clamp(26px,4vw,52px);font-weight:200;letter-spacing:.3em;text-transform:uppercase}
+.f-logo-img{display:inline-block;line-height:0;text-decoration:none}
+.f-logo-img img{display:block;height:clamp(30px,3.4vw,46px);width:auto;max-width:100%}
+.f-logo-img:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.f-contact{list-style:none;margin:14px 0 0;padding:0}
+.f-contact li{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:20px;padding:6px 0;font-size:clamp(14px,1vw,16px);line-height:1.4;color:var(--mute-d)}
+.f-contact .k{flex:0 0 156px;white-space:nowrap;font:400 var(--fs-label)/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.f-contact a{display:inline-block;padding:0;color:var(--mute-d);text-decoration:none;transition:color .3s}
+.f-contact a:hover{color:#fff}
+.f-contact a:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.f-legal{display:flex;gap:22px;flex-wrap:wrap}.f-legal a{color:inherit;text-decoration:none;transition:color .3s}.f-legal a:hover{color:#fff}
+.f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:22px;border-top:1px solid var(--line-d);font:400 var(--fs-label)/1.6 var(--mono);letter-spacing:.08em;color:var(--mute-d)}
+@media (max-width:860px){.f-grid{grid-template-columns:1fr 1fr}.f-grid>:first-child{grid-column:1/-1}}
+@media (max-width:860px){.f-soc{grid-column:1/-1;display:flex;flex-wrap:wrap}.f-soc h3{flex:0 0 100%}.f-soc a{flex:0 0 50%;box-sizing:border-box;padding-right:12px}}
+@media (max-width:380px){.f-contact .k{flex-basis:100%}}
+
+/* 등장 효과 (움직임 줄이기 설정이면 적용 안 됨) */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:1;transform:none}   /* V322: 스크롤 등장 효과 제거 — 콘텐츠가 숨겨졌다 나타나지 않음 */
+  .js .rv.in{opacity:1;transform:none}
+  .js .words .w{display:inline-block}   /* V322: 단어별 스크롤 등장 제거 */
+  .js .words.in .w{opacity:1;transform:none}
+  .js .row .big{color:transparent;-webkit-text-stroke:1px #fff;transition:color 1.2s .2s}
+  .js .row.in .big{color:#fff}
+}
+
+/* 언어 전환 (EN / KR) */
+.hdr-r{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
+.hdr-cta{display:flex;align-items:center;gap:10px;margin-left:clamp(8px,1.2vw,20px)}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:6px;font-family:inherit;font-weight:500;font-size:13.5px;line-height:1;letter-spacing:.01em;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.hbtn-dark{background:#222;color:#fff;border-color:rgba(255,255,255,.22)}
+.hbtn-dark:hover{background:#333;border-color:rgba(255,255,255,.4)}
+.hbtn-light{background:#fff;color:#111;border-color:#111}
+.hbtn-light:hover{background:#e9e9e9}
+.hbtn:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.m-cta{display:flex;gap:10px;margin:0 0 6px}
+.mnav .m-cta .hbtn{display:inline-flex;flex:1;font-size:15px;font-weight:500;letter-spacing:.01em;line-height:1;height:48px;padding:0 12px;border:1px solid transparent}
+.mnav .m-cta .hbtn-dark{border-color:rgba(255,255,255,.22)}
+.mnav .m-cta .hbtn-light{border-color:#111}
+.dp-toast{position:fixed;top:calc(var(--hh) + 10px);right:var(--gut);z-index:60;max-width:min(320px,calc(100vw - 2*var(--gut)));padding:12px 16px;border-radius:6px;background:#fff;color:#111;font-size:13px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+.dp-toast.on{opacity:1;visibility:visible;transform:none}
+@media (max-width:1180px){.hdr-cta{display:none}}
+@media (min-width:1181px) and (max-width:1380px){.hbtn{padding:0 14px;font-size:13px;height:38px}.hdr-cta{gap:8px}}
+@media (min-width:1181px) and (max-width:1380px){.nav,.util,.hdr-r{gap:clamp(12px,1.5vw,20px)}}   /* 언어 버튼이 늘어난 만큼 좁은 데스크톱에서 메뉴 간격을 줄임 */
+@media (max-width:1180px){.hdr-r{gap:4px}}
+
+/* 작은 화면: 12열 격자를 1열로 (맨 마지막에 두어 우선 적용) */
+@media (max-width:900px){
+  .contact-grid{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+/* ═════ Dealer Portal 전용 스타일 (V33 → V40 레이아웃 재구성) — 색·글꼴·간격 토큰은 위 공통 CSS(:root)를 그대로 씁니다 ═════ */
+.dl-sec{position:relative;padding:clamp(84px,9vw,150px) var(--gut);background:var(--ink)}
+.dl-sec.alt{background:#0f1012;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
+.dl-h2{margin-top:clamp(18px,2vw,28px);font-size:clamp(34px,4.8vw,80px);font-weight:300;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+.dl-lede{margin-top:clamp(16px,1.8vw,26px);font-size:var(--fs-lede);line-height:1.65;color:var(--mute-d);max-width:36em}
+.dl-card{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.035);transition:border-color .4s var(--ease),background .4s var(--ease)}
+/* 자리표시(이미지·영상 자리) — 문구는 시안 그대로, 실제 파일은 아래 스크립트의 DL_MEDIA 에서 연결 */
+.dl-ph{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(135deg,#17181b,#0d0e10);border:1px solid rgba(255,255,255,.1);border-radius:14px;color:var(--mute-d)}
+.dl-ph::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 0%,rgba(96,224,225,.07),transparent 60%);pointer-events:none}
+.dl-ph span{position:relative;font:400 var(--fs-label)/1.5 var(--mono);letter-spacing:.06em}
+.dl-ph img,.dl-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dl-ph.has-media span{display:none}
+.dl-ph.r169{aspect-ratio:16/9}.dl-ph.r1610{aspect-ratio:16/10}
+
+/* 1 · HERO (V40: 이미지 중심 · 버튼 없음) */
+html{scroll-padding-top:8px}
+.dl-hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(28px,5vh,56px);padding:calc(var(--hh) + 40px) var(--gut) clamp(28px,4.5vh,52px);background:var(--ink)}
+.dl-hero-m{position:absolute;inset:0;z-index:-2;border:0;border-radius:0;padding:0;background:#0d0e10}
+.dl-hero-m::before{display:none}
+.dl-hero-m video{object-position:62% 50%;background:#0d0e10}
+.dl-wm .dl-ph[data-slot="why-glue"] img{object-position:34% 40%}
+.dl-wm .dl-ph[data-slot="why-edge"] img{object-position:50% 50%}
+.dl-wm .dl-ph[data-slot="why-roll"] img{object-position:50% 55%}
+.dl-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,11,.55) 0,rgba(10,10,11,0) 30%,rgba(10,10,11,.1) 48%,rgba(10,10,11,.9) 100%),linear-gradient(90deg,rgba(10,10,11,.5),rgba(10,10,11,0) 62%)}
+.dl-h1{font-size:clamp(34px,5.2vw,92px);white-space:nowrap;font-weight:300;letter-spacing:-.05em;line-height:1.02}
+.dl-h1 > span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.dl-h1 > span > i{display:block;font-style:normal}
+.dl-sub{margin-top:clamp(18px,2vw,30px);max-width:30em;font-size:var(--fs-lede);line-height:1.6;color:rgba(244,243,240,.84)}
+.dl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,48px);padding-top:clamp(20px,2.4vw,32px);border-top:1px solid rgba(255,255,255,.22);list-style:none}
+.dl-stats b{display:block;font-size:clamp(26px,3.2vw,52px);font-weight:300;letter-spacing:-.04em;line-height:1.05;color:#fff}
+.dl-stats span{display:block;margin-top:6px;font-size:var(--fs-ui);color:rgba(244,243,240,.78)}
+@media (prefers-reduced-motion:no-preference){
+  .js .dl-h1 > span > i{transform:translateY(108%);animation:dlUp 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--k,0) * .12s)}
+  .js .dl-hero .dl-fade{opacity:0;transform:translateY(18px);animation:dlFade 1s var(--ease) forwards;animation-delay:var(--d,.5s)}
+}
+@keyframes dlUp{to{transform:none}}
+@keyframes dlFade{to{opacity:1;transform:none}}
+
+/* 1-b · 좌측 세로형 내비게이션 (스티키 · 현재 섹션 표시) */
+/* [V223] 좌측 세로형 내비게이션(.dl-sv)과 그에 따른 본문 왼쪽 여백 규칙을 제거함 */
+
+/* 2 · WHY — 레퍼런스형: 미디어(이미지/영상) 위에 타이포를 직접 얹음. 미디어 자리는 이미지·영상 모두 들어갈 수 있음 */
+.dl-wl{--wh:clamp(520px,78vh,720px);margin-top:clamp(40px,5vw,84px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.dl-wb{position:relative;overflow:hidden;height:var(--wh);outline-offset:-3px;background:#0e1012}
+.dl-wb + .dl-wb{border-left:1px solid rgba(255,255,255,.2)}
+.dl-wb:focus-visible{outline:2px solid var(--brand)}
+.dl-wm{position:absolute;inset:0}
+.dl-wm .dl-ph{position:absolute;inset:0;border:0;border-radius:0;padding:0}
+.dl-wm .dl-ph img,.dl-wm .dl-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dl-wb::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,11,0) 45%,rgba(10,10,11,.78) 100%)}
+.dl-wt{position:absolute;z-index:2;left:clamp(18px,2.2vw,40px);right:clamp(18px,2.2vw,40px);bottom:clamp(18px,2.2vw,40px);padding-top:clamp(14px,1.6vw,26px);border-top:1px solid rgba(255,255,255,.55);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(12px,1.4vw,24px);align-items:start;height:clamp(120px,11vw,190px)}
+.dl-wb h3{font-size:clamp(20px,1.8vw,32px);overflow-wrap:anywhere;font-weight:400;letter-spacing:-.04em;line-height:1.08;color:#fff}
+.dl-wb p.dl-wp{font-size:clamp(13px,1vw,16px);line-height:1.45;color:rgba(244,243,240,.8)}
+
+/* 3 · LINEUP */
+.dl-lh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.dl-ulink{font-size:var(--fs-ui);color:#fff;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;transition:color .3s}
+.dl-ulink:hover{color:var(--brand-hi)}
+.dl-tabs{margin-top:clamp(28px,3vw,44px);display:flex;gap:10px;flex-wrap:wrap}
+.dl-tab{font:inherit;font-size:var(--fs-ui);font-weight:400;color:#fff;background:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 20px;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.dl-tab:hover{border-color:#fff}
+.dl-tab[aria-selected="true"]{background:#fff;color:#0a0a0b;border-color:#fff}
+.dl-tab:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.dl-pn{margin-top:clamp(18px,2vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:hidden;min-height:clamp(420px,52vw,640px)}
+.dl-pn-m{border-radius:0;border:0;border-right:1px solid rgba(255,255,255,.12);min-height:100%}
+.dl-pn-i{padding:clamp(22px,3vw,48px);display:flex;flex-direction:column}
+.dl-kick{font:500 var(--fs-label)/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+.dl-pn h3{margin-top:clamp(12px,1.4vw,20px);font-size:clamp(30px,3.2vw,52px);font-weight:300;letter-spacing:-.035em;line-height:1.05;color:#fff}
+.dl-pn .dl-tl{margin-top:clamp(12px,1.4vw,20px);font-size:var(--fs-lede);line-height:1.55;color:var(--mute-d)}
+.dl-chips{margin-top:clamp(14px,1.6vw,22px);display:flex;gap:8px;flex-wrap:wrap}
+.dl-chips span{font-size:var(--fs-ui);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 16px;color:#fff}
+.dl-why-i{margin-top:clamp(18px,2vw,28px);padding-top:clamp(16px,1.8vw,24px);border-top:1px solid var(--line-d)}
+.dl-why-i h4{font-size:var(--fs-ui);font-weight:500;color:var(--mute-d)}
+.dl-why-i ul{margin-top:10px;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:var(--fs-body);line-height:1.5;color:#fff}
+.dl-why-i li{position:relative;padding-left:1.5em}
+.dl-why-i li::before{content:"✓";position:absolute;left:0;color:var(--brand)}
+.dl-todo{color:rgba(244,243,240,.4);font-style:italic}
+.dl-why-i li.dl-todo::before{content:"";}
+.dl-spec{margin-top:clamp(18px,2vw,28px);display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden}
+.dl-spec > div{padding:clamp(10px,1vw,14px) clamp(12px,1.1vw,16px);border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);min-width:0}
+.dl-spec > div:nth-child(3n){border-right:0}.dl-spec > div:nth-last-child(-n+3){border-bottom:0}
+.dl-spec dt{font-size:12.5px;color:var(--mute-d)}
+.dl-spec dd{margin-top:3px;font-size:clamp(14px,1.1vw,17px);font-weight:500;color:#fff;overflow-wrap:anywhere}
+.dl-pn-b{margin-top:auto;padding-top:clamp(20px,2.4vw,32px);display:flex;gap:10px;flex-wrap:wrap}
+.dl-pn-i.dl-sw{animation:dlSw .5s var(--ease)}
+@keyframes dlSw{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dl-tw{margin-top:clamp(28px,3.4vw,52px);overflow-x:auto;border:1px solid rgba(255,255,255,.14);border-radius:16px;-webkit-overflow-scrolling:touch}
+.dl-t{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;font-size:var(--fs-body)}
+.dl-t th,.dl-t td{padding:clamp(13px,1.2vw,18px) clamp(14px,1.4vw,22px);text-align:left;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;transition:background .35s var(--ease)}
+.dl-t thead th{background:#17181b;font-weight:500;color:#fff}
+.dl-t tbody th{font-weight:500;color:#fff;background:#0f1012;position:sticky;left:0;z-index:1}
+.dl-t td{color:var(--mute-d)}
+.dl-t td small{font-size:.8em;color:rgba(244,243,240,.5)}
+.dl-t tr:last-child th,.dl-t tr:last-child td{border-bottom:0}
+.dl-t .on{background:rgba(96,224,225,.07);color:#fff}
+.dl-t thead .on{background:#1d2a2b}
+.dl-t .dl-dp td{white-space:normal}
+.dl-t .dl-dp a{color:#fff;text-decoration:none;border-bottom:1px solid currentColor}
+.dl-t .dl-dp svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+
+/* 4 · PRICING */
+.dl-tiers{margin-top:clamp(36px,4.4vw,70px);display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1vw,16px);align-items:end;list-style:none}
+.dl-tiers > li{height:var(--h);padding:clamp(14px,1.6vw,26px);display:flex;flex-direction:column;justify-content:flex-end;background:#14151a;border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.dl-tiers .dl-tn{font:500 var(--fs-label)/1.2 var(--mono);letter-spacing:.16em;color:var(--mute-d)}
+.dl-tiers .dl-tb{font-size:var(--fs-ui);color:var(--mute-d);margin-top:3px}
+.dl-tiers .dl-tv{margin-top:clamp(8px,1vw,14px);font-size:clamp(18px,1.9vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.1;color:#fff}
+.dl-tiers .dl-ts{font-size:var(--fs-ui);color:var(--mute-d);margin-top:4px}
+.dl-tiers .dl-best{border:2px solid #fff;background:#1a1b20}
+.dl-tiers .dl-best .dl-tv{color:var(--brand)}
+.dl-fn{margin-top:14px;font-size:var(--fs-ui);color:var(--mute-d)}
+.dl-ban{margin-top:clamp(24px,3vw,44px);padding:clamp(24px,3vw,48px);border-radius:16px;background:#1b1c1f;display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.dl-ban .dl-bk{font:500 var(--fs-label)/1.2 var(--mono);letter-spacing:.16em;color:var(--mute-d)}
+.dl-ban h3{margin-top:12px;font-size:clamp(20px,1.9vw,30px);font-weight:500;letter-spacing:-.02em;color:#fff}
+.dl-ban .dl-big{margin-top:6px;font-size:clamp(34px,4.2vw,68px);font-weight:300;letter-spacing:-.04em;line-height:1.05;color:#fff}
+.dl-ban .dl-sm{margin-top:6px;color:var(--mute-d)}
+@media (prefers-reduced-motion:no-preference){
+  /* V322: 티어 카드의 스크롤 등장(clip-path) 제거 — 처음부터 표시 */
+}
+
+/* 5 · GETTING STARTED — 레퍼런스형(좌: 제목·CTA / 우: 2×2 큰 숫자) + 스크롤 연동(데스크톱은 고정 스테이지) */
+#start.dl-sec{padding-top:0;padding-bottom:0}
+.dl-gs{position:relative}
+.dl-gs-stage{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,96px);align-items:center;max-width:1400px;margin:0 auto;padding:clamp(84px,9vw,150px) 0}
+.dl-gs-stage::before{content:"";position:absolute;left:-18%;bottom:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(96,224,225,.16),rgba(96,224,225,0));pointer-events:none;transform:translate3d(calc(var(--g,0) * 18%),calc(var(--g,0) * -14%),0)}
+.dl-gs-l,.dl-steps{position:relative}
+.dl-gs-l .dl-h2{font-size:clamp(32px,3.6vw,60px)}
+.dl-act{display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap}
+.dl-act .dl-lk{display:flex;gap:clamp(14px,1.8vw,26px);flex-wrap:wrap}
+.dl-act small{font-size:var(--fs-ui);color:var(--mute-d)}
+.dl-gs-l .dl-act{margin-top:clamp(24px,2.6vw,40px);flex-direction:column;align-items:flex-start;gap:18px}
+#start.dl-sec{overflow-x:clip}
+.dl-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,72px);row-gap:clamp(40px,7vh,104px);list-style:none}
+.dl-steps > li{position:relative;padding-left:clamp(16px,1.6vw,24px);min-height:clamp(150px,22vh,230px)}
+.dl-steps > li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--brand);transform-origin:top;transform:scaleY(var(--r,1))}
+.dl-steps .dl-n{font-size:clamp(56px,7.4vw,124px);font-weight:300;letter-spacing:-.045em;line-height:1;color:#ecebe8;transform-origin:left bottom;transform:translate3d(0,calc((1 - var(--r,1)) * 36px),0) scale(calc(.94 + .06 * var(--r,1)));opacity:var(--r,1)}
+.dl-steps h3{margin-top:clamp(10px,1.2vw,18px);font-size:clamp(18px,1.5vw,24px);font-weight:500;color:#fff;opacity:var(--r2,1);transform:translate3d(0,calc((1 - var(--r2,1)) * 24px),0)}
+.dl-steps p{margin-top:8px;font-size:var(--fs-body);line-height:1.55;color:var(--mute-d);opacity:var(--r3,1);transform:translate3d(0,calc((1 - var(--r3,1)) * 18px),0)}
+/* V322: 스크롤 고정(sticky) 구간 제거 — 단계 1~4 는 일반 흐름으로 처음부터 표시 */
+@media (max-width:900px){
+  .dl-gs-stage{grid-template-columns:1fr;padding:clamp(72px,16vw,110px) 0}
+  .dl-steps{grid-template-columns:1fr;row-gap:clamp(28px,8vw,44px)}
+  .dl-steps > li{min-height:0}
+}
+
+/* 6 · FIELD + FAQ + CTA */
+.dl-field{margin-top:clamp(36px,4.4vw,72px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,44px);list-style:none}
+.dl-field > li{display:flex;flex-direction:column;gap:18px}
+.dl-field .dl-ph{border-radius:4px}
+.dl-field blockquote{font-size:clamp(17px,1.4vw,22px);font-weight:400;line-height:1.45;letter-spacing:-.01em;color:#fff}
+.dl-field cite{display:block;margin-top:12px;font-style:normal;font-size:var(--fs-ui);color:var(--mute-d)}
+.dl-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,96px);align-items:start;max-width:1400px;margin:0 auto}
+.dl-faq h2{font-size:clamp(32px,4.2vw,68px);font-weight:300;letter-spacing:-.045em;line-height:1.05}
+.dl-faq-l{border-top:1px solid var(--line-d)}
+.dl-faq details{border-bottom:1px solid var(--line-d)}
+.dl-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:clamp(18px,1.9vw,26px) 0;font-size:clamp(17px,1.4vw,22px);font-weight:400;color:#fff}
+.dl-faq summary::-webkit-details-marker{display:none}
+.dl-faq summary::before{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .35s var(--ease)}
+.dl-faq details[open] summary::before{transform:rotate(45deg)}
+.dl-faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.dl-faq details > p{padding:0 0 clamp(18px,1.9vw,26px) 25px;font-size:var(--fs-body);line-height:1.6}
+.dl-faq .dl-more{margin-top:clamp(22px,2.4vw,34px)}
+.dl-end{text-align:center;background:radial-gradient(70% 90% at 50% 100%,rgba(96,224,225,.09),transparent 70%),var(--ink)}
+.dl-end .eyebrow{justify-content:center}
+.dl-end .dl-h2{max-width:14em;margin-left:auto;margin-right:auto}
+.dl-end .dl-lede{margin-left:auto;margin-right:auto}
+.dl-end .dl-cta{margin-top:clamp(28px,3.2vw,48px);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 28px}
+
+/* 반응형 */
+@media (max-width:1100px){
+  .dl-tiers{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .dl-tiers > li{height:auto;min-height:var(--hm,170px)}
+}
+@media (max-width:900px){
+  .dl-h1{font-size:clamp(34px,9.2vw,72px)}
+  .dl-pn{grid-template-columns:1fr;min-height:0}
+  .dl-pn-m{min-height:260px;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .dl-wl{grid-template-columns:1fr}
+  .dl-wb{height:auto;aspect-ratio:4/5}
+  .dl-wb + .dl-wb{border-left:0;border-top:1px solid rgba(255,255,255,.2)}
+  .dl-wt{grid-template-columns:1fr;gap:8px;height:auto}
+  .dl-field{grid-template-columns:1fr}
+  .dl-faq{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .dl-stats{grid-template-columns:repeat(2,1fr);row-gap:22px}
+  .dl-tiers{grid-template-columns:repeat(2,1fr)}
+  .dl-tiers > li.dl-best{grid-column:1/-1}
+  .dl-spec{grid-template-columns:repeat(2,1fr)}
+  .dl-spec > div:nth-child(3n){border-right:1px solid rgba(255,255,255,.14)}
+  .dl-spec > div:nth-child(2n){border-right:0}
+  .dl-spec > div:nth-last-child(-n+3){border-bottom:1px solid rgba(255,255,255,.14)}
+  .dl-spec > div:nth-last-child(-n+2){border-bottom:0}
+  .dl-ban .btn{width:100%;justify-content:center}
+  .dl-end .dl-cta .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.dl-pn-i.dl-sw{animation:none}}
+</style>
+<noscript><style>.rv,.words .w{opacity:1!important;transform:none!important}.pc-more{opacity:1!important;transform:none!important;pointer-events:auto!important}.pc-open,.pc-close{display:none!important}</style></noscript>
+<style>
+/* ═════ 쿠키 동의 배너 + Breadcrumb (V45) ═════ */
+.mc-cb{position:fixed;left:50%;bottom:16px;z-index:80;width:min(720px,calc(100vw - 2 * var(--gut,20px)));padding:16px 18px;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;background:rgba(15,16,18,.97);border:1px solid rgba(255,255,255,.22);color:rgba(244,243,240,.86);font-size:13px;line-height:1.5;transform:translate(-50%,16px);opacity:0;transition:opacity .35s,transform .35s}
+.mc-cb[hidden]{display:none}
+.mc-cb.on{opacity:1;transform:translate(-50%,0)}
+.mc-cb p{flex:1 1 320px;margin:0}
+.mc-cb a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.mc-cb small{display:block;margin-top:4px;color:rgba(244,243,240,.55);font-size:12px}
+.mc-cb small:empty{display:none}
+.mc-cb .mc-b{display:flex;gap:10px;flex:none}
+.mc-cb button{font:inherit;font:500 12px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;padding:13px 18px;cursor:pointer;border:1px solid #fff;background:transparent;color:#fff;transition:background .3s,color .3s}
+.mc-cb button[data-mc="accept"]{background:#fff;color:#000}
+.mc-cb button:hover{background:#fff;color:#000}
+.mc-cb button:focus-visible{outline:2px solid var(--brand,#60E0E1);outline-offset:3px}
+@media (max-width:640px){.mc-cb{bottom:10px;padding:14px}.mc-cb .mc-b{width:100%}.mc-cb button{flex:1}}
+@media (max-width:560px){.mc-cb{bottom:8px;padding:10px 12px;gap:8px;font-size:12px;line-height:1.45}.mc-cb p{flex-basis:100%}.mc-cb small{margin-top:2px}.mc-cb button{padding:10px 8px}}   /* V322: 모바일에서 쿠키 배너가 첫 화면 버튼을 덜 가리도록 높이 축소 */
+@media (prefers-reduced-motion:reduce){.mc-cb{transition:none}}
+.bc{font:400 var(--fs-label,12px)/1.2 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase}
+.bc ol{list-style:none;display:flex;align-items:center;flex-wrap:nowrap;min-width:0}
+.bc li{display:flex;align-items:center;min-width:0;white-space:nowrap}
+.bc li + li::before{content:"";flex:none;width:6px;height:6px;margin:0 .9em;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);opacity:.5}
+.bc a{color:rgba(244,243,240,.62);text-decoration:none;transition:color var(--t-hover,.3s)}
+.bc a:hover{color:#fff}
+.bc a:focus-visible{outline:2px solid var(--brand,#60E0E1);outline-offset:3px}
+.bc [aria-current="page"]{color:#fff;overflow:hidden;text-overflow:ellipsis}
+.bc-hero{position:absolute;top:calc(var(--hh) + 18px);left:var(--gut);right:var(--gut);z-index:2}
+@media (max-width:640px){.bc{letter-spacing:.1em}.bc li + li::before{margin:0 .7em}.bc li:not(:first-child):not(:last-child){display:none}}
+
+/* ── [V223] 3 · LINEUP 레이아웃: 참고 이미지(좌: 흰 목록 행 + 번호/+ 표시, 활성 행은 검정 / 우: 어두운 정보 패널) 구조. 데이터·탭 동작은 그대로 ── */
+.dl-split{margin-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:clamp(480px,44vw,640px);border:1px solid rgba(255,255,255,.14);background:transparent;overflow:hidden}
+.dl-split .dl-tabs{margin:0;display:flex;flex-direction:column;gap:0;flex-wrap:nowrap;background:#0f1012;border-right:1px solid rgba(255,255,255,.1);counter-reset:dlt}
+.dl-split .dl-tab{flex:1;display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);width:100%;text-align:left;border:0;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0;padding:clamp(14px,1.6vw,22px) clamp(18px,2vw,32px);background:#0f1012;color:#fff;font-size:clamp(24px,2.9vw,44px);font-weight:300;letter-spacing:-.03em;line-height:1.1;counter-increment:dlt;transition:background .35s var(--ease),color .35s var(--ease)}
+.dl-split .dl-tab:last-child{border-bottom:0}
+.dl-split .dl-tab::before{content:counter(dlt,decimal-leading-zero);flex:none;width:2.2em;font:400 11px/1 var(--mono);letter-spacing:.14em;opacity:.55}
+.dl-split .dl-tab::after{content:"+";margin-left:auto;flex:none;font-size:20px;font-weight:300;line-height:1}
+.dl-split .dl-tab:hover{background:#17181b}
+.dl-split .dl-tab[aria-selected="true"]{background:#1d2a2b;color:#fff}
+.dl-split .dl-tab[aria-selected="true"]::after{content:"\2212"}
+.dl-split .dl-tab:focus-visible{outline:2px solid var(--brand);outline-offset:-4px}
+.dl-split .dl-pn{margin:0;display:flex;min-height:0;border:0;border-radius:0;background:transparent;overflow:visible}
+.dl-split .dl-pn-m{display:none}
+.dl-split .dl-pn-i{position:relative;flex:1;padding:clamp(22px,2.6vw,40px)}
+.dl-split .dl-kick{order:0;font:400 11px/1 var(--mono);letter-spacing:.16em}
+.dl-split .dl-pn h3{margin-top:12px;font-size:clamp(26px,2.8vw,44px);font-weight:500;letter-spacing:-.02em;text-transform:uppercase;line-height:1.05}
+.dl-split .dl-pn .dl-tl{margin-top:10px;max-width:30em;font-size:var(--fs-ui);line-height:1.55}
+.dl-split .dl-chips{margin-top:14px}
+.dl-split .dl-why-i{margin-top:18px}
+.dl-split .dl-spec{margin-top:clamp(18px,2vw,28px);grid-template-columns:repeat(2,minmax(0,1fr));border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0}
+.dl-split .dl-spec > div{border:0;padding:12px 16px 8px 0}
+.dl-split .dl-spec dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.dl-split .dl-spec dd{font-size:var(--fs-ui);font-weight:400}
+.dl-split .dl-pn-foot{margin-top:auto;padding-top:clamp(24px,3vw,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.dl-split .dl-pn-w{margin:0;text-align:right;margin-left:auto}
+.dl-split .dl-pn-w small{display:block;font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute-d)}
+.dl-split .dl-pn-w b{display:block;margin-top:8px;font-size:clamp(34px,4.4vw,72px);font-weight:300;letter-spacing:-.04em;line-height:1;color:#fff}
+.dl-split .dl-pn-b{margin:0;padding:0}
+@media (max-width:900px){
+  .dl-split{grid-template-columns:1fr;min-height:0}
+  .dl-split .dl-tab{flex:none;padding:18px 18px;font-size:clamp(22px,6vw,30px)}
+  .dl-split .dl-pn-i{padding:22px 18px 24px}
+  .dl-split .dl-pn-w b{font-size:clamp(34px,10vw,52px)}
+}
+/* [V223] Why 이미지: 마우스를 올리면 1.04배로 부드럽게 확대(위치 이동 없음). 영역 밖으로 나가지 않도록 .dl-wb 의 overflow:hidden 안에서만 확대 */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .dl-wm .dl-ph img{transition:transform .9s var(--ease);will-change:transform}
+  .dl-wb:hover .dl-wm .dl-ph img{transform:scale(1.04)}
+}
+
+/* [V223] From the Field 영상 확대: 좌 제목 / 우 영상 */
+.dl-field .dl-ph.has-media[data-zoom]{cursor:zoom-in;position:relative}
+.dl-field .dl-ph.has-media[data-zoom]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dl-field .dl-ph[data-zoom]::after{content:"";position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9'/%3E%3C/svg%3E") center/16px no-repeat;pointer-events:none}
+.dl-lb{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.88);opacity:0;transition:opacity .25s ease;overflow:auto}
+.dl-lb.on{opacity:1}
+.dl-lb-box{position:relative;display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:clamp(28px,4vw,64px);align-items:center;width:min(1080px,100%);margin:auto;padding:clamp(28px,3.5vw,56px);background:#0d0e10;border:1px solid rgba(255,255,255,.1);border-radius:6px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.dl-lb-t{min-width:0}
+.dl-lb-t .k{display:block;font-size:var(--fs-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute-d)}
+.dl-lb-t h3{margin-top:18px;font-size:clamp(22px,2.4vw,34px);font-weight:400;line-height:1.3;letter-spacing:-.01em;color:#fff}
+.dl-lb-o{margin-top:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dl-lb-o small{font-size:var(--fs-ui);color:var(--mute-d);letter-spacing:.08em;text-transform:uppercase}
+.dl-lb-o button{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;padding:2px 0;cursor:pointer;text-align:left}
+.dl-lb-o button:hover{border-color:#fff}
+.dl-lb-v{display:flex;justify-content:center}
+.dl-lb-v video{display:block;width:auto;height:auto;max-width:100%;max-height:78vh;background:#000;border-radius:4px}
+.dl-lb-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.dl-lb-x:hover{background:rgba(255,255,255,.28)}
+.dl-lb-x:focus-visible,.dl-lb-o button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html.dl-lb-lock{overflow:hidden}
+@media (max-width:760px){
+  .dl-lb{padding:12px;align-items:flex-start}
+  .dl-lb-box{grid-template-columns:1fr;gap:20px;padding:64px 18px 22px}
+  .dl-lb-t h3{margin-top:10px}
+  .dl-lb-v video{max-height:50vh}
+}
+@media (prefers-reduced-motion:reduce){.dl-lb{transition:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.miraclecoat-usa.com/dealer-portal/#webpage",
+      "url": "https://www.miraclecoat-usa.com/dealer-portal/",
+      "name": "Dealer Information | MiracleCoat",
+      "description": "Join the MiracleCoat dealer network. See the film lineup, dealer pricing tiers and how to get started.",
+      "isPartOf": {
+        "@id": "https://www.miraclecoat-usa.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://www.miraclecoat-usa.com/dealer-portal/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.miraclecoat-usa.com/dealer-portal/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.miraclecoat-usa.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dealer Information",
+          "item": "https://www.miraclecoat-usa.com/dealer-portal/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="hdr" id="hdr">
+  <a class="logo" href="V322miraclecoat-integrated-preview.html" data-i18n-attr="aria-label:a11y.top" aria-label="MiracleCoat — back to top"><img src="media/miraclecoat-logo-2.png" width="1400" height="211" alt="MiracleCoat" decoding="async" fetchpriority="high"></a>
+  <nav class="nav" data-i18n-attr="aria-label:a11y.nav" aria-label="Main menu">
+    <div class="has-dd">
+      <button class="dd" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd-brand"><span data-i18n="nav.brand">Brand</span><i class="car" aria-hidden="true"></i></button>
+      <div class="dd-panel" id="dd-brand">
+        <ul>
+          <li><a href="V322about-us.html" data-i18n="nav.aboutus">About Us</a></li>
+          <li><a href="V322support.html" data-i18n="nav.support">Support</a></li>
+          <li><a href="V322find-installer.html" data-i18n="nav.find">Find Installer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="has-dd dd-split">
+      <a class="dd-l" href="V322miraclecoat-integrated-preview.html#products" data-i18n="nav.productsLink">Products</a>
+      <button class="dd" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dd-prod" data-i18n-attr="aria-label:nav.productsMenu" aria-label="Products menu"><i class="car" aria-hidden="true"></i></button>
+      <div class="dd-panel" id="dd-prod">
+        <h3 data-i18n="cat.clear">Clear PPF</h3>
+        <ul>
+          <li><a href="V322product-miracle-coat.html">Miracle Clear</a></li>
+          <li><a href="V322product-miracle-m.html">Miracle Clear Satin</a></li>
+          <li><a href="V322product-miracle-eternal.html">Miracle Eternal</a></li>
+        </ul>
+        <h3 data-i18n="cat.color">Color PPF</h3>
+        <ul>
+          <li><a href="V322product-miracle-colorshield.html">Miracle ColorShield</a></li>
+        </ul>
+        <h3 data-i18n="cat.black">Black PPF</h3>
+        <ul>
+          <li><a href="V322product-miracle-phantom.html">Miracle Phantom</a></li>
+        </ul>
+        <h3 data-i18n="cat.wind">Windshield PPF</h3>
+        <ul>
+          <li><a href="V322product-miracle-vision.html">Miracle Vision</a></li>
+        </ul>
+      </div>
+    </div>
+    <a href="V322technology.html" data-i18n="nav.technology">Technology</a>
+    <a href="V322warranty.html" data-i18n="nav.warranty">Warranty</a>
+    <a href="V322dealer-portal.html" aria-current="page" data-i18n="nav.dealerInfo">Dealer Information</a>
+  </nav>
+  <div class="hdr-r">
+    <!-- 헤더 우측 CTA (데스크톱 전용). 모바일은 메뉴 패널 안에 같은 버튼이 있습니다. -->
+    <div class="hdr-cta">
+      <a class="hbtn hbtn-light" id="ctaDealer" data-dealer-entry href="V322dealer-login.html" data-link="login" data-i18n="nav.dealer">Dealer Login</a>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" data-i18n-attr="aria-label:a11y.mnav" aria-label="Mobile menu" inert>
+  <div class="m-cta">
+    <a class="hbtn hbtn-light" data-dealer-entry href="V322dealer-login.html" data-link="login" data-i18n="nav.dealer">Dealer Login</a>
+  </div>
+  <div class="m-acc">
+    <button class="m-acc-b" type="button" aria-expanded="false" aria-controls="m-brand"><span data-i18n="nav.brand">Brand</span><i class="car" aria-hidden="true"></i></button>
+    <div class="m-acc-p" id="m-brand" hidden>
+      <a href="V322about-us.html" data-i18n="nav.aboutus">About Us</a>
+      <a href="V322support.html" data-i18n="nav.support">Support</a>
+      <a href="V322find-installer.html" data-i18n="nav.find">Find Installer</a>
+    </div>
+  </div>
+  <a href="V322miraclecoat-integrated-preview.html#products" data-i18n="nav.productsLink">Products</a>
+  <a href="V322technology.html" data-i18n="nav.technology">Technology</a>
+  <a href="V322warranty.html" data-i18n="nav.warranty">Warranty</a>
+  <a href="V322dealer-portal.html" aria-current="page" data-i18n="nav.dealerInfo">Dealer Information</a>
+  <h3 data-i18n="cat.clear">Clear PPF</h3>
+  <a href="V322product-miracle-coat.html">Miracle Clear</a>
+  <a href="V322product-miracle-m.html">Miracle Clear Satin</a>
+  <a href="V322product-miracle-eternal.html">Miracle Eternal</a>
+  <h3 data-i18n="cat.color">Color PPF</h3>
+  <a href="V322product-miracle-colorshield.html">Miracle ColorShield</a>
+  <h3 data-i18n="cat.black">Black PPF</h3>
+  <a href="V322product-miracle-phantom.html">Miracle Phantom</a>
+  <h3 data-i18n="cat.wind">Windshield PPF</h3>
+  <a href="V322product-miracle-vision.html">Miracle Vision</a>
+</nav>
+
+
+<main id="main">
+
+<!-- 1 · HERO : 이미지 중심, 버튼 없음 (CTA는 아래 서브 내비게이션 우측과 페이지 맨 아래에 있음) -->
+<section class="dl-hero" id="top" aria-labelledby="dl-h1">
+  <nav class="bc bc-hero" aria-label="Breadcrumb"><ol><li><a href="V322miraclecoat-integrated-preview.html">Home</a></li><li aria-current="page"><span>Dealer Information</span></li></ol></nav>
+  <div class="dl-ph dl-hero-m" data-slot="hero-video" aria-hidden="true"><span>[Install video · wet install with mint squeegee]</span></div>
+  <div class="dl-hero-t">
+    <h1 class="dl-h1" id="dl-h1"><span style="--k:0"><i>Easiest install.</i></span><span style="--k:1"><i>Fewer comebacks.</i></span><span style="--k:2"><i>Best Margin.</i></span></h1>
+    <p class="dl-sub dl-fade" style="--d:.55s">Your success is our success.<br>Grow with a network of next-gen professionals.</p>
+  </div>
+  <ul class="dl-stats dl-fade" style="--d:.9s">
+    <li><b>300+</b><span>Partner shops</span></li>
+    <li><b>1 box</b><span>Minimum order</span></li>
+    <li><b>2–3 days</b><span>Free shipping</span></li>
+    <li><b>10-Year</b><span>Warranty</span></li>
+  </ul>
+</section>
+
+<!-- 1-b · 좌측 세로형 내비게이션 (스티키) -->
+<div class="dl-body">
+<!-- 2 · WHY MIRACLECOAT -->
+<section class="dl-sec" id="why" aria-labelledby="dl-why">
+  <p class="eyebrow rv">WHY MIRACLECOAT</p>
+  <h2 class="dl-h2 rv" id="dl-why">Made for the hands that install it.</h2>
+  <ul class="dl-wl" id="dlWl">
+    <li class="dl-wb"><div class="dl-wm"><div class="dl-ph" data-slot="why-glue"><span>[Glue line comparison]</span></div></div><div class="dl-wt"><h3>A film that works with you</h3><p class="dl-wp">Medium-High Tack slides when wet and locks in when set. Zero glue lines, minimal pullback.</p></div></li>
+    <li class="dl-wb"><div class="dl-wm"><div class="dl-ph" data-slot="why-edge"><span>[Edge finish]</span></div></div><div class="dl-wt"><h3>Fewer comebacks</h3><p class="dl-wp">Edges stay sealed. 10-year non-yellowing. A warranty you can sell with confidence.</p></div></li>
+    <li class="dl-wb"><div class="dl-wm"><div class="dl-ph" data-slot="why-roll"><span>[Roll box]</span></div></div><div class="dl-wt"><h3>Better margins</h3><p class="dl-wp">Buy direct with no middleman markup. Your price drops as your tier rises.</p></div></li>
+  </ul>
+</section>
+
+<!-- 3 · PRODUCT LINEUP -->
+<section class="dl-sec alt" id="lineup" aria-labelledby="dl-lu">
+  <div class="dl-lh">
+    <div>
+      <p class="eyebrow rv">PRODUCT LINEUP</p>
+      <h2 class="dl-h2 rv" id="dl-lu">Five films. One standard.</h2>
+      <p class="dl-lede rv">Same Medium-High Tack and wet-install feel across the line, making your install fast and effortless.</p>
+    </div>
+  </div>
+  <div class="dl-split rv">
+  <div class="dl-tabs rv" role="tablist" aria-label="Product lineup"><button class="dl-tab" role="tab" id="tab0" aria-controls="pn" aria-selected="true" tabindex="0" data-i="0" type="button">Miracle Clear</button><button class="dl-tab" role="tab" id="tab1" aria-controls="pn" aria-selected="false" tabindex="-1" data-i="1" type="button">Miracle Clear Satin</button><button class="dl-tab" role="tab" id="tab2" aria-controls="pn" aria-selected="false" tabindex="-1" data-i="2" type="button">Miracle Phantom</button><button class="dl-tab" role="tab" id="tab3" aria-controls="pn" aria-selected="false" tabindex="-1" data-i="3" type="button">ColorShield</button><button class="dl-tab" role="tab" id="tab4" aria-controls="pn" aria-selected="false" tabindex="-1" data-i="4" type="button">Miracle Vision</button><button class="dl-tab" role="tab" id="tab5" aria-controls="pn" aria-selected="false" tabindex="-1" data-i="5" type="button">Miracle Eternal</button></div>
+  <div class="dl-card dl-pn rv" id="pn" role="tabpanel" aria-labelledby="tab0">
+    <div class="dl-pn-m"><div class="dl-ph" data-slot="lineup" id="pnMedia" style="width:100%;height:100%;border:0;border-radius:0"><span id="pnLab">[Miracle Clear installed car · roll image]</span></div></div>
+    <div class="dl-pn-i" id="pnInfo"></div>
+  </div>
+  </div>
+  <div class="dl-tw rv"><table class="dl-t" id="dlTable"><caption class="sr">Product comparison</caption><thead><tr><td style="background:#17181b"></td><th scope="col" data-c="0">Miracle Clear</th><th scope="col" data-c="1">Miracle Clear Satin</th><th scope="col" data-c="2">Miracle Phantom</th><th scope="col" data-c="3">ColorShield</th><th scope="col" data-c="4">Miracle Vision</th><th scope="col" data-c="5">Miracle Eternal</th></tr></thead><tbody><tr><th scope="row">Thickness</th><td data-c="0">7.8 mil</td><td data-c="1">7.8 mil</td><td data-c="2">7.8 mil</td><td data-c="3">7.5 mil</td><td data-c="4">6.5 mil</td><td data-c="5">7.8 mil</td></tr><tr><th scope="row">Roll size</th><td data-c="0">50' × 60"</td><td data-c="1">50' × 60"</td><td data-c="2">50' × 60"</td><td data-c="3">59' × 60"</td><td data-c="4">50' × 47.2"</td><td data-c="5">—</td></tr><tr><th scope="row">Finishes</th><td data-c="0">Gloss</td><td data-c="1">Satin</td><td data-c="2">Gloss / Satin black</td><td data-c="3">200+ colors</td><td data-c="4">Clear</td><td data-c="5">Gloss</td></tr><tr><th scope="row">Stretch</th><td data-c="0">363.8%</td><td data-c="1">363.8%</td><td data-c="2">363.8%</td><td data-c="3">363.8%</td><td data-c="4">363.8%</td><td data-c="5">—</td></tr><tr><th scope="row">Adhesion</th><td data-c="0">2312 gf/in <small>(24h)</small></td><td data-c="1">2312 gf/in <small>(24h)</small></td><td data-c="2">2312 gf/in <small>(24h)</small></td><td data-c="3">2312 gf/in <small>(24h)</small></td><td data-c="4">2312 gf/in <small>(24h)</small></td><td data-c="5">—</td></tr><tr><th scope="row">Warranty</th><td data-c="0">10 years</td><td data-c="1">10 years</td><td data-c="2">10 years</td><td data-c="3">10 years</td><td data-c="4">1 year</td><td data-c="5">Unlimited</td></tr><tr class="dl-dp"><th scope="row">Dealer price</th><td colspan="6"><a href="V322dealer-login.html" data-link="login" data-link="login"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Log in to see your tier price</a> · <small>Free to apply, approved in 1–2 business days</small></td></tr></tbody></table></div>
+</section>
+
+<!-- 4 · DEALER PRICING -->
+<section class="dl-sec" id="pricing" aria-labelledby="dl-pr">
+  <p class="eyebrow rv">DEALER PRICING</p>
+  <h2 class="dl-h2 rv" id="dl-pr">Save up to $300 on every roll.</h2>
+  <p class="dl-lede rv">Your tier rises with the total boxes you buy. No minimum order. Start with a single box.</p>
+  <ol class="dl-tiers" id="dlTiers"><li class="" style="--h:200px;--hm:150px;--k:0"><span class="dl-tn">NEW</span><span class="dl-tb">0 boxes</span><span class="dl-tv">Standard</span></li><li class="" style="--h:236px;--hm:158px;--k:1"><span class="dl-tn">SILVER</span><span class="dl-tb">10 boxes</span><span class="dl-tv">Up to $100</span></li><li class="" style="--h:272px;--hm:166px;--k:2"><span class="dl-tn">GOLD</span><span class="dl-tb">25 boxes</span><span class="dl-tv">Up to $149</span></li><li class="" style="--h:308px;--hm:174px;--k:3"><span class="dl-tn">PLATINUM</span><span class="dl-tb">50 boxes</span><span class="dl-tv">Up to $200</span></li><li class="" style="--h:344px;--hm:182px;--k:4"><span class="dl-tn">PRESTIGE</span><span class="dl-tb">120 boxes</span><span class="dl-tv">Up to $300</span></li><li class="dl-best" style="--h:380px;--hm:190px;--k:5"><span class="dl-tn">SIGNATURE</span><span class="dl-tb">Prestige + 10/mo</span><span class="dl-tv">Up to $300</span><span class="dl-ts">Our best pricing</span></li></ol>
+  <p class="dl-fn rv">Savings per roll vs. standard (New tier) pricing.</p>
+  <div class="dl-ban rv">
+    <div>
+      <p class="dl-bk">HIGH-VOLUME SHOP</p>
+      <h3>Installing 10 rolls a month?</h3>
+      <p class="dl-big">$36,000 a year</p>
+      <p class="dl-sm">back in your pocket.*</p>
+    </div>
+    <a class="btn fill" href="#" data-link="login">Log in to see tier prices</a>
+  </div>
+  <p class="dl-fn rv">Based on U.S. pricing. Savings vary by product and tier.</p>
+</section>
+
+<!-- 5 · GETTING STARTED -->
+<section class="dl-sec alt" id="start" aria-labelledby="dl-gs">
+ <div class="dl-gs" id="dlGs"><div class="dl-gs-stage">
+  <div class="dl-gs-l">
+  <p class="eyebrow rv">GETTING STARTED</p>
+  <h2 class="dl-h2 rv" id="dl-gs">Start in four steps.</h2>
+  <div class="dl-act rv">
+    <a class="btn fill" href="#" data-link="apply">Apply now</a>
+    <small>Tier price list is shared with certified installers after login.</small>
+  </div>
+  </div>
+  <ol class="dl-steps"><li><div class="dl-n">1</div><h3>Apply</h3><p>Tell us about your shop. About 3 minutes.</p></li><li><div class="dl-n">2</div><h3>Get approved</h3><p>Our team reviews within 1–2 business days.</p></li><li><div class="dl-n">3</div><h3>Log in</h3><p>See your tier pricing in the dealer shop.</p></li><li><div class="dl-n">4</div><h3>Order</h3><p>From one box. Ships free in 2–3 days.</p></li></ol>
+ </div></div>
+</section>
+
+<!-- 6 · FROM THE FIELD + FAQ -->
+<section class="dl-sec" id="field" aria-labelledby="dl-ff">
+  <p class="eyebrow rv">FROM THE FIELD</p>
+  <h2 class="dl-h2 rv" id="dl-ff">When your shop wins, we win.</h2>
+  <ul class="dl-field"><li class="rv" style="--d:0.0s"><div class="dl-ph r169" data-slot="field-1"><span>[Video review]</span></div><div><blockquote>"It installs very easily, tacks super hard, it's crystal clear."<cite>ShieldByDesign</cite></blockquote></div></li><li class="rv" style="--d:0.1s"><div class="dl-ph r169" data-slot="field-2"><span>[Video review]</span></div><div><blockquote>"The best non-yellowing results from all of the brands."<cite>The Detail Doctor</cite></blockquote></div></li><li class="rv" style="--d:0.2s"><div class="dl-ph r169" data-slot="field-3"><span>[Video review]</span></div><div><blockquote>"Especially their customer service. They make your problem theirs."<cite>ShieldByDesign</cite></blockquote></div></li></ul>
+</section>
+<section class="dl-sec alt" id="faq" aria-labelledby="dl-faq">
+  <div class="dl-faq">
+    <h2 class="rv" id="dl-faq">Frequently asked questions</h2>
+    <div class="rv"><div class="dl-faq-l"><details><summary>Do I need a referral code?</summary><p>No. If a MiracleCoat rep gave you one, add it when you apply.</p></details><details><summary>Is there a minimum order?</summary><p>No. Start with a single box.</p></details><details><summary>How do pricing tiers work?</summary><p>Your tier rises with the total boxes you buy, from Silver at 10 boxes to Prestige at 120. Save up to $300 per roll. Exact tier prices are shown after you log in.</p></details><details><summary>Is ColorShield wet or dry install?</summary><p>ColorShield is built exclusively for wet install, for even stretch control, clean edges, and fewer lifts.</p></details><!-- V322: "Which countries do you ship to?" — 답변(지원 국가)이 확정되지 않아 숨김. 확정 후 이 줄을 복원하세요: <details><summary>Which countries do you ship to?</summary><p>[TBC] Dealers can apply from 35 countries.</p></details> --><details><summary>How long does shipping take?</summary><p>Every order ships free and arrives within 2–3 business days of payment.</p></details></div>
+    <p class="dl-more"><a class="dl-ulink" href="#" data-link="faqAll">See all FAQs</a></p></div>
+  </div>
+</section>
+
+</div><!-- /.dl-body -->
+
+<!-- 7 · JOIN US (최종 CTA, V322: 회원가입 페이지로 연결) -->
+<section class="dl-sec dl-end" id="apply" aria-labelledby="dl-end">
+  <p class="eyebrow rv">BECOME A DEALER</p>
+  <h2 class="dl-h2 rv" id="dl-end">Start with a single box.</h2>
+  <p class="dl-lede rv">Free to join. Approved in 1–2 business days.</p>
+  <div class="dl-cta rv"><a class="btn fill" href="V322dealer-signup.html" data-link="join">Join us</a><a class="dl-ulink" href="#" data-link="login">Already a dealer? Log in</a></div>
+</section>
+
+</main>
+<footer>
+  <div class="f-grid">
+    <div>
+      <a class="f-logo-img" href="V322miraclecoat-integrated-preview.html" data-i18n-attr="aria-label:a11y.top" aria-label="MiracleCoat — back to top"><img src="media/miraclecoat-logo-2.png" width="1400" height="211" alt="MiracleCoat" loading="lazy" decoding="async"></a>
+      <ul class="f-contact">
+        <li><span class="k" data-i18n="foot.email">Email</span><a href="mailto:sales@miraclecoatusa.com">sales@miraclecoatusa.com</a></li>
+        <li><span class="k" data-i18n="foot.tel">Tel</span><a href="tel:+16263667000">(626) 366-7000</a></li>
+        <li><span class="k" data-i18n="foot.hours">Business Hours</span><span>9:00 AM – 6:00 PM PST</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n="foot.brand">Brand</h3>
+      <a href="V322about-us.html" data-i18n="nav.aboutus">About Us</a>
+      <a href="V322support.html" data-i18n="nav.support">Support</a>
+      <a href="V322find-installer.html" data-i18n="nav.find">Find Installer</a>
+    </div>
+    <div>
+      <h3 data-i18n="foot.products">Products</h3>
+      <a href="V322product-miracle-coat.html">Miracle Clear</a>
+      <a href="V322product-miracle-m.html">Miracle Clear Satin</a>
+      <a href="V322product-miracle-colorshield.html">Miracle ColorShield</a>
+      <a href="V322product-miracle-phantom.html">Miracle Phantom</a>
+      <a href="V322product-miracle-vision.html">Miracle Vision</a>
+      <a href="V322product-miracle-eternal.html">Miracle Eternal</a>
+    </div>
+    <div>
+      <h3 data-i18n="foot.explore">Explore</h3>
+      <a href="V322technology.html" data-i18n="nav.technology">Technology</a>
+      <a href="V322warranty.html" data-i18n="nav.warranty">Warranty</a>
+      <a href="V322dealer-portal.html" data-i18n="nav.dealerInfo">Dealer Information</a>
+      <a href="V322dealer-login.html" data-link="login" data-i18n="nav.dealer">Dealer Login</a>
+    </div>
+    <div class="f-soc">
+      <h3 data-i18n="foot.social">Social</h3>
+      <a href="https://www.facebook.com/profile.php?id=61560450153147" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/miraclecoat_official" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/103007070/admin/dashboard" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@MIRACLECOAT_OFFICIAL" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© MiracleCoat Inc. All Rights Reserved.</span>
+    <span class="f-legal"><a href="V322privacy-policy.html" data-i18n="foot.privacy">Privacy Policy</a><a href="#cookie-settings" data-mc-consent-open>Cookie Settings</a></span>
+  </div>
+</footer>
+
+<div class="mc-cb" id="mcCb" role="region" aria-label="Cookie and analytics preferences" hidden>
+  <p>We use analytics cookies to understand how this site is used. Analytics stays off unless you accept. <a href="V322privacy-policy.html">Privacy Policy</a><small data-mc-state></small></p>
+  <div class="mc-b"><button type="button" data-mc="decline">Decline</button><button type="button" data-mc="accept">Accept</button></div>
+</div>
+<div class="dp-toast" id="dpToast" role="status" aria-live="polite"></div>
+<script>
+/* ═════ Dealer Portal 페이지 설정 ═════
+   · DL_LINKS : 버튼·링크의 이동 주소. 비어 있는 항목은 아직 목적지가 확정되지 않은 것으로, 눌러도 이동하지 않고 안내만 보입니다.
+                login 은 기존 사이트 헤더(Resources → Dealer Login)에 이미 있는 공식 로그인 주소를 그대로 썼습니다.
+   · DL_MEDIA : 이미지·영상 자리에 넣을 파일. 이미지는 경로 문자열, 영상은 { src:'', poster:'' }. 비워 두면 시안의 자리표시 문구가 보입니다.
+   (V223: PRODUCT LINEUP 섹션과 제품 탭 데이터(DL_PRODUCTS)를 V45 에서 복원) */
+var DL_LINKS = {
+  login: 'V322dealer-login.html',   /* V223: 새 Dealer Login 페이지 (기존 외부 주소 대신) */
+  join: 'V322dealer-signup.html',   /* V322: 최하단 CTA(JOIN US) → Dealer Portal 회원가입 페이지 */
+  apply: '', faqAll: ''
+};
+var DL_NOTE = 'This link will be connected once its destination is confirmed.';
+var DL_PRODUCTS = [
+  { name: 'Miracle Clear', kicker: 'CLEAR PPF', tagline: 'Crystal-clear gloss with zero orange peel. Looks like nothing is there.',
+    chips: ['Gloss'], bullets: ['Seamless application: premium U.S. and German TPU, no glue lines, no lifting', 'Absolute clarity: zero orange peel, haze or tint', '99% UV blocked, 10+ years of non-yellowing'],
+    specs: [['Thickness','7.8 mil'],['Roll size','50\' × 60"'],['Finishes','Gloss'],['Stretch','2312 gf/in (24h)'],['Adhesion (24h)','2312 gf/in (24h)'],['Warranty','10 years']],
+    img: 'Miracle Clear installed car · roll image' },
+  { name: 'Miracle Clear Satin', kicker: null, tagline: null, chips: ['Satin'], bullets: ['Stealthy satin finish over any factory paint', 'Self-healing for minor scratches', 'Enhanced hydrophobic coating repels water and grime', 'Tough against chips, flexible for a clean install'],
+    specs: [['Thickness','7.8 mil'],['Roll size','50\' × 60"'],['Finishes','Satin'],['Stretch','363.8%'],['Adhesion (24h)','2312 gf/in (24h)'],['Warranty','10 years']], img: 'Miracle Clear Satin installed car · roll image' },
+  { name: 'Miracle Phantom', kicker: null, tagline: null, chips: ['Gloss', 'Satin black'], bullets: ['The deepest black, in Gloss or Satin', 'Advanced self-healing for minor scratches', 'Long-lasting chip and UV protection'],
+    specs: [['Thickness','7.8 mil'],['Roll size','50\' × 60"'],['Finishes','Gloss / Satin black'],['Stretch','363.8%'],['Adhesion (24h)','2312 gf/in (24h)'],['Warranty','10 years']], img: 'Miracle Phantom installed car · roll image' },
+  { name: 'ColorShield', kicker: null, tagline: null, chips: ['200+ colors'], bullets: ['200+ colors with real paint protection built in', 'Paint-like look: no orange peel, haze or tint', 'Ambient self-healing, around 86°F', 'Made for wet install'],
+    specs: [['Thickness','7.5 mil'],['Roll size','59\' × 60"'],['Finishes','200+ colors'],['Stretch','363.8%'],['Adhesion (24h)','2312 gf/in (24h)'],['Warranty','10 years']], img: 'ColorShield installed car · roll image' },
+  { name: 'Miracle Vision', kicker: null, tagline: null, chips: ['Clear'], bullets: ['Nearly invisible, crystal-clear windshield film', 'Water-repelling hydrophobic finish', 'Light scratches heal with heat', 'UV resistant'],
+    specs: [['Thickness','6.5 mil'],['Roll size','50\' × 47.2"'],['Finishes','Clear'],['Stretch','363.8%'],['Adhesion (24h)','2312 gf/in (24h)'],['Warranty','1 year']], img: 'Miracle Vision installed car · roll image' },
+  { name: 'Miracle Eternal', kicker: 'CLEAR PPF', tagline: 'Clear PPF with a color cap sheet applied to the back of the film for easier cutting and handling, and an unlimited warranty.', chips: ['Gloss'], bullets: ['Color cap sheet included for easier cutting and handling', 'Gloss finish with zero orange peel', '99% UV protection', 'Unlimited warranty'],
+    specs: [['Thickness','7.8 mil'],['Finishes','Gloss'],['Warranty','Unlimited']], img: 'Miracle Eternal installed car · roll image' }
+];
+var VX = document.createElement('video').canPlayType('video/webm; codecs="vp9"') === 'probably' ? '.webm' : '.mp4';
+var DL_MEDIA = {
+  'hero-video': { src: 'media/dealer-hero-pp-' + (matchMedia('(max-width:900px)').matches ? '720' : '1080') + (document.createElement('video').canPlayType('video/webm; codecs="vp9"') === 'probably' ? '.webm' : '.mp4'), poster: 'media/dealer-hero-poster.jpg' }, 'why-glue': 'media/dealer-why-1.jpg', 'why-edge': 'media/dealer-why-2.jpg', 'why-roll': 'media/dealer-why-3.jpg', 'field-1': { src: 'media/dealer-field-shieldbydesign' + VX, poster: 'media/dealer-field-shieldbydesign-poster.jpg' }, 'field-2': { src: 'media/dealer-field-detail-doctor' + VX, poster: 'media/dealer-field-detail-doctor-poster.jpg' }, 'field-3': ''
+};
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  I18N.apply(); document.title = 'Dealer Information — MiracleCoat'; var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', 'MiracleCoat Dealer Information (public, before login)');
+
+  /* 링크 연결 · 미확정 링크는 안내만 */
+  var toast = $('#dpToast'), tt;
+  function note(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 3200); }
+  $$('[data-link]').forEach(function (a) {
+    var u = DL_LINKS[a.getAttribute('data-link')];
+    if (u) { a.href = u; if (/^https?:/.test(u)) { a.target = '_blank'; a.rel = 'noopener'; } return; }
+    a.setAttribute('data-status', 'pending');
+    a.addEventListener('click', function (e) { e.preventDefault(); note(DL_NOTE); });
+  });
+
+  /* 이미지·영상 자리 */
+  function fillSlot(el, v) {
+    if (!el || !v) return;
+    var n;
+    if (typeof v === 'string') { n = new Image(); n.src = v; n.alt = ''; n.loading = 'lazy'; n.decoding = 'async'; }
+    else if (v.src) { n = document.createElement('video'); n.muted = true; n.loop = true; n.playsInline = true; n.autoplay = !reduce; n.preload = 'metadata'; n.setAttribute('aria-hidden', 'true'); if (v.poster) n.poster = v.poster; n.src = v.src; }
+    else return;
+    var old = $('img,video', el); if (old) old.remove();
+    el.appendChild(n); el.classList.add('has-media');
+  }
+  $$('[data-slot]').forEach(function (el) { fillSlot(el, DL_MEDIA[el.getAttribute('data-slot')]); });
+
+  /* 제품 탭 */
+  var info = $('#pnInfo'), panel = $('#pn'), tabs = $$('.dl-tab'), lab = $('#pnLab'), cur = 0;
+  function render(i, animate) {
+    var p = DL_PRODUCTS[i]; cur = i;
+    tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', 'tab' + i);
+    lab.textContent = '[' + p.img + ']';
+    var todo = function (t) { return '<span class="dl-todo">[' + t + ']</span>'; };
+    info.innerHTML =
+      '<p class="dl-kick">' + (p.kicker ? esc(p.kicker) : todo('Category to be provided')) + '</p>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<p class="dl-tl">' + (p.tagline ? esc(p.tagline) : todo('Product description to be provided')) + '</p>' +
+      '<div class="dl-chips">' + p.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
+      '<div class="dl-why-i"><h4>Why installers choose it</h4><ul>' + (p.bullets ? p.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') : '<li class="dl-todo">[Installer benefits to be provided]</li>') + '</ul></div>' +
+      '<dl class="dl-spec">' + p.specs.filter(function (s) { return s[0] !== 'Warranty'; }).map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="dl-pn-foot"><div class="dl-pn-b">' + '<a class="btn fill" href="#" data-link="login">Log in for dealer price</a></div>' +
+      p.specs.filter(function (s) { return s[0] === 'Warranty'; }).map(function (s) { return '<p class="dl-pn-w"><small>' + esc(s[0]) + '</small><b>' + esc(s[1]) + '</b></p>'; }).join('') + '</div>';
+    $$('[data-link]', info).forEach(function (a) {
+      var u = DL_LINKS[a.getAttribute('data-link')];
+      if (u) { a.href = u; if (/^https?:/.test(u)) { a.target = '_blank'; a.rel = 'noopener'; } }
+      else a.addEventListener('click', function (e) { e.preventDefault(); note(DL_NOTE); });
+    });
+    $$('#dlTable [data-c]').forEach(function (c) { c.classList.toggle('on', +c.getAttribute('data-c') === i); });
+    if (animate && !reduce) { info.classList.remove('dl-sw'); void info.offsetWidth; info.classList.add('dl-sw'); }
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { render(i, true); });
+    t.addEventListener('keydown', function (e) {
+      var n = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? (i + 1) % tabs.length : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? (i + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+      if (n < 0) return; e.preventDefault(); tabs[n].focus(); render(n, true);
+    });
+  });
+  render(0, false);
+
+  /* [V223] From the Field 영상: 화면에 보일 때만 재생(반복·음소거), 벗어나면 정지 */
+  (function () {
+    var vs = $$('.dl-field video'); if (!vs.length) return;
+    vs.forEach(function (v) { v.muted = true; v.setAttribute('muted', ''); v.autoplay = false; });
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
+    vs.forEach(function (v) { io2.observe(v); });
+  })();
+
+
+  /* [V223] From the Field 영상 클릭 시 중앙 2단 레이아웃(좌 제목 / 우 영상) */
+  (function () {
+    var items = [];
+    $$('.dl-field > li').forEach(function (li) {
+      var slot = $('.dl-ph[data-slot]', li), th = slot && $('video', slot); if (!th) return;
+      var q = $('blockquote', li), c = $('cite', li);
+      var n = slot.getAttribute('data-slot');
+      items.push({ slot: slot, thumb: th, title: q ? (q.firstChild ? q.firstChild.textContent : q.textContent).replace(/^["“]|["”]$/g, '') : 'Video review', who: c ? c.textContent : '',
+        base: n === 'field-1' ? 'media/dealer-field-shieldbydesign-full' : 'media/dealer-field-detail-doctor-full' });
+    });
+    if (!items.length) return;
+    var lb = null, opener = null, cur = null, wasPlaying = false;
+    function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+    function load(it, t0, play) {
+      cur = it;
+      var v = $('.dl-lb-v video', lb); if (v) v.pause();
+      $('.dl-lb-t .k', lb).textContent = it.who; $('.dl-lb-t h3', lb).textContent = it.title;
+      var box = $('.dl-lb-v', lb); box.textContent = '';
+      v = document.createElement('video'); v.loop = true; v.playsInline = true; v.controls = true; v.preload = 'auto'; v.autoplay = true; v.poster = it.thumb.poster || ''; v.src = it.base + VX;
+      v.addEventListener('loadedmetadata', function () { if (t0) { try { v.currentTime = t0 % (v.duration || 1e9); } catch (e) {} } });
+      box.appendChild(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; var q2 = v.play(); if (q2 && q2.catch) q2.catch(function () {}); });
+      var others = items.filter(function (o) { return o !== it; }), ol = $('.dl-lb-o', lb); ol.textContent = '';
+      if (others.length) { ol.appendChild(el('small', '', 'More reviews')); others.forEach(function (o) { var b = el('button', '', o.who + ' — ' + o.title); b.type = 'button'; b.addEventListener('click', function () { load(o, 0); }); ol.appendChild(b); }); }
+    }
+    function close() {
+      if (!lb) return;
+      var v = $('.dl-lb-v video', lb);
+      try { if (cur && v && isFinite(v.currentTime)) cur.thumb.currentTime = v.currentTime % (cur.thumb.duration || 1e9); } catch (e) {}
+      if (v) v.pause(); lb.remove(); lb = null;
+      document.documentElement.classList.remove('dl-lb-lock');
+      document.removeEventListener('keydown', onKey, true);
+      if (wasPlaying && !reduce) { var p = cur.thumb.play(); if (p && p.catch) p.catch(function () {}); }
+      if (opener) opener.focus({ preventScroll: true });
+      cur = opener = null;
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Tab' && lb) { var f = $$('button', lb).concat($$('video', lb)); if (!f.length) return; var i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+    }
+    function open(it) {
+      if (lb) return;
+      opener = it.slot; wasPlaying = !it.thumb.paused && !it.thumb.ended;
+      var t0 = it.thumb.currentTime || 0;
+      it.thumb.pause();
+      lb = el('div', 'dl-lb'); lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Video review');
+      var box = el('div', 'dl-lb-box'), t = el('div', 'dl-lb-t'); t.appendChild(el('span', 'k')); t.appendChild(el('h3')); t.appendChild(el('div', 'dl-lb-o'));
+      var x = el('button', 'dl-lb-x'); x.type = 'button'; x.setAttribute('aria-label', 'Close video'); x.innerHTML = '&times;'; x.addEventListener('click', close);
+      box.appendChild(x); box.appendChild(t); box.appendChild(el('div', 'dl-lb-v')); lb.appendChild(box);
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.body.appendChild(lb);
+      document.documentElement.classList.add('dl-lb-lock');
+      document.addEventListener('keydown', onKey, true);
+      load(it, t0);
+      requestAnimationFrame(function () { lb && lb.classList.add('on'); });
+      x.focus({ preventScroll: true });
+    }
+    items.forEach(function (it, k) {
+      var sl = it.slot;
+      sl.setAttribute('data-zoom', ''); sl.setAttribute('role', 'button'); sl.tabIndex = 0;
+      sl.setAttribute('aria-label', 'Play video review: ' + it.who);
+      sl.addEventListener('click', function () { open(it); });
+      sl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(it); } });
+    });
+  })();
+
+  /* 스크롤 등장(절제): 한 번만, 뒤로 가도 유지 */
+  var targets = $$('.rv, .dl-tiers');
+  if (reduce || !('IntersectionObserver' in window)) targets.forEach(function (el) { el.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .14, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ── 공통 헤더 동작 (메인 페이지 스크립트에서 그대로 가져옴: 모바일 메뉴 · 드롭다운 · 아코디언) ── */
+  /* 모바일 메뉴 */
+  const burger = $('#burger'), mnav = $('#mnav'), main = $('#main'), footer = $('footer');
+  const burgerLabel = open => burger.setAttribute('aria-label', I18N.t(open ? 'a11y.menuClose' : 'a11y.menuOpen'));
+  burgerLabel(false);
+  addEventListener('i18n:change', () => burgerLabel(document.body.classList.contains('menu-open')));
+  function menu(open) {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burgerLabel(open);
+    mnav.inert = !open; main.inert = open; footer.inert = open;
+    $('#hdr').classList.toggle('solid', open || scrollY > 40);
+    if (!open) $$('.m-acc-b', mnav).forEach(b => { b.setAttribute('aria-expanded', 'false'); const p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = true; });
+    if (open) $('button, a', mnav).focus();
+  }
+  burger.addEventListener('click', () => menu(!document.body.classList.contains('menu-open')));
+  $$('a', mnav).forEach(a => a.addEventListener('click', () => menu(false)));
+
+  /* 헤더 드롭다운(BRAND · RESOURCES): 마우스는 올리면 열리고 패널로 옮겨도 유지(닫힘 지연 160ms + 틈 메우기) · 클릭/키보드/터치는 누를 때마다 열고 닫기 */
+  const dds = $$('.has-dd'), hoverable = matchMedia('(hover:hover)');
+  const setDD = (dd, o) => { dd.classList.toggle('open', o); $('.dd', dd).setAttribute('aria-expanded', o); };
+  const closeAll = except => dds.forEach(d => { if (d !== except) setDD(d, false); });
+  dds.forEach(dd => {
+    const btn = $('.dd', dd); let t = 0;
+    const open = () => { clearTimeout(t); closeAll(dd); setDD(dd, true); };
+    btn.addEventListener('click', () => {
+      clearTimeout(t);
+      if (hoverable.matches && btn.dataset.m === 'mouse') open();
+      else { closeAll(dd); setDD(dd, !dd.classList.contains('open')); }
+    });
+    btn.addEventListener('pointerdown', e => { btn.dataset.m = e.pointerType; });
+    btn.addEventListener('keydown', e => { btn.dataset.m = 'key'; if (e.key === 'ArrowDown') { e.preventDefault(); open(); const a = $('.dd-panel a', dd); if (a) a.focus(); } });
+    const lnk = $('.dd-l', dd);   /* PRODUCTS: 글자를 누르면 제품 섹션으로 이동, 화살표 버튼은 목록 열기/닫기 */
+    if (lnk) lnk.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(); const a = $('.dd-panel a', dd); if (a) a.focus(); } });
+    dd.addEventListener('mouseenter', () => hoverable.matches && open());
+    dd.addEventListener('mouseleave', () => { if (hoverable.matches) { clearTimeout(t); t = setTimeout(() => setDD(dd, false), 160); } });
+    dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) setDD(dd, false); });
+    $$('.dd-panel a', dd).forEach(a => a.addEventListener('click', () => setDD(dd, false)));
+    dd.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')) { setDD(dd, false); btn.focus(); e.stopPropagation(); } });
+  });
+  document.addEventListener('click', e => dds.forEach(d => { if (!d.contains(e.target)) setDD(d, false); }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeAll(null);
+      if (document.body.classList.contains('menu-open')) { menu(false); burger.focus(); }
+    }
+  });
+  /* 모바일 메뉴 아코디언(BRAND · RESOURCES): 탭하면 열고 다시 탭하면 닫힘 */
+  const accs = $$('.m-acc-b', mnav);
+  const setAcc = (b, o) => { b.setAttribute('aria-expanded', o); const p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = !o; };
+  accs.forEach(b => b.addEventListener('click', () => setAcc(b, b.getAttribute('aria-expanded') !== 'true')));
+
+
+  /* V322: 헤더 정렬 보정 스크립트 제거 — 모든 페이지가 같은 헤더 구조라 보정이 필요 없음 */
+  /* [V223] Why 이미지는 처음부터 고정 노출 — 호버/스크롤/와이프 동작 제거 */
+
+  (function () {
+    var wrap = $('#start'), sec = $('#dlGs'); if (!wrap || !sec) return;
+    var lis = $$('.dl-steps > li', sec), stage = $('.dl-gs-stage', sec);
+    var pin = matchMedia('(min-width:901px) and (min-height:600px)');
+    var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var raf = 0;
+    function setAll(v) { lis.forEach(function (li) { li.style.setProperty('--r', v); li.style.setProperty('--r2', v); li.style.setProperty('--r3', v); }); stage.style.setProperty('--g', v); }
+    function apply(li, p) {
+      li.style.setProperty('--r', ease(clamp(p / .6)));
+      li.style.setProperty('--r2', ease(clamp((p - .2) / .6)));
+      li.style.setProperty('--r3', ease(clamp((p - .35) / .65)));
+    }
+    function update() {
+      raf = 0;
+      setAll(1); return;   /* V322: 스크롤에 따라 1·2·3·4 가 하나씩 나타나던 효과 제거 — 숫자와 텍스트를 처음부터 모두 표시 */
+      if (reduce) { setAll(1); return; }
+      var vh = innerHeight, r = wrap.getBoundingClientRect();
+      if (pin.matches) {
+        var total = r.height - vh, pr = total > 0 ? clamp(-r.top / total) : 1;
+        stage.style.setProperty('--g', pr);
+        var n = lis.length, span = .94 / n;
+        lis.forEach(function (li, i) { apply(li, clamp((pr - .04 - i * span * .82) / span)); });
+      } else {
+        stage.style.setProperty('--g', clamp((vh - r.top) / (vh + r.height)));
+        lis.forEach(function (li) { var t = li.getBoundingClientRect().top; apply(li, clamp((vh * .94 - t) / (vh * .42))); });
+      }
+    }
+    function req() { if (!raf) raf = requestAnimationFrame(update); }
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    (pin.addEventListener ? pin.addEventListener('change', req) : pin.addListener(req));
+    update();
+  })();
+
+  /* 헤더: 스크롤하면 배경이 생기고, 내리는 동안 숨고 올리면 나타남 (메인 페이지와 동일) */
+  var hdr = $('#hdr'), lastY = scrollY, tick = false, navLock = false;
+  function hs() {
+    var y = scrollY, mo = document.body.classList.contains('menu-open');
+    hdr.classList.toggle('solid', y > 40 || mo);
+    if (navLock) { lastY = y; tick = false; return; }
+    if (!mo) { hdr.classList.toggle('hide', y > 500 && y > lastY + 4); if (y < lastY - 4) hdr.classList.remove('hide'); }
+    lastY = y; tick = false;
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(hs); } }, { passive: true });
+  hs();
+})();
+</script>
+<script>
+/* 헤더 메뉴 중 아직 목업에 페이지가 없는 항목(Warranty): 이동하지 않고 '개발 중' 안내만 표시 */
+(function () {
+  var toast = document.getElementById('dpToast'), t;
+  document.querySelectorAll('[data-nav-pending]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); if (!toast) return;
+      toast.textContent = window.I18N && I18N.t ? I18N.t('nav.pending') : 'This page is currently in development.';
+      toast.classList.add('on'); clearTimeout(t); t = setTimeout(function () { toast.classList.remove('on'); }, 3200);
+    });
+  });
+})();
+</script>
+<script src="assets/site-header.js" defer></script>
+<script src="assets/reading-progress.js" defer></script>
+</body>
+</html>

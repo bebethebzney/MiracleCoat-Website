@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" data-page="dealer_login">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="same-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dealer Login — MiracleCoat</title>
+<meta name="description" content="MiracleCoat dealer login">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;800&family=Noto+Sans+KR:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═════ Dealer Login (V223) ═════
+   · 레이아웃: 첨부 레퍼런스 이미지(둥근 흰 카드 안의 좌측 어두운 패널 + 우측 폼)를 MiracleCoat 톤으로 재구성
+   · 기능/문구: 첨부 영상(로그인 · 오류 · 승인 대기 · 비밀번호 재설정 · 메일 확인 · 새 비밀번호 설정)을 따름
+   · 색·글꼴은 기존 사이트 토큰(--ink, --brand #60E0E1, Inter Tight)을 그대로 사용 */
+:root{
+  --ink:#0a0a0b; --ink2:#151517; --paper:#f2f1ee; --card:#fff; --field:#f2f2f1;
+  --fg-d:#f4f3f0; --mute-d:rgba(244,243,240,.72); --mute-l:rgba(10,10,11,.62); --line-l:rgba(10,10,11,.16);
+  --brand:#60E0E1; --brand-hi:#B4F3F3; --brand-deep:#0f7f80;
+  --err:#b3261e; --err-bg:#fbe4e2; --warn-bg:#fcefcf; --warn-fg:#5c4200; --ok-bg:#dff5ec; --ok-fg:#0d5a3f; --info-bg:#e6f1f6; --info-fg:#164b63;
+  --f:'Inter Tight','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:#e4e4e2;color:var(--ink);line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,3vw,48px)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--brand-deep);outline-offset:3px;border-radius:3px}
+
+/* 카드 */
+.dlg{width:min(1200px,100%);min-height:min(720px,calc(100svh - 2*clamp(12px,3vw,48px)));background:var(--card);border-radius:28px;padding:14px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:0;box-shadow:0 30px 80px -30px rgba(0,0,0,.28)}
+
+/* 좌측 패널 */
+.dlg-l{position:relative;border-radius:18px;overflow:hidden;background:#101113;color:var(--fg-d);display:flex;flex-direction:column;justify-content:space-between;min-height:560px;isolation:isolate}
+.dlg-l::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(70% 55% at 50% 78%,rgba(96,224,225,.30),rgba(96,224,225,0) 70%),
+  radial-gradient(60% 45% at 50% 70%,rgba(18,110,128,.55),rgba(18,110,128,0) 72%),
+  linear-gradient(180deg,#0a0a0b 0%,#14161a 55%,#0d1b1f 100%)}
+.dlg-l::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.dlg-media{position:absolute;inset:0;z-index:-1;display:none}
+.dlg-media.on{display:block}
+.dlg-media img,.dlg-media video{width:100%;height:100%;object-fit:cover;display:block}
+.dlg-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55),rgba(10,10,11,.15) 40%,rgba(10,10,11,.85))}
+.dlg-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(18px,2.4vw,28px) clamp(20px,2.6vw,32px) 0}
+.dlg-logo img{display:block;height:22px;width:auto}
+.dlg-back{font-size:14px;font-weight:400;text-decoration:none;color:var(--fg-d);padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;transition:background .2s,border-color .2s;white-space:nowrap}
+.dlg-back:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+.dlg-copy{padding:0 clamp(20px,2.6vw,32px) clamp(22px,2.8vw,34px)}
+.dlg-eyebrow{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.dlg-copy h1{margin:12px 0 18px;font-weight:500;font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-.025em}
+.dlg-list{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--mute-d);font-weight:300}
+.dlg-list li{display:flex;gap:10px;align-items:baseline}
+.dlg-list li::before{content:"✓";color:var(--brand);font-weight:500;flex:none}
+
+/* 우측 */
+.dlg-r{display:flex;align-items:center;justify-content:center;padding:clamp(28px,4vw,56px) clamp(20px,4.4vw,64px)}
+.dlg-box{width:min(380px,100%)}
+.view{display:none}
+.view.on{display:block;animation:vin .32s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+.view h2{font-weight:500;font-size:clamp(30px,3vw,38px);line-height:1.08;letter-spacing:-.02em}
+.sub{margin-top:8px;font-size:14.5px;color:var(--mute-l);font-weight:300}
+.kick{font-size:13px;color:var(--mute-l);margin-bottom:10px}
+.lnk-back{display:inline-block;font-size:13.5px;text-decoration:none;margin-bottom:18px;color:var(--ink);background:none;border:0;cursor:pointer;padding:2px 0}
+.lnk-back:hover{text-decoration:underline}
+
+.msg{margin-top:18px;padding:12px 14px;border-radius:6px;font-size:13.5px;line-height:1.45}
+.msg b{display:block;font-weight:600;margin-bottom:2px}
+.msg[hidden]{display:none}
+.msg.err{background:var(--err-bg);color:#7a1610}
+.msg.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.msg.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.msg.info{background:var(--info-bg);color:var(--info-fg)}
+
+form{margin-top:20px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12.5px;font-weight:500;margin-bottom:6px}
+.inp{position:relative}
+.inp input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line-l);border-radius:6px;background:#fff;font-size:15px;transition:border-color .15s,box-shadow .15s}
+.inp input::placeholder{color:rgba(10,10,11,.38)}
+.inp input:hover{border-color:rgba(10,10,11,.4)}
+.inp input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(96,224,225,.45)}
+.inp.pw input{padding-right:64px}
+.inp[data-bad] input{border-color:var(--err);box-shadow:none}
+.inp[data-bad] input:focus{box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+.tog{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:34px;padding:0 10px;border:0;border-radius:5px;background:none;font-size:12.5px;font-weight:500;color:var(--mute-l);cursor:pointer}
+.tog:hover{color:var(--ink);background:rgba(10,10,11,.06)}
+.ferr{margin-top:6px;font-size:12.5px;color:var(--err);min-height:0}
+.ferr:empty{display:none}
+.hint{margin-top:6px;font-size:12.5px;color:var(--mute-l)}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 18px;font-size:13.5px}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.chk input{appearance:none;width:16px;height:16px;border:1px solid rgba(10,10,11,.45);border-radius:3px;background:#fff;display:grid;place-content:center;cursor:pointer;flex:none}
+.chk input:checked{background:var(--brand-deep);border-color:var(--brand-deep)}
+.chk input:checked::after{content:"";width:8px;height:4.5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.alink{background:none;border:0;padding:0;cursor:pointer;font-size:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.alink:hover{color:var(--brand-deep)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:6px;border:1px solid #111;background:#17181a;color:#fff;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none}
+.btn:hover{background:#2a2c2f}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.line{background:#fff;color:var(--ink);border-color:rgba(10,10,11,.5);width:auto;padding:0 18px;height:44px}
+.btn.line:hover{background:#f1f1ef}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:1.6s}}
+.alt{margin-top:18px;text-align:center;font-size:13.5px;color:var(--ink)}
+.alt .alink{font-weight:500}
+
+.mail{width:44px;height:44px;border-radius:50%;background:#d9f4f4;display:grid;place-items:center;margin-bottom:16px;color:var(--brand-deep)}
+.mail svg{width:20px;height:20px}
+.sent-actions{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.mock-note{margin-top:16px;font-size:12px;color:var(--mute-l)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:#17181a;color:#fff;padding:11px 16px;border-radius:8px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,460px);text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 모바일 */
+@media (max-width:860px){
+  body{padding:10px;place-items:start center}
+  .dlg{grid-template-columns:1fr;min-height:0;padding:10px;border-radius:22px}
+  .dlg-l{min-height:max(440px,min(118vw,620px));border-radius:16px}   /* V223: 모바일 패널을 세로로 더 길게(이미지는 cover 로 왜곡 없이) */
+  .dlg-l::before{background:radial-gradient(85% 48% at 50% 62%,rgba(96,224,225,.30),rgba(96,224,225,0) 70%),radial-gradient(75% 40% at 50% 58%,rgba(18,110,128,.55),rgba(18,110,128,0) 72%),linear-gradient(180deg,#0a0a0b 0%,#14161a 55%,#0d1b1f 100%)}
+  .dlg-copy h1{font-size:clamp(32px,9vw,42px);margin-bottom:14px}
+  .dlg-list{font-size:14px;gap:6px}
+  .dlg-r{padding:30px 14px 26px}
+  .dlg-box{width:100%}
+}
+@media (max-width:420px){.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main class="dlg">
+  <!-- 좌측 브랜드 패널 -->
+  <section class="dlg-l" aria-label="MiracleCoat dealer portal">
+    <div class="dlg-media" id="dlgMedia" aria-hidden="true"></div>
+    <div class="dlg-top">
+      <a class="dlg-logo" href="V322miraclecoat-integrated-preview.html" aria-label="MiracleCoat — back to main page"><img src="media/miraclecoat-logo-2.png" width="1400" height="211" alt="MiracleCoat"></a>
+      <a class="dlg-back" href="V322miraclecoat-integrated-preview.html">&larr; Main Page</a>
+    </div>
+    <div class="dlg-copy">
+      <p class="dlg-eyebrow">MiracleCoat certified installers</p>
+      <h1>Your dealer portal.</h1>
+      <ul class="dlg-list">
+        <li>Your tier pricing on every roll</li>
+        <li>Order history and tracking</li>
+        <li>Register warranties and file claims</li>
+        <li>Install guides and marketing files</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 우측 폼 -->
+  <section class="dlg-r">
+    <div class="dlg-box">
+
+      <!-- 1. Log in -->
+      <div class="view on" id="v-login" aria-labelledby="t-login">
+        <h2 id="t-login">Log in</h2>
+        <p class="sub">Use the email you signed up with.</p>
+        <div class="msg" id="loginMsg" role="alert" hidden></div>
+        <form id="fLogin" novalidate>
+          <div class="fld">
+            <label for="liEmail">Email</label>
+            <div class="inp" id="liEmailW"><input id="liEmail" name="email" type="email" maxlength="254" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="jlee@yourshop.com" aria-describedby="liEmailE"></div>
+            <p class="ferr" id="liEmailE" aria-live="polite"></p>
+          </div>
+          <div class="fld">
+            <label for="liPw">Password</label>
+            <div class="inp pw" id="liPwW"><input id="liPw" name="password" type="password" maxlength="128" autocomplete="current-password" aria-describedby="liPwE"><button class="tog" type="button" data-tog="liPw" aria-controls="liPw" aria-pressed="false">Show</button></div>
+            <p class="ferr" id="liPwE" aria-live="polite"></p>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="liKeep" checked><span>Keep me logged in</span></label>
+            <button class="alink" type="button" data-go="reset">Forgot password?</button>
+          </div>
+          <button class="btn" type="submit" id="liBtn">Log in</button>
+        </form>
+        <p class="alt">New to MiracleCoat? <a class="alink" href="#" id="createAcct">Create a dealer account</a></p>
+      </div>
+
+      <!-- 2. Reset your password -->
+      <div class="view" id="v-reset" aria-labelledby="t-reset">
+        <button class="lnk-back" type="button" data-go="login">&larr; Back to log in</button>
+        <h2 id="t-reset">Reset your password</h2>
+        <p class="sub">Enter your email and we’ll send you a reset link.</p>
+        <form id="fReset" novalidate>
+          <div class="fld">
+            <label for="rsEmail">Email</label>
+            <div class="inp" id="rsEmailW"><input id="rsEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jlee@yourshop.com" aria-describedby="rsEmailE"></div>
+            <p class="ferr" id="rsEmailE" aria-live="polite"></p>
+          </div>
+          <button class="btn" type="submit" id="rsBtn">Send reset link</button>
+        </form>
+      </div>
+
+      <!-- 3. Check your email -->
+      <div class="view" id="v-sent" aria-labelledby="t-sent">
+        <div class="mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
+        <h2 id="t-sent">Check your email</h2>
+        <p class="sub">We sent a reset link to <b id="sentTo" style="color:var(--ink);font-weight:600"></b>. The link works for 30 minutes.</p>
+        <div class="sent-actions">
+          <button class="btn line" type="button" data-go="login">Back to log in</button>
+          <button class="alink" type="button" id="resend">Resend email</button>
+        </div>
+        <p class="mock-note" id="sentMock">No email is actually sent because no mail service is connected.</p>
+      </div>
+
+      <!-- 4. Set a new password (이메일 링크로 열었을 때: #new-password) -->
+      <div class="view" id="v-new" aria-labelledby="t-new">
+        <p class="kick">Opened from the email link</p>
+        <h2 id="t-new">Set a new password</h2>
+        <form id="fNew" novalidate>
+          <div class="fld">
+            <label for="npPw">New password</label>
+            <div class="inp pw" id="npPwW"><input id="npPw" name="new" type="password" maxlength="128" autocomplete="new-password" aria-describedby="npHint npPwE"><button class="tog" type="button" data-tog="npPw" aria-controls="npPw" aria-pressed="false">Show</button></div>
+            <p class="hint" id="npHint">At least 8 characters with a number.</p>
+            <p class="ferr" id="npPwE" aria-live="polite"></p>
+          </div>
+          <div class="fld">
+            <label for="npPw2">Confirm new password</label>
+            <div class="inp pw" id="npPw2W"><input id="npPw2" name="confirm" type="password" maxlength="128" autocomplete="new-password" aria-describedby="npPw2E"><button class="tog" type="button" data-tog="npPw2" aria-controls="npPw2" aria-pressed="false">Show</button></div>
+            <p class="ferr" id="npPw2E" aria-live="polite"></p>
+          </div>
+          <button class="btn" type="submit" id="npBtn">Update password</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═════ Dealer Login 설정 (V223) ═════
+   이 목업에는 인증 서버·계정 DB·메일 발송이 연결되어 있지 않습니다. 화면과 입력 검증, 화면 전환은 실제로 동작하지만
+   "로그인 성공 / 계정 확인 / 메일 발송"은 하지 않습니다. 실제 연결은 아래 DEALER_AUTH 의 세 함수를 서버 호출로 바꾸면 됩니다.
+   · login(email, password, keep)  → Promise<{ok:true, redirect:'…'} | {ok:false, reason:'invalid'|'pending'|'error'}>
+   · requestReset(email)           → Promise<{ok:true}>
+   · setPassword(token, password)  → Promise<{ok:true}|{ok:false, reason:'expired'|'weak'}>
+   · 디자인 확인용: 주소 뒤에 ?demo=error (비밀번호 불일치 화면) / ?demo=pending (승인 대기 화면) 를 붙이면 제출 시 해당 안내가 보입니다.
+     #reset · #new-password 를 붙이면 해당 화면이 바로 열립니다(이메일 링크로 들어온 경우를 흉내). */
+var DEALER_AUTH_CONNECTED = false;
+/* V223: 목업 전용. true 이면(그리고 서버 미연결이면) 형식이 맞는 아무 이메일/비밀번호로 '데모 세션'을 만들어 딜러 전용 영역으로 이동합니다. 실제 인증이 아니며, 서버 연결 시 false 로 바꾸세요. ?demo=admin 은 관리자 역할 미리보기. */
+var DEALER_PREVIEW_SESSION = true;
+/* V223: true 이면 데모 세션을 '개인 전용 테스트 계정'(assets/dealer-test-account.js)으로만 열어 줍니다. 아무 입력이나 통과시키지 않으며 ?demo=admin 도 꺼집니다. 운영 전 false + 테스트 파일 삭제. */
+var DEALER_TEST_ACCOUNT_ONLY = true;
+var LOGIN_MEDIA = { src: '', type: 'image' };   /* 좌측 패널 사진/영상 자리(비워 두면 그라데이션만 보임) · 영상은 { src:'…mp4', type:'video', poster:'…' } */
+var CREATE_ACCOUNT_URL = 'V322dealer-signup.html';                     /* 계정 만들기(신청) 페이지 주소 — 아직 확정 전이라 비워 둠(Dealer Portal 의 Apply now 와 동일) */
+var PENDING_PHONE = '(626) 366-7000';            /* 첨부 영상의 승인 대기 문구에 있던 번호 */
+</script>
+<script src="assets/dealer-test-account.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var demo = DEALER_AUTH_CONNECTED ? '' : (new URLSearchParams(location.search).get('demo') || '').toLowerCase();   /* V223: 실제 인증 연결 후에는 ?demo= 훅 비활성 */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* ─ 어댑터: 서버가 없으면 '연결 안 됨'을 그대로 알림 ─ */
+  var AUTH = {
+    login: function (email, pw, keep) {
+      return new Promise(function (res) {
+        setTimeout(function () {
+          if (demo === 'error') return res({ ok: false, reason: 'invalid' });
+          if (demo === 'pending') return res({ ok: false, reason: 'pending' });
+          if (!DEALER_AUTH_CONNECTED && DEALER_PREVIEW_SESSION) {
+            var nx = new URLSearchParams(location.search).get('next') || '';
+            function open(role, test, profile) {
+              try { sessionStorage.setItem('mcDealerSession', JSON.stringify({ demo: 1, test: test ? 1 : 0, role: role, profile: profile || 'platinum', name: test ? (role === 'superadmin' ? 'Super Admin (test)' : role === 'admin' ? 'Admin (test)' : 'Test account') : 'Jamie L.', exp: Date.now() + 30 * 60 * 1000 })); sessionStorage.removeItem('mcLoginFails'); } catch (e) {}
+              var okNext = role === 'dealer' && /^V322dealer-[a-z0-9-]+\.html(#[\w-]*)?$/.test(nx) && !/dealer-(login|signup)/.test(nx);
+              res({ ok: true, redirect: okNext ? nx : ((role === 'admin' || role === 'superadmin') ? 'V322admin.html' : 'V322dealer-home.html') });
+            }
+            if (!DEALER_TEST_ACCOUNT_ONLY) return open(demo === 'admin' ? 'admin' : 'dealer', false);
+            var f = 0, until = 0; try { f = +sessionStorage.getItem('mcLoginFails') || 0; until = +sessionStorage.getItem('mcLoginLock') || 0; } catch (e) {}
+            if (until > Date.now()) return res({ ok: false, reason: 'locked' });
+            return window.mcVerifyTestAccount(email, pw).then(function (r) {
+              if (r.ok) return open(r.role || 'dealer', true, r.profile);   /* V322: 테스트 계정마다 역할(dealer / admin / superadmin)이 정해져 있음. 목업 전용 — 실제 권한은 서버가 판단 */
+              try { f++; sessionStorage.setItem('mcLoginFails', f); if (f >= 5) { sessionStorage.setItem('mcLoginLock', Date.now() + 30000); sessionStorage.setItem('mcLoginFails', 0); } } catch (e) {}
+              res({ ok: false, reason: r.reason === 'nocrypto' ? 'nocrypto' : 'invalid' });
+            });
+          }
+          if (!DEALER_AUTH_CONNECTED) return res({ ok: false, reason: 'notconnected' });
+          res({ ok: false, reason: 'error' });
+        }, 650);
+      });
+    },
+    requestReset: function (email) { return new Promise(function (res) { setTimeout(function () { res({ ok: true }); }, 450); }); },
+    setPassword: function (token, pw) { return new Promise(function (res) { setTimeout(function () { res({ ok: true }); }, 450); }); }
+  };
+
+  /* ─ 화면 전환 ─ */
+  var views = { login: $('#v-login'), reset: $('#v-reset'), sent: $('#v-sent'), 'new-password': $('#v-new') };
+  function show(name, focus) {
+    Object.keys(views).forEach(function (k) { views[k].classList.toggle('on', k === name); });
+    if (location.hash !== (name === 'login' ? '' : '#' + name)) {
+      try { history.replaceState(null, '', location.pathname + location.search + (name === 'login' ? '' : '#' + name)); } catch (e) {}
+    }
+    if (focus !== false) {
+      var f = views[name].querySelector('input:not([type=checkbox])') || views[name].querySelector('button');
+      if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 30);
+    }
+  }
+  $$('[data-go]').forEach(function (b) { b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var to = b.getAttribute('data-go');
+    if (to === 'reset') $('#rsEmail').value = $('#liEmail').value.trim();
+    show(to);
+  }); });
+
+  /* ─ 필드 오류 표시 ─ */
+  function bad(id, msg) {
+    var w = $('#' + id + 'W'), e = $('#' + id + 'E'), inp = $('#' + id);
+    if (msg) { w.setAttribute('data-bad', ''); e.textContent = msg; inp.setAttribute('aria-invalid', 'true'); }
+    else { w.removeAttribute('data-bad'); e.textContent = ''; inp.removeAttribute('aria-invalid'); }
+    return !msg;
+  }
+  $$('input').forEach(function (i) { i.addEventListener('input', function () { if (i.id) bad(i.id, ''); if (i.id === 'npPw') bad('npPw2', ''); }); });
+
+  /* ─ 비밀번호 보이기/숨기기 ─ */
+  $$('.tog').forEach(function (t) { t.addEventListener('click', function () {
+    var i = $('#' + t.getAttribute('data-tog')), s = i.type === 'password';
+    i.type = s ? 'text' : 'password'; t.textContent = s ? 'Hide' : 'Show'; t.setAttribute('aria-pressed', s ? 'true' : 'false');
+    i.focus({ preventScroll: true });
+  }); });
+
+  /* ─ 배너 ─ */
+  var banner = $('#loginMsg');
+  var _q = new URLSearchParams(location.search);
+  function msg(kind, title, body) {
+    if (!kind) { banner.hidden = true; banner.className = 'msg'; banner.innerHTML = ''; return; }
+    banner.className = 'msg ' + kind; banner.hidden = false;
+    banner.innerHTML = (title ? '<b></b>' : '') + '<span></span>';
+    if (title) banner.firstChild.textContent = title;
+    banner.lastChild.textContent = body;
+  }
+  var toastEl = $('#toast'), tt;
+  function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 3200); }
+  if (_q.get('expired') === '1') msg('warn', 'Your session has ended.', 'Please log in again to continue.');
+  function busy(btn, on, label) {
+    btn.disabled = on;
+    btn.innerHTML = on ? '<span class="spin" aria-hidden="true"></span><span></span>' : '';
+    (on ? btn.lastChild : btn).appendChild(document.createTextNode(on ? label : label));
+  }
+
+  /* ─ 1. 로그인 ─ */
+  $('#fLogin').addEventListener('submit', function (e) {
+    e.preventDefault(); msg(null);
+    var em = $('#liEmail').value.trim(), pw = $('#liPw').value;
+    var ok1 = bad('liEmail', !em ? 'Enter your email.' : (EMAIL_RE.test(em) ? '' : 'Enter a valid email address.'));
+    var ok2 = bad('liPw', pw ? '' : 'Enter your password.');
+    if (!ok1) return $('#liEmail').focus(); if (!ok2) return $('#liPw').focus();
+    var btn = $('#liBtn'); busy(btn, true, 'Logging in…');
+    AUTH.login(em, pw, $('#liKeep').checked).then(function (r) {
+      busy(btn, false, 'Log in');
+      if (r.ok) { location.href = r.redirect || 'V322dealer-portal.html'; return; }
+      if (r.reason === 'invalid') msg('err', '', 'That email and password don’t match. Try again or reset your password.');
+      else if (r.reason === 'pending') msg('warn', 'Your account is under review.', 'We review new installers within 1–2 business days and will email you when you’re approved. Questions? Text ' + PENDING_PHONE + '.');
+      else if (r.reason === 'locked') msg('err', '', 'Too many attempts. Wait 30 seconds and try again.');
+      else if (r.reason === 'nocrypto') msg('err', '', 'This browser can’t verify the test account here. Open the page over http://localhost or https, or use Chrome/Safari.');
+      else if (r.reason === 'notconnected') msg('info', 'Notice', 'No account server is connected yet, so no login was attempted. Your input was only checked for format.');
+      else msg('err', '', 'Something went wrong. Please try again in a moment.');
+    });
+  });
+
+  /* ─ 2. 재설정 링크 요청 ─ */
+  var lastEmail = '';
+  function sendReset(email, btn, after) {
+    if (btn) busy(btn, true, 'Sending…');
+    AUTH.requestReset(email).then(function (r) {
+      if (btn) busy(btn, false, 'Send reset link');
+      if (r.ok) after();
+    });
+  }
+  $('#fReset').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = $('#rsEmail').value.trim();
+    if (!bad('rsEmail', !em ? 'Enter your email.' : (EMAIL_RE.test(em) ? '' : 'Enter a valid email address.'))) return $('#rsEmail').focus();
+    lastEmail = em;
+    sendReset(em, $('#rsBtn'), function () { $('#sentTo').textContent = em; $('#sentMock').hidden = DEALER_AUTH_CONNECTED; show('sent'); });
+  });
+  $('#resend').addEventListener('click', function () {
+    sendReset(lastEmail, null, function () { toast(DEALER_AUTH_CONNECTED ? 'Reset link sent again.' : 'No email was sent.'); });
+  });
+
+  /* ─ 4. 새 비밀번호 ─ */
+  $('#fNew').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = $('#npPw').value, b = $('#npPw2').value;
+    var ok1 = bad('npPw', !a ? 'Enter a new password.' : ((a.length >= 8 && /\d/.test(a)) ? '' : 'Use at least 8 characters with a number.'));
+    var ok2 = bad('npPw2', !b ? 'Confirm your new password.' : (a === b ? '' : 'Passwords don’t match.'));
+    if (!ok1) return $('#npPw').focus(); if (!ok2) return $('#npPw2').focus();
+    var btn = $('#npBtn'); busy(btn, true, 'Updating…');
+    AUTH.setPassword(location.hash, a).then(function (r) {
+      busy(btn, false, 'Update password');
+      if (!r.ok) return bad('npPw', 'This link has expired. Request a new reset link.');
+      $('#fNew').reset(); show('login', false);
+      msg('ok', '', 'Password updated. Log in with your new password.' + (DEALER_AUTH_CONNECTED ? '' : ' (No password was actually changed.)'));
+      $('#liPw').focus({ preventScroll: true });
+    });
+  });
+
+  /* ─ Create a dealer account ─ */
+  $('#createAcct').addEventListener('click', function (e) {
+    if (CREATE_ACCOUNT_URL) { this.href = CREATE_ACCOUNT_URL; return; }
+    e.preventDefault(); toast('This link will be connected once its destination is confirmed.');
+  });
+
+  /* ─ 좌측 미디어 자리 ─ */
+  (function () {
+    var m = LOGIN_MEDIA, box = $('#dlgMedia'); if (!m || !m.src) return;
+    var el;
+    if (m.type === 'video') { el = document.createElement('video'); el.src = m.src; if (m.poster) el.poster = m.poster; el.muted = true; el.loop = true; el.playsInline = true; el.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    else { el = document.createElement('img'); el.src = m.src; el.alt = ''; }
+    box.appendChild(el); box.classList.add('on');
+  })();
+
+  /* ─ 첫 화면: 주소 해시로 바로 열기 ─ */
+  function fromHash() { var h = location.hash.replace('#', ''); if (h === 'reset' || h === 'new-password') show(h, false); else if (!h) show('login', false); }
+  fromHash(); window.addEventListener('hashchange', fromHash);
+  if (demo === 'pending' || demo === 'error') { /* 제출하면 해당 안내가 나옵니다 */ }
+})();
+</script>
+<script src="assets/reading-progress.js" defer></script>
+</body>
+</html>
