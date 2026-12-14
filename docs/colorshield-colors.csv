@@ -1,0 +1,63 @@
+﻿Code,Color Name,HEX (video estimate),RGB (video estimate),HEX (used in 3D / UI),RGB (used),Finish (visual estimate),Source video,Time (s),Representative frame
+MC1000,Crystal White,#E1E6DC,"225, 230, 220",#E1E6DC,"225, 230, 220",gloss,IMG_5009.MOV,6.0,docs/colorshield-frames/MC1000_Crystal_White.jpg
+MC1001,White,#E4E6E0,"228, 230, 224",#E4E6E0,"228, 230, 224",gloss,IMG_5009.MOV,11,docs/colorshield-frames/MC1001_White.jpg
+MC1002,White Metallic,#EDF0EC,"237, 240, 236",#EDF0EC,"237, 240, 236",metallic,IMG_5009.MOV,12,docs/colorshield-frames/MC1002_White_Metallic.jpg
+MC1003,Milk White,#EEF4F4,"238, 244, 244",#EEF4F4,"238, 244, 244",gloss,IMG_5009.MOV,16.5,docs/colorshield-frames/MC1003_Milk_White.jpg
+MC1004,Starlight White,#C8D9ED,"200, 217, 237",#C8D9ED,"200, 217, 237",pearl,IMG_5009.MOV,20,docs/colorshield-frames/MC1004_Starlight_White.jpg
+MC1010,Champagne,#EFD4B4,"239, 212, 180",#EFD4B4,"239, 212, 180",gloss,IMG_5009.MOV,25,docs/colorshield-frames/MC1010_Champagne.jpg
+MC1011,Vanilla Latte,#E0C18F,"224, 193, 143",#E0C18F,"224, 193, 143",gloss,IMG_5009.MOV,26,docs/colorshield-frames/MC1011_Vanilla_Latte.jpg
+MC1012,Mango Wood,#DAAF68,"218, 175, 104",#DAAF68,"218, 175, 104",gloss,IMG_5009.MOV,28,docs/colorshield-frames/MC1012_Mango_Wood.jpg
+MC1013,Ivory Gold,#DAAF59,"218, 175, 89",#DAAF59,"218, 175, 89",metallic,IMG_5009.MOV,29.7,docs/colorshield-frames/MC1013_Ivory_Gold.jpg
+MC1014,Baby Pink,#EDE7EF,"237, 231, 239",#EDE7EF,"237, 231, 239",gloss,IMG_5010.MOV,3.5,docs/colorshield-frames/MC1014_Baby_Pink.jpg
+MC1015,Nude Pink,#F1BBAD,"241, 187, 173",#F1BBAD,"241, 187, 173",gloss,IMG_5010.MOV,5.5,docs/colorshield-frames/MC1015_Nude_Pink.jpg
+MC1016,Princess Pink,#EDC5C9,"237, 197, 201",#EDC5C9,"237, 197, 201",gloss,IMG_5010.MOV,8.5,docs/colorshield-frames/MC1016_Princess_Pink.jpg
+MC1017,Dragonfruit,#D3B3CA,"211, 179, 202",#D3B3CA,"211, 179, 202",metallic,IMG_5010.MOV,12,docs/colorshield-frames/MC1017_Dragonfruit.jpg
+MC1018,Coffee Metallic,#AF99DB,"175, 153, 219",#AF99DB,"175, 153, 219",metallic,IMG_5010.MOV,19,docs/colorshield-frames/MC1018_Coffee_Metallic.jpg
+MC1020,Dragon Plum,#DF2E68,"223, 46, 104",#DF2E68,"223, 46, 104",gloss,IMG_5010.MOV,20,docs/colorshield-frames/MC1020_Dragon_Plum.jpg
+MC1021,Royal Burgundy,#AC2C5D,"172, 44, 93",#AC2C5D,"172, 44, 93",gloss,IMG_5010.MOV,24,docs/colorshield-frames/MC1021_Royal_Burgundy.jpg
+MC1022,Italian Red,#C70000,"199, 0, 0",#C70E0E,"199, 14, 14",gloss,IMG_5010.MOV,28,docs/colorshield-frames/MC1022_Italian_Red.jpg
+MC1023,Ruby Metallic,#BC0029,"188, 0, 41",#BC0E29,"188, 14, 41",metallic,IMG_5010.MOV,30,docs/colorshield-frames/MC1023_Ruby_Metallic.jpg
+MC1024,Sinanju Red,#B72D3A,"183, 45, 58",#B72D3A,"183, 45, 58",gloss,IMG_5010.MOV,32,docs/colorshield-frames/MC1024_Sinanju_Red.jpg
+MC1025,Red Coral,#B53F4F,"181, 63, 79",#B53F4F,"181, 63, 79",metallic,IMG_5010.MOV,37,docs/colorshield-frames/MC1025_Red_Coral.jpg
+MC1026,Sangria,#873C46,"135, 60, 70",#873C46,"135, 60, 70",gloss,IMG_5010.MOV,38,docs/colorshield-frames/MC1026_Sangria.jpg
+MC1030,Tangerine Orange,#E56200,"229, 98, 0",#E5620E,"229, 98, 14",gloss,IMG_5010.MOV,4.5,docs/colorshield-frames/MC1030_Tangerine_Orange.jpg
+MC1031,Orange Metallic,#F85A00,"248, 90, 0",#F85A00,"248, 90, 0",metallic,IMG_5012.MOV,0,docs/colorshield-frames/MC1031_Orange_Metallic.jpg
+MC1032,Orange Fire,#E9261C,"233, 38, 28",#E9261C,"233, 38, 28",gloss,IMG_5012.MOV,4,docs/colorshield-frames/MC1032_Orange_Fire.jpg
+MC1035,Submarine Yellow,#F3C100,"243, 193, 0",#F3C100,"243, 193, 0",gloss,IMG_5012.MOV,8,docs/colorshield-frames/MC1035_Submarine_Yellow.jpg
+MC1040,Tiffany Fireworks,#7EEDE4,"126, 237, 228",#7EEDE4,"126, 237, 228",pearl,IMG_5012.MOV,16,docs/colorshield-frames/MC1040_Tiffany_Fireworks.jpg
+MC1041,Army Green,#A4A897,"164, 168, 151",#A4A897,"164, 168, 151",gloss,IMG_5012.MOV,22,docs/colorshield-frames/MC1041_Army_Green.jpg
+MC1042,Grand Prix Green,#749B4B,"116, 155, 75",#749B4B,"116, 155, 75",gloss,IMG_5012.MOV,29,docs/colorshield-frames/MC1042_Grand_Prix_Green.jpg
+MC1043,Moss Green,#69A786,"105, 167, 134",#69A786,"105, 167, 134",gloss,IMG_5012.MOV,27,docs/colorshield-frames/MC1043_Moss_Green.jpg
+MC1044,Sprite Gray,#719199,"113, 145, 153",#719199,"113, 145, 153",metallic,IMG_5012.MOV,38,docs/colorshield-frames/MC1044_Sprite_Gray.jpg
+MC1045,Pear Green,#BFE701,"191, 231, 1",#BFE701,"191, 231, 1",gloss,IMG_5012.MOV,42,docs/colorshield-frames/MC1045_Pear_Green.jpg
+MC1046,Lime Green,#A7ECB6,"167, 236, 182",#A7ECB6,"167, 236, 182",gloss,IMG_5012.MOV,46,docs/colorshield-frames/MC1046_Lime_Green.jpg
+MC1047,Leaf Green,#66DC15,"102, 220, 21",#66DC15,"102, 220, 21",gloss,IMG_5012.MOV,47,docs/colorshield-frames/MC1047_Leaf_Green.jpg
+MC1048,Pastel Green,#66D45A,"102, 212, 90",#66D45A,"102, 212, 90",gloss,IMG_5012.MOV,50,docs/colorshield-frames/MC1048_Pastel_Green.jpg
+MC1049,Pastel Blue,#AAEBE3,"170, 235, 227",#AAEBE3,"170, 235, 227",gloss,IMG_5012.MOV,50,docs/colorshield-frames/MC1049_Pastel_Blue.jpg
+MC1050,Mint Blue,#5FEAD3,"95, 234, 211",#5FEAD3,"95, 234, 211",gloss,IMG_5012.MOV,54,docs/colorshield-frames/MC1050_Mint_Blue.jpg
+MC1051,Miracle Blue,#4BE5E1,"75, 229, 225",#4BE5E1,"75, 229, 225",gloss,IMG_5012.MOV,56,docs/colorshield-frames/MC1051_Miracle_Blue.jpg
+MC1052,Pine Green,#115A60,"17, 90, 96",#115A60,"17, 90, 96",gloss,IMG_5012.MOV,60,docs/colorshield-frames/MC1052_Pine_Green.jpg
+MC1055,Pearl Khaki,#7C9963,"124, 153, 99",#7C9963,"124, 153, 99",pearl,IMG_5012.MOV,66,docs/colorshield-frames/MC1055_Pearl_Khaki.jpg
+MC1056,Khaki Metallic,#5D7D68,"93, 125, 104",#5D7D68,"93, 125, 104",metallic,IMG_5012.MOV,72,docs/colorshield-frames/MC1056_Khaki_Metallic.jpg
+MC1057,Verdita,#26444F,"38, 68, 79",#26444F,"38, 68, 79",metallic,IMG_5012.MOV,74,docs/colorshield-frames/MC1057_Verdita.jpg
+MC1058,Dark Emerald,#30393C,"48, 57, 60",#30393C,"48, 57, 60",metallic,IMG_5012.MOV,74,docs/colorshield-frames/MC1058_Dark_Emerald.jpg
+MC1059,Midnight Green,#42454C,"66, 69, 76",#42454C,"66, 69, 76",gloss,IMG_5012.MOV,83,docs/colorshield-frames/MC1059_Midnight_Green.jpg
+MC1062,Malachite,#1A7671,"26, 118, 113",#1A7671,"26, 118, 113",metallic,IMG_5012.MOV,92,docs/colorshield-frames/MC1062_Malachite.jpg
+MC1064,SSB Blue,#8BBCF2,"139, 188, 242",#8BBCF2,"139, 188, 242",gloss,IMG_5012.MOV,94,docs/colorshield-frames/MC1064_SSB_Blue.jpg
+MC1065,Igloo,#A7D6E9,"167, 214, 233",#A7D6E9,"167, 214, 233",pearl,IMG_5012.MOV,96,docs/colorshield-frames/MC1065_Igloo.jpg
+MC1069,Dark Teal,#0094CA,"0, 148, 202",#0094CA,"0, 148, 202",gloss,IMG_5012.MOV,104,docs/colorshield-frames/MC1069_Dark_Teal.jpg
+MC1070,Nardo Blue,#77A2D3,"119, 162, 211",#77A2D3,"119, 162, 211",gloss,IMG_5012.MOV,104,docs/colorshield-frames/MC1070_Nardo_Blue.jpg
+MC1071,Neptune Blue,#6093C2,"96, 147, 194",#6093C2,"96, 147, 194",metallic,IMG_5012.MOV,107,docs/colorshield-frames/MC1071_Neptune_Blue.jpg
+MC1073,Blue Velvet,#283764,"40, 55, 100",#283764,"40, 55, 100",metallic,IMG_5012.MOV,112,docs/colorshield-frames/MC1073_Blue_Velvet.jpg
+MC1075,Tanzanite,#2E367A,"46, 54, 122",#2E367A,"46, 54, 122",metallic,IMG_5012.MOV,119,docs/colorshield-frames/MC1075_Tanzanite.jpg
+MC1076,Electric Blue,#1A4A94,"26, 74, 148",#1A4A94,"26, 74, 148",metallic,IMG_5012.MOV,120,docs/colorshield-frames/MC1076_Electric_Blue.jpg
+MC1077,Blue Moonlight,#0069E4,"0, 105, 228",#0069E4,"0, 105, 228",metallic,IMG_5012.MOV,123,docs/colorshield-frames/MC1077_Blue_Moonlight.jpg
+MC1078,Sapphire,#0050B7,"0, 80, 183",#0050B7,"0, 80, 183",metallic,IMG_5012.MOV,128,docs/colorshield-frames/MC1078_Sapphire.jpg
+MC1079,Dory Blue,#005EA8,"0, 94, 168",#005EA8,"0, 94, 168",metallic,IMG_5012.MOV,130,docs/colorshield-frames/MC1079_Dory_Blue.jpg
+MC1080,Deep Teal,#1A5375,"26, 83, 117",#1A5375,"26, 83, 117",metallic,IMG_5012.MOV,132,docs/colorshield-frames/MC1080_Deep_Teal.jpg
+MC1081,Aegir Blue,#38A5DC,"56, 165, 220",#38A5DC,"56, 165, 220",metallic,IMG_5012.MOV,136,docs/colorshield-frames/MC1081_Aegir_Blue.jpg
+MC1082,Gunmetal,#8499B0,"132, 153, 176",#8499B0,"132, 153, 176",metallic,IMG_5012.MOV,137,docs/colorshield-frames/MC1082_Gunmetal.jpg
+MC1084,Steel Blue,#9ACAF1,"154, 202, 241",#9ACAF1,"154, 202, 241",pearl,IMG_5012.MOV,144,docs/colorshield-frames/MC1084_Steel_Blue.jpg
+MC1085,Pastel Purple,#9EB0E1,"158, 176, 225",#9EB0E1,"158, 176, 225",gloss,IMG_5012.MOV,148,docs/colorshield-frames/MC1085_Pastel_Purple.jpg
+MC1086,Unicorn Purple,#BFBFF0,"191, 191, 240",#BFBFF0,"191, 191, 240",pearl,IMG_5012.MOV,150,docs/colorshield-frames/MC1086_Unicorn_Purple.jpg
+MC1087,Wild Orchid,#9181E8,"145, 129, 232",#9181E8,"145, 129, 232",gloss,IMG_5012.MOV,152,docs/colorshield-frames/MC1087_Wild_Orchid.jpg

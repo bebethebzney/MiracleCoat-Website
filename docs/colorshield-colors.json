@@ -1,0 +1,1260 @@
+[
+ {
+  "code": "MC1000",
+  "name": "Crystal White",
+  "hex": "#E1E6DC",
+  "rgb": [
+   225,
+   230,
+   220
+  ],
+  "hex_final": "#E1E6DC",
+  "rgb_final": [
+   225,
+   230,
+   220
+  ],
+  "finish": "gloss",
+  "video": "IMG_5009.MOV",
+  "t": 6.0
+ },
+ {
+  "code": "MC1001",
+  "name": "White",
+  "hex": "#E4E6E0",
+  "rgb": [
+   228,
+   230,
+   224
+  ],
+  "hex_final": "#E4E6E0",
+  "rgb_final": [
+   228,
+   230,
+   224
+  ],
+  "finish": "gloss",
+  "video": "IMG_5009.MOV",
+  "t": 11
+ },
+ {
+  "code": "MC1002",
+  "name": "White Metallic",
+  "hex": "#EDF0EC",
+  "rgb": [
+   237,
+   240,
+   236
+  ],
+  "hex_final": "#EDF0EC",
+  "rgb_final": [
+   237,
+   240,
+   236
+  ],
+  "finish": "metallic",
+  "video": "IMG_5009.MOV",
+  "t": 12
+ },
+ {
+  "code": "MC1003",
+  "name": "Milk White",
+  "hex": "#EEF4F4",
+  "rgb": [
+   238,
+   244,
+   244
+  ],
+  "hex_final": "#EEF4F4",
+  "rgb_final": [
+   238,
+   244,
+   244
+  ],
+  "finish": "gloss",
+  "video": "IMG_5009.MOV",
+  "t": 16.5
+ },
+ {
+  "code": "MC1004",
+  "name": "Starlight White",
+  "hex": "#C8D9ED",
+  "rgb": [
+   200,
+   217,
+   237
+  ],
+  "hex_final": "#C8D9ED",
+  "rgb_final": [
+   200,
+   217,
+   237
+  ],
+  "finish": "pearl",
+  "video": "IMG_5009.MOV",
+  "t": 20
+ },
+ {
+  "code": "MC1010",
+  "name": "Champagne",
+  "hex": "#EFD4B4",
+  "rgb": [
+   239,
+   212,
+   180
+  ],
+  "hex_final": "#EFD4B4",
+  "rgb_final": [
+   239,
+   212,
+   180
+  ],
+  "finish": "gloss",
+  "video": "IMG_5009.MOV",
+  "t": 25
+ },
+ {
+  "code": "MC1011",
+  "name": "Vanilla Latte",
+  "hex": "#E0C18F",
+  "rgb": [
+   224,
+   193,
+   143
+  ],
+  "hex_final": "#E0C18F",
+  "rgb_final": [
+   224,
+   193,
+   143
+  ],
+  "finish": "gloss",
+  "video": "IMG_5009.MOV",
+  "t": 26
+ },
+ {
+  "code": "MC1012",
+  "name": "Mango Wood",
+  "hex": "#DAAF68",
+  "rgb": [
+   218,
+   175,
+   104
+  ],
+  "hex_final": "#DAAF68",
+  "rgb_final": [
+   218,
+   175,
+   104
+  ],
+  "finish": "gloss",
+  "video": "IMG_5009.MOV",
+  "t": 28
+ },
+ {
+  "code": "MC1013",
+  "name": "Ivory Gold",
+  "hex": "#DAAF59",
+  "rgb": [
+   218,
+   175,
+   89
+  ],
+  "hex_final": "#DAAF59",
+  "rgb_final": [
+   218,
+   175,
+   89
+  ],
+  "finish": "metallic",
+  "video": "IMG_5009.MOV",
+  "t": 29.7
+ },
+ {
+  "code": "MC1014",
+  "name": "Baby Pink",
+  "hex": "#EDE7EF",
+  "rgb": [
+   237,
+   231,
+   239
+  ],
+  "hex_final": "#EDE7EF",
+  "rgb_final": [
+   237,
+   231,
+   239
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 3.5
+ },
+ {
+  "code": "MC1015",
+  "name": "Nude Pink",
+  "hex": "#F1BBAD",
+  "rgb": [
+   241,
+   187,
+   173
+  ],
+  "hex_final": "#F1BBAD",
+  "rgb_final": [
+   241,
+   187,
+   173
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 5.5
+ },
+ {
+  "code": "MC1016",
+  "name": "Princess Pink",
+  "hex": "#EDC5C9",
+  "rgb": [
+   237,
+   197,
+   201
+  ],
+  "hex_final": "#EDC5C9",
+  "rgb_final": [
+   237,
+   197,
+   201
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 8.5
+ },
+ {
+  "code": "MC1017",
+  "name": "Dragonfruit",
+  "hex": "#D3B3CA",
+  "rgb": [
+   211,
+   179,
+   202
+  ],
+  "hex_final": "#D3B3CA",
+  "rgb_final": [
+   211,
+   179,
+   202
+  ],
+  "finish": "metallic",
+  "video": "IMG_5010.MOV",
+  "t": 12
+ },
+ {
+  "code": "MC1018",
+  "name": "Coffee Metallic",
+  "hex": "#AF99DB",
+  "rgb": [
+   175,
+   153,
+   219
+  ],
+  "hex_final": "#AF99DB",
+  "rgb_final": [
+   175,
+   153,
+   219
+  ],
+  "finish": "metallic",
+  "video": "IMG_5010.MOV",
+  "t": 19
+ },
+ {
+  "code": "MC1020",
+  "name": "Dragon Plum",
+  "hex": "#DF2E68",
+  "rgb": [
+   223,
+   46,
+   104
+  ],
+  "hex_final": "#DF2E68",
+  "rgb_final": [
+   223,
+   46,
+   104
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 20
+ },
+ {
+  "code": "MC1021",
+  "name": "Royal Burgundy",
+  "hex": "#AC2C5D",
+  "rgb": [
+   172,
+   44,
+   93
+  ],
+  "hex_final": "#AC2C5D",
+  "rgb_final": [
+   172,
+   44,
+   93
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 24
+ },
+ {
+  "code": "MC1022",
+  "name": "Italian Red",
+  "hex": "#C70000",
+  "rgb": [
+   199,
+   0,
+   0
+  ],
+  "hex_final": "#C70E0E",
+  "rgb_final": [
+   199,
+   14,
+   14
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 28
+ },
+ {
+  "code": "MC1023",
+  "name": "Ruby Metallic",
+  "hex": "#BC0029",
+  "rgb": [
+   188,
+   0,
+   41
+  ],
+  "hex_final": "#BC0E29",
+  "rgb_final": [
+   188,
+   14,
+   41
+  ],
+  "finish": "metallic",
+  "video": "IMG_5010.MOV",
+  "t": 30
+ },
+ {
+  "code": "MC1024",
+  "name": "Sinanju Red",
+  "hex": "#B72D3A",
+  "rgb": [
+   183,
+   45,
+   58
+  ],
+  "hex_final": "#B72D3A",
+  "rgb_final": [
+   183,
+   45,
+   58
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 32
+ },
+ {
+  "code": "MC1025",
+  "name": "Red Coral",
+  "hex": "#B53F4F",
+  "rgb": [
+   181,
+   63,
+   79
+  ],
+  "hex_final": "#B53F4F",
+  "rgb_final": [
+   181,
+   63,
+   79
+  ],
+  "finish": "metallic",
+  "video": "IMG_5010.MOV",
+  "t": 37
+ },
+ {
+  "code": "MC1026",
+  "name": "Sangria",
+  "hex": "#873C46",
+  "rgb": [
+   135,
+   60,
+   70
+  ],
+  "hex_final": "#873C46",
+  "rgb_final": [
+   135,
+   60,
+   70
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 38
+ },
+ {
+  "code": "MC1030",
+  "name": "Tangerine Orange",
+  "hex": "#E56200",
+  "rgb": [
+   229,
+   98,
+   0
+  ],
+  "hex_final": "#E5620E",
+  "rgb_final": [
+   229,
+   98,
+   14
+  ],
+  "finish": "gloss",
+  "video": "IMG_5010.MOV",
+  "t": 4.5
+ },
+ {
+  "code": "MC1031",
+  "name": "Orange Metallic",
+  "hex": "#F85A00",
+  "rgb": [
+   248,
+   90,
+   0
+  ],
+  "hex_final": "#F85A00",
+  "rgb_final": [
+   248,
+   90,
+   0
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 0,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1032",
+  "name": "Orange Fire",
+  "hex": "#E9261C",
+  "rgb": [
+   233,
+   38,
+   28
+  ],
+  "hex_final": "#E9261C",
+  "rgb_final": [
+   233,
+   38,
+   28
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 4,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1035",
+  "name": "Submarine Yellow",
+  "hex": "#F3C100",
+  "rgb": [
+   243,
+   193,
+   0
+  ],
+  "hex_final": "#F3C100",
+  "rgb_final": [
+   243,
+   193,
+   0
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 8,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1040",
+  "name": "Tiffany Fireworks",
+  "hex": "#7EEDE4",
+  "rgb": [
+   126,
+   237,
+   228
+  ],
+  "hex_final": "#7EEDE4",
+  "rgb_final": [
+   126,
+   237,
+   228
+  ],
+  "finish": "pearl",
+  "video": "IMG_5012.MOV",
+  "t": 16,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1041",
+  "name": "Army Green",
+  "hex": "#A4A897",
+  "rgb": [
+   164,
+   168,
+   151
+  ],
+  "hex_final": "#A4A897",
+  "rgb_final": [
+   164,
+   168,
+   151
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 22,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1042",
+  "name": "Grand Prix Green",
+  "hex": "#749B4B",
+  "rgb": [
+   116,
+   155,
+   75
+  ],
+  "hex_final": "#749B4B",
+  "rgb_final": [
+   116,
+   155,
+   75
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 29,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1043",
+  "name": "Moss Green",
+  "hex": "#69A786",
+  "rgb": [
+   105,
+   167,
+   134
+  ],
+  "hex_final": "#69A786",
+  "rgb_final": [
+   105,
+   167,
+   134
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 27,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1044",
+  "name": "Sprite Gray",
+  "hex": "#719199",
+  "rgb": [
+   113,
+   145,
+   153
+  ],
+  "hex_final": "#719199",
+  "rgb_final": [
+   113,
+   145,
+   153
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 38,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1045",
+  "name": "Pear Green",
+  "hex": "#BFE701",
+  "rgb": [
+   191,
+   231,
+   1
+  ],
+  "hex_final": "#BFE701",
+  "rgb_final": [
+   191,
+   231,
+   1
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 42,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1046",
+  "name": "Lime Green",
+  "hex": "#A7ECB6",
+  "rgb": [
+   167,
+   236,
+   182
+  ],
+  "hex_final": "#A7ECB6",
+  "rgb_final": [
+   167,
+   236,
+   182
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 46,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1047",
+  "name": "Leaf Green",
+  "hex": "#66DC15",
+  "rgb": [
+   102,
+   220,
+   21
+  ],
+  "hex_final": "#66DC15",
+  "rgb_final": [
+   102,
+   220,
+   21
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 47,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1048",
+  "name": "Pastel Green",
+  "hex": "#66D45A",
+  "rgb": [
+   102,
+   212,
+   90
+  ],
+  "hex_final": "#66D45A",
+  "rgb_final": [
+   102,
+   212,
+   90
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 50,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1049",
+  "name": "Pastel Blue",
+  "hex": "#AAEBE3",
+  "rgb": [
+   170,
+   235,
+   227
+  ],
+  "hex_final": "#AAEBE3",
+  "rgb_final": [
+   170,
+   235,
+   227
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 50,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1050",
+  "name": "Mint Blue",
+  "hex": "#5FEAD3",
+  "rgb": [
+   95,
+   234,
+   211
+  ],
+  "hex_final": "#5FEAD3",
+  "rgb_final": [
+   95,
+   234,
+   211
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 54,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1051",
+  "name": "Miracle Blue",
+  "hex": "#4BE5E1",
+  "rgb": [
+   75,
+   229,
+   225
+  ],
+  "hex_final": "#4BE5E1",
+  "rgb_final": [
+   75,
+   229,
+   225
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 56,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1052",
+  "name": "Pine Green",
+  "hex": "#115A60",
+  "rgb": [
+   17,
+   90,
+   96
+  ],
+  "hex_final": "#115A60",
+  "rgb_final": [
+   17,
+   90,
+   96
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 60,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1055",
+  "name": "Pearl Khaki",
+  "hex": "#7C9963",
+  "rgb": [
+   124,
+   153,
+   99
+  ],
+  "hex_final": "#7C9963",
+  "rgb_final": [
+   124,
+   153,
+   99
+  ],
+  "finish": "pearl",
+  "video": "IMG_5012.MOV",
+  "t": 66,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1056",
+  "name": "Khaki Metallic",
+  "hex": "#5D7D68",
+  "rgb": [
+   93,
+   125,
+   104
+  ],
+  "hex_final": "#5D7D68",
+  "rgb_final": [
+   93,
+   125,
+   104
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 72,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1057",
+  "name": "Verdita",
+  "hex": "#26444F",
+  "rgb": [
+   38,
+   68,
+   79
+  ],
+  "hex_final": "#26444F",
+  "rgb_final": [
+   38,
+   68,
+   79
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 74,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1058",
+  "name": "Dark Emerald",
+  "hex": "#30393C",
+  "rgb": [
+   48,
+   57,
+   60
+  ],
+  "hex_final": "#30393C",
+  "rgb_final": [
+   48,
+   57,
+   60
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 74,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1059",
+  "name": "Midnight Green",
+  "hex": "#42454C",
+  "rgb": [
+   66,
+   69,
+   76
+  ],
+  "hex_final": "#42454C",
+  "rgb_final": [
+   66,
+   69,
+   76
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 83,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1062",
+  "name": "Malachite",
+  "hex": "#1A7671",
+  "rgb": [
+   26,
+   118,
+   113
+  ],
+  "hex_final": "#1A7671",
+  "rgb_final": [
+   26,
+   118,
+   113
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 92,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1064",
+  "name": "SSB Blue",
+  "hex": "#8BBCF2",
+  "rgb": [
+   139,
+   188,
+   242
+  ],
+  "hex_final": "#8BBCF2",
+  "rgb_final": [
+   139,
+   188,
+   242
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 94,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1065",
+  "name": "Igloo",
+  "hex": "#A7D6E9",
+  "rgb": [
+   167,
+   214,
+   233
+  ],
+  "hex_final": "#A7D6E9",
+  "rgb_final": [
+   167,
+   214,
+   233
+  ],
+  "finish": "pearl",
+  "video": "IMG_5012.MOV",
+  "t": 96,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1069",
+  "name": "Dark Teal",
+  "hex": "#0094CA",
+  "rgb": [
+   0,
+   148,
+   202
+  ],
+  "hex_final": "#0094CA",
+  "rgb_final": [
+   0,
+   148,
+   202
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 104,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1070",
+  "name": "Nardo Blue",
+  "hex": "#77A2D3",
+  "rgb": [
+   119,
+   162,
+   211
+  ],
+  "hex_final": "#77A2D3",
+  "rgb_final": [
+   119,
+   162,
+   211
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 104,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1071",
+  "name": "Neptune Blue",
+  "hex": "#6093C2",
+  "rgb": [
+   96,
+   147,
+   194
+  ],
+  "hex_final": "#6093C2",
+  "rgb_final": [
+   96,
+   147,
+   194
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 107,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1073",
+  "name": "Blue Velvet",
+  "hex": "#283764",
+  "rgb": [
+   40,
+   55,
+   100
+  ],
+  "hex_final": "#283764",
+  "rgb_final": [
+   40,
+   55,
+   100
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 112,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1075",
+  "name": "Tanzanite",
+  "hex": "#2E367A",
+  "rgb": [
+   46,
+   54,
+   122
+  ],
+  "hex_final": "#2E367A",
+  "rgb_final": [
+   46,
+   54,
+   122
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 119,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1076",
+  "name": "Electric Blue",
+  "hex": "#1A4A94",
+  "rgb": [
+   26,
+   74,
+   148
+  ],
+  "hex_final": "#1A4A94",
+  "rgb_final": [
+   26,
+   74,
+   148
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 120,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1077",
+  "name": "Blue Moonlight",
+  "hex": "#0069E4",
+  "rgb": [
+   0,
+   105,
+   228
+  ],
+  "hex_final": "#0069E4",
+  "rgb_final": [
+   0,
+   105,
+   228
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 123,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1078",
+  "name": "Sapphire",
+  "hex": "#0050B7",
+  "rgb": [
+   0,
+   80,
+   183
+  ],
+  "hex_final": "#0050B7",
+  "rgb_final": [
+   0,
+   80,
+   183
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 128,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1079",
+  "name": "Dory Blue",
+  "hex": "#005EA8",
+  "rgb": [
+   0,
+   94,
+   168
+  ],
+  "hex_final": "#005EA8",
+  "rgb_final": [
+   0,
+   94,
+   168
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 130,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1080",
+  "name": "Deep Teal",
+  "hex": "#1A5375",
+  "rgb": [
+   26,
+   83,
+   117
+  ],
+  "hex_final": "#1A5375",
+  "rgb_final": [
+   26,
+   83,
+   117
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 132,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1081",
+  "name": "Aegir Blue",
+  "hex": "#38A5DC",
+  "rgb": [
+   56,
+   165,
+   220
+  ],
+  "hex_final": "#38A5DC",
+  "rgb_final": [
+   56,
+   165,
+   220
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 136,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1082",
+  "name": "Gunmetal",
+  "hex": "#8499B0",
+  "rgb": [
+   132,
+   153,
+   176
+  ],
+  "hex_final": "#8499B0",
+  "rgb_final": [
+   132,
+   153,
+   176
+  ],
+  "finish": "metallic",
+  "video": "IMG_5012.MOV",
+  "t": 137,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1084",
+  "name": "Steel Blue",
+  "hex": "#9ACAF1",
+  "rgb": [
+   154,
+   202,
+   241
+  ],
+  "hex_final": "#9ACAF1",
+  "rgb_final": [
+   154,
+   202,
+   241
+  ],
+  "finish": "pearl",
+  "video": "IMG_5012.MOV",
+  "t": 144,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1085",
+  "name": "Pastel Purple",
+  "hex": "#9EB0E1",
+  "rgb": [
+   158,
+   176,
+   225
+  ],
+  "hex_final": "#9EB0E1",
+  "rgb_final": [
+   158,
+   176,
+   225
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 148,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1086",
+  "name": "Unicorn Purple",
+  "hex": "#BFBFF0",
+  "rgb": [
+   191,
+   191,
+   240
+  ],
+  "hex_final": "#BFBFF0",
+  "rgb_final": [
+   191,
+   191,
+   240
+  ],
+  "finish": "pearl",
+  "video": "IMG_5012.MOV",
+  "t": 150,
+  "estimate": true,
+  "added": "V322"
+ },
+ {
+  "code": "MC1087",
+  "name": "Wild Orchid",
+  "hex": "#9181E8",
+  "rgb": [
+   145,
+   129,
+   232
+  ],
+  "hex_final": "#9181E8",
+  "rgb_final": [
+   145,
+   129,
+   232
+  ],
+  "finish": "gloss",
+  "video": "IMG_5012.MOV",
+  "t": 152,
+  "estimate": true,
+  "added": "V322"
+ }
+]
