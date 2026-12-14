@@ -1,0 +1,309 @@
+/* ═════ V115 제품 상세 공통 스타일 — Polestar 3 페이지의 "정보 구조·스크롤 경험"을 참고한 MiracleCoat 고유 디자인 ═════
+   순서: Hero → Key facts → Why(스크롤 연동 챕터) → 대형 비주얼 → Gallery → See the difference → Details·FAQ → Installer CTA → All films
+   색·서체는 사이트 공통(--ink / --paper / --brand / Inter Tight 300)을 그대로 씁니다. 모든 제품 페이지가 이 한 파일을 공유합니다. */
+.px{--tbc:#0b7e80;--bd:rgba(10,10,11,.16);--pw:min(1440px,calc(100% - 2 * var(--gut)));background:var(--ink);color:var(--fg-d);font-weight:300}
+.px-in{width:var(--pw);margin:0 auto}
+.px h1,.px h2,.px h3{font-family:var(--f);font-weight:300;letter-spacing:-.045em}
+.px-eb{display:flex;align-items:center;gap:16px;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.px-eb::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.px-ph{font:400 12px/1.5 var(--mono);letter-spacing:.04em;color:var(--brand)}
+.px-light .px-ph{color:var(--tbc)}
+.px a:focus-visible,.px button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.px-light a:focus-visible,.px-light button:focus-visible{outline-color:var(--tbc)}
+.px-rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.px-rv.in{opacity:1;transform:none}
+.px-btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:16px 26px;border:1px solid currentColor;font-size:var(--fs-ui);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:inherit;transition:background .4s,color .4s,border-color .4s}
+.px-btn svg{width:18px;height:10px;transition:transform .4s var(--ease)}
+.px-btn:hover svg{transform:translateX(5px)}
+.px-btn.fill{background:#fff;color:#000;border-color:#fff}
+.px-btn:not(.fill):hover{background:#fff;color:#000;border-color:#fff}
+.px-btn.fill:hover{background:transparent;color:#fff}
+.px-light .px-btn.fill{background:var(--ink);color:#fff;border-color:var(--ink)}
+.px-light .px-btn.fill:hover,.px-light .px-btn:not(.fill):hover{background:transparent;color:var(--ink);border-color:var(--ink)}
+
+/* A. 최상단 제품명 블록 (Hero 이미지 없음 — 고정 헤더 아래에서 바로 시작) */
+.px-top{padding:calc(var(--hh) + clamp(48px,8vw,120px)) 0 0;position:relative;isolation:isolate;overflow:hidden;min-height:100svh;background:#050505}
+.px-top>.px-in{position:relative;z-index:1}
+.px-tm{position:absolute;inset:0;z-index:-2}
+.px-tp,.px-tv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--tvx,50%) 50%}
+.px-tv{opacity:0;transition:opacity .8s ease}.px-tv.on{opacity:1}
+.px-top::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.42) 0%,rgba(5,5,5,.16) 55%,rgba(5,5,5,.08) 100%),linear-gradient(180deg,rgba(5,5,5,.28) 0%,rgba(5,5,5,0) 35%,rgba(5,5,5,.40) 100%)}
+.px-top h1,.px-top .px-sub,.px-top .px-state,.px-top .px-eb{text-shadow:0 2px 24px rgba(0,0,0,.4)}
+@media (max-width:760px){.px-top{--tvx:60%}.px-top::after{background:linear-gradient(180deg,rgba(5,5,5,.50) 0%,rgba(5,5,5,.38) 50%,rgba(5,5,5,.42) 100%)}}
+@media (prefers-reduced-motion:reduce){.px-tv{display:none}}
+.px-badge{display:inline-flex;padding:6px 10px;border:1px solid rgba(255,255,255,.75);font:500 10px/1 var(--mono);letter-spacing:.18em}
+.px-badge.gpf{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.px-top .px-eb{gap:14px}.px-top .px-eb::before{display:none}
+.px h1{margin-top:clamp(14px,2vh,24px);font-size:clamp(52px,9vw,150px);line-height:.96;color:#fff}
+.px-sub{margin-top:clamp(12px,1.6vh,20px);font-size:var(--fs-lede);color:rgba(244,243,240,.86)}
+.px-top .px-state{margin-top:clamp(28px,4vw,56px)}
+
+/* B. Key facts — 큰 숫자·키워드 */
+.px-facts{padding:clamp(40px,5vw,72px) 0 clamp(72px,9vw,140px)}
+.px-state{max-width:21em;font-size:clamp(28px,3.8vw,60px);line-height:1.16;letter-spacing:-.04em;font-weight:300}
+.px-fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-d)}
+.px-f{padding:clamp(20px,2.4vw,36px) clamp(16px,2vw,32px) 0 0;min-width:0}
+.px-f+.px-f{padding-left:clamp(16px,2vw,32px);border-left:1px solid var(--line-d)}
+.px-f small{display:block;font:400 var(--fs-label)/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute-d)}
+.px-f strong{display:block;margin-top:clamp(14px,1.8vw,26px);font:300 clamp(34px,4.8vw,80px)/1 var(--f);letter-spacing:-.05em;overflow-wrap:anywhere}
+.px-f strong.px-ph{font:400 14px/1.4 var(--mono);letter-spacing:.06em;margin-top:clamp(22px,2.6vw,36px)}
+.px-f span{display:block;margin-top:12px;font-size:var(--fs-ui);line-height:1.5;color:var(--mute-d)}
+
+/* C. Why — 큰 이미지는 고정, 글만 스크롤되며 이미지의 보는 부분이 바뀜 */
+.px-light{background:var(--paper);color:var(--ink)}
+.px-ch{padding:clamp(72px,9vw,140px) 0 clamp(48px,6vw,96px)}
+.px-ch-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,112px);align-items:start}
+.px-ch-m{position:sticky;top:calc(var(--hh) + 20px);height:calc(100svh - var(--hh) - 40px);min-height:420px}
+.px-frame{position:relative;width:100%;height:100%;overflow:hidden;background:#d8d8d3}
+.px-frame img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.px-ch-m .px-frame img{transition:transform 1.1s var(--ease)}
+.px-count{position:absolute;left:18px;bottom:16px;z-index:2;padding:8px 12px;background:rgba(10,10,11,.72);color:#fff;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.14em}
+.px-ch-h{padding-bottom:clamp(20px,4vh,48px)}
+.px-ch-h h2{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(34px,4.4vw,72px);line-height:1.04}
+.px-st{min-height:46svh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--bd);padding:clamp(24px,4vh,44px) 0;opacity:.32;transition:opacity .6s var(--ease)}
+.px-st.on{opacity:1}
+.px-st b{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;color:#555}
+.px-st h3{margin-top:clamp(12px,1.6vw,22px);font-size:clamp(26px,2.9vw,46px);line-height:1.1}
+.px-st p{margin-top:clamp(10px,1.2vw,16px);max-width:26em;font-size:var(--fs-body);line-height:1.65;color:#444}
+.px-ch-r{padding-bottom:20svh}
+
+/* D. 갤러리 */
+.px-gal{padding:clamp(72px,9vw,140px) 0;--gh:min(72svh,680px)}
+.px-gal-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.px-gal-c{display:flex;align-items:center;gap:14px;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.14em;color:var(--mute-d)}
+.px-arr{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-d);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
+.px-arr:hover:not(:disabled){background:#fff;color:#000}.px-arr:disabled{opacity:.3;cursor:default}
+.px-arr svg{width:16px;height:9px}
+.px-gal-t{margin-top:clamp(24px,3vw,44px);display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 6px;scrollbar-width:none;cursor:grab}
+.px-gal-t::-webkit-scrollbar{display:none}
+.px-gal-t.drag{cursor:grabbing;scroll-snap-type:none}
+.px-gi{flex:none;scroll-snap-align:center;height:var(--gh)}
+/* V115: 갤러리 이미지 3장 모두 같은 크기(1:1) — 이전에는 tall·wide·sq 로 달랐음 */
+.px-gi,.px-gi.tall,.px-gi.wide,.px-gi.sq{width:min(var(--gh),calc(100vw - 2 * var(--gut,16px)))}
+.px-gi .px-frame{background:#1a1b1d}
+.px-gi figcaption{position:absolute;left:16px;bottom:14px;z-index:2;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.16em;color:#fff;text-shadow:0 0 12px rgba(0,0,0,.6)}
+
+/* See the difference */
+.px-cmp-s{padding:0 0 clamp(72px,9vw,140px)}
+.px-cmp-s h2{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(34px,4.4vw,72px);line-height:1.04}
+.px-cs{margin-top:12px;font-size:var(--fs-lede);color:var(--mute-d)}
+.px-cmp{position:relative;margin-top:clamp(24px,3vw,44px);aspect-ratio:2.1/1;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#262626;--x:50%}
+.px-cmp-a,.px-cmp-b{position:absolute;inset:0}
+.px-cmp-a{background:#232426}.px-cmp-b{background:#d8d8d3;color:#111;clip-path:inset(0 0 0 var(--x))}
+.px-tag{position:absolute;top:14px;padding:7px 10px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:#fff;color:#111}
+.px-cmp-a .px-tag{left:14px;background:#000;color:#fff;border:1px solid var(--line-d)}.px-cmp-b .px-tag{right:14px}
+.px-cmp .px-ph{position:absolute;bottom:14px;max-width:calc(50% - 28px);line-height:1.4}
+.px-cmp-a .px-ph{left:16px}.px-cmp-b .px-ph{right:16px;text-align:right;color:var(--tbc)}
+.px-hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.px-knob{position:absolute;top:50%;left:var(--x);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;color:#111;border:0;display:grid;place-items:center;cursor:ew-resize;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.px-knob svg{width:16px;height:8px}
+
+/* E. Details · FAQ */
+.px-det{padding:clamp(72px,9vw,140px) 0}
+.px-det-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,96px);align-items:start}
+.px-det-l{position:sticky;top:calc(var(--hh) + 28px)}
+.px-det-l h2{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(34px,4.4vw,72px);line-height:1.02}
+.px-pdf{display:inline-block;margin-top:clamp(18px,2vw,28px);font-size:var(--fs-ui);color:#444}
+.px-pdf .px-ph{display:block;margin-top:4px}
+.px-sp{border-top:1px solid var(--bd)}
+.px-sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;padding:clamp(18px,2vw,28px) 0;border-bottom:1px solid var(--bd);align-items:baseline}
+.px-sr dt{font:400 var(--fs-label)/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#555}
+.px-sr dd{font-size:clamp(22px,2.2vw,34px);line-height:1.15;letter-spacing:-.03em}
+.px-sr dd .px-ph{font-size:13px}
+.px-sr dd small{display:block;margin-top:6px;font-size:var(--fs-ui);letter-spacing:0;color:#555}
+.px-faq{margin-top:clamp(48px,6vw,88px)}
+.px-faq h3{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#555;margin-bottom:18px}
+.px-fl{list-style:none;border-top:1px solid var(--bd)}
+.px-fi{border-bottom:1px solid var(--bd)}
+.px-fi>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;min-height:64px;padding:16px 0;background:none;border:0;cursor:pointer;font:300 clamp(18px,1.6vw,24px)/1.3 var(--f);letter-spacing:-.02em;color:inherit}
+.px-fi>button i{flex:none;position:relative;width:26px;height:26px;border:1px solid currentColor;border-radius:50%}
+.px-fi>button i::before,.px-fi>button i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;margin:-.5px 0 0 -5px;background:currentColor;transition:transform .3s var(--ease)}
+.px-fi>button i::after{transform:rotate(90deg)}.px-fi[data-on="true"]>button i::after{transform:rotate(0)}
+.px-fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.px-fi[data-on="true"] .px-fa{grid-template-rows:1fr}.px-fa>div{overflow:hidden}
+.px-fa p{padding:0 0 20px;font-size:var(--fs-body);line-height:1.65;color:#444}
+.px-all{display:inline-block;margin-top:22px;font-size:var(--fs-ui);color:inherit;text-underline-offset:3px}
+
+/* F. Installer CTA (영상) */
+.px-lk{color:#fff;font-size:var(--fs-ui);letter-spacing:.14em;text-transform:uppercase;text-underline-offset:5px}
+
+/* G. ALL FILMS */
+
+@media (prefers-reduced-motion:reduce){.px-rv,.px-st,.px-fa,}
+@media (max-width:900px){
+  .px-fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .px-f:nth-child(3){border-left:0;padding-left:0}.px-f:nth-child(n+3){margin-top:clamp(16px,3vw,24px);border-top:1px solid var(--line-d)}
+  .px-ch-g{grid-template-columns:1fr;gap:0}
+  .px-ch-m{top:calc(var(--hh) + 6px);height:42svh;min-height:260px;z-index:2;margin:0 calc(-1 * var(--gut))}
+  .px-ch-m .px-frame{background:#ccc}
+  .px-st{min-height:40svh}
+  .px-det-g{grid-template-columns:1fr}.px-det-l{position:static}
+  .px-gal{--gh:min(58svh,460px)}
+  .px-sr{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  
+  .px-cta .px-btn{flex:1 1 100%;justify-content:space-between}
+  .px-cmp{aspect-ratio:4/3}
+
+}
+
+/* V115: Hero 타이포 위계 축소 + 필름 설명(facts)을 Hero 하단에 오버레이 */
+.px-top{display:flex;flex-direction:column;justify-content:space-between}
+.px-top>.px-facts{position:relative;z-index:1;width:var(--pw);margin:0 auto;padding:clamp(28px,3.5vw,52px) 0 clamp(28px,3.6vw,56px)}
+.px-top>.px-facts>.px-in{width:100%}
+.px-top h1{margin-top:clamp(12px,1.6vh,20px);font-size:clamp(34px,4.4vw,72px);line-height:1.02;letter-spacing:-.045em}
+.px-top .px-sub{margin-top:clamp(8px,1.2vh,14px);font-size:clamp(14px,1.15vw,18px);letter-spacing:.01em}
+.px-top .px-state{margin-top:clamp(18px,2.2vw,30px);max-width:28em;font-size:clamp(17px,1.55vw,24px);line-height:1.45;letter-spacing:-.02em;color:rgba(244,243,240,.9)}
+.px-top .px-fg{border-top-color:rgba(255,255,255,.28)}
+.px-top .px-f{padding-top:clamp(14px,1.6vw,22px)}
+.px-top .px-f small{color:rgba(244,243,240,.72)}
+.px-top .px-f strong{margin-top:clamp(8px,1vw,14px);font-size:clamp(22px,2.3vw,36px);letter-spacing:-.04em}
+.px-top .px-f span{margin-top:6px;font-size:clamp(12px,.95vw,14px);line-height:1.45;color:rgba(244,243,240,.72)}
+.px-top .px-f strong.px-ph{font-size:12px;margin-top:10px}
+.px-top .px-f,.px-top .px-f small,.px-top .px-f strong,.px-top .px-f span{text-shadow:0 1px 16px rgba(0,0,0,.5)}
+@media (max-width:760px){
+  .px-top>.px-facts{padding-bottom:52px}
+  .px-top h1{font-size:34px}
+  .px-top .px-sub{font-size:14px}
+  .px-top .px-state{font-size:16px;line-height:1.5}
+  .px-top .px-f strong{font-size:22px}
+  .px-top .px-f span{font-size:12px}
+}
+
+/* V115: 전용 갤러리 이미지(Miracle Coat) — 원본 1:1 그대로 슬롯(1:1)에 채움 */
+.px-frame.px-own img{width:100%;height:100%;max-width:100%;object-fit:cover;transform:none!important}
+@media (max-width:760px){.px-gi .px-frame.px-own img{object-fit:contain}}   /* 모바일 슬롯은 세로로 길어서, 원본 1:1 이미지가 잘리지 않도록 전체를 보여 줌 */
+
+/* V115: Why 챕터 — 레퍼런스(Performance highlights) 구조: 왼쪽 제목+버튼, 오른쪽 구분선 목록. sticky·이미지 이동/확대 없음, 등장은 짧은 페이드만 */
+.px-ch{padding:clamp(64px,8vw,128px) 0}
+.px-ch-g{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,80px);align-items:start}
+.px-ch-h{padding:clamp(8px,1.4vw,20px) 0 0;max-width:none}
+.px-ch-h h2{margin-top:clamp(12px,1.2vw,18px);max-width:14em;font-size:clamp(26px,2.7vw,42px);line-height:1.12;letter-spacing:-.03em;font-weight:300}
+.px-pill{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(24px,2.6vw,40px);padding:clamp(13px,1.2vw,18px) clamp(22px,2.2vw,34px);border-radius:999px;background:rgba(10,10,11,.1);color:var(--ink);font-size:clamp(15px,1.2vw,18px);line-height:1;text-decoration:none;transition:background .3s var(--ease)}
+.px-pill:hover{background:rgba(10,10,11,.18)}
+.px-ftl{list-style:none;margin:0;padding:0}
+.px-ft{display:block;padding:clamp(28px,3.6vw,56px) 0;border-bottom:1px solid var(--bd)}
+.px-ft:first-child{padding-top:0}
+.px-ftx b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.px-ftx h3{font-size:clamp(28px,3.2vw,48px);line-height:1.06;letter-spacing:-.04em;font-weight:300;color:var(--ink)}
+.px-ftx p{margin-top:clamp(10px,1.1vw,16px);max-width:30em;font-size:clamp(14px,1.1vw,17px);line-height:1.55;color:#555}
+.px-ft.px-rv{transform:translateY(12px);transition-duration:.7s}
+.px-ft.px-rv.in{transform:none}
+@media (max-width:760px){
+  .px-ch-g{grid-template-columns:1fr;gap:28px}
+  .px-ft{padding:24px 0}
+  .px-ft:first-child{padding-top:24px;border-top:1px solid var(--bd)}
+  .px-ftx h3{font-size:clamp(24px,7vw,32px)}
+}
+
+/* V115: Hero 다음 설명(Why) 영역 — 좌측에 차량 이미지. 제목·버튼 아래에 두어 기존 글자/여백/순서는 그대로 */
+.px-ch-v{margin:clamp(28px,3.4vw,52px) 0 0;position:relative;overflow:hidden;background:#d8d8d3;aspect-ratio:5/4}
+.px-ch-v img{display:block;width:100%;height:100%;object-fit:cover}
+.px-ch-v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,0) 60%,rgba(10,10,11,.18));pointer-events:none}
+@media (max-width:760px){.px-ch-v{margin-top:24px;aspect-ratio:4/3}}
+
+.px-pdf-a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.px-pdf-a:hover{color:#000}
+.px-pdf-a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* V223 · Miracle M — 프레임 비교 (메인 Find Your Finish 와 같은 손잡이·조작감) */
+.px-seq{margin-top:clamp(24px,3vw,44px)}
+.px-seq-st{position:relative;aspect-ratio:16/9;overflow:hidden;background:#232426;--px:50%;--py:51%;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.px-seq-st.is-drag{cursor:grabbing}
+.px-seq-cv{display:block;width:100%;height:100%;pointer-events:none}
+.px-seq-kn{position:absolute;top:var(--py);left:var(--px);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(10,10,11,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;cursor:ew-resize;transition:background .25s,border-color .25s,transform .25s;will-change:left}
+.px-seq-kn svg{width:7px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2}
+.px-seq-st.is-drag .px-seq-kn,.px-seq-kn:hover{background:rgba(10,10,11,.85);border-color:#fff;transform:scale(1.06)}
+.px-seq-kn:focus-visible,.px-seq-op .px-tag:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.px-seq-op .px-tag{position:absolute;top:auto;bottom:14px;appearance:none;cursor:pointer;background:rgba(0,0,0,.55);color:#fff;border:1px solid var(--line-d);transition:background .3s,color .3s,border-color .3s}
+.px-seq-op .px-seq-a{left:14px}.px-seq-op .px-seq-b{right:14px}
+.px-seq-op .px-tag.is-on{background:#fff;color:#111;border-color:#fff}
+.px-seq-op .px-tag:hover:not(.is-on){border-color:#fff}
+@media (max-width:760px){.px-seq-kn{width:44px;height:44px;margin:-22px 0 0 -22px}}
+@media (prefers-reduced-motion:reduce){.px-seq-kn,.px-seq-op .px-tag{transition:none}}
+
+/* V223 · Miracle M — Gallery / See the difference 를 Why 섹션(.px-light)과 같은 배경으로 연결. P.lightFlow 가 켜진 제품만 해당 */
+.px-lt .px-gal-c,.px-lt .px-cs{color:#444}
+.px-lt .px-arr{border-color:var(--bd);color:var(--ink)}
+.px-lt .px-arr:hover:not(:disabled){background:var(--ink);color:#fff}
+.px-lt .px-gi .px-frame{background:var(--paper)}
+.px-lt .px-seq-st{background:#e7e6e2}
+.px-lt .px-seq-kn:focus-visible,.px-lt .px-seq-op .px-tag:focus-visible{outline-color:var(--ink)}
+@media (max-width:760px){.px-lt .px-gi figcaption{color:var(--ink);text-shadow:none}}   /* 모바일에서 캡션이 이미지 밖(밝은 여백)에 놓이므로 어두운 글자 */
+
+/* V223 — Thickness: 두 제품 두께를 동일 위계로 좌우 배치 */
+.px-pair{display:flex;gap:clamp(18px,2.4vw,40px);align-items:flex-start}
+.px-pi{min-width:0}
+.px-pi em{display:block;font:400 var(--fs-label)/1.3 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute-d)}
+.px-pi b{display:block;font-weight:300;white-space:nowrap}
+.px-pair-f .px-pi b{margin-top:clamp(8px,1vw,14px);font:300 clamp(34px,4.8vw,80px)/1 var(--f);letter-spacing:-.05em}
+.px-top .px-pair-f .px-pi b{font-size:clamp(22px,2.3vw,36px);letter-spacing:-.04em;text-shadow:0 1px 16px rgba(0,0,0,.5)}
+.px-sr dd .px-pi b{margin-top:6px;font-size:clamp(22px,2.2vw,34px);line-height:1.15;letter-spacing:-.03em}
+.px-sr dd .px-pi em{color:#555;font-size:var(--fs-label)}
+@media (max-width:760px){.px-top .px-pair-f{gap:12px}.px-top .px-pair-f .px-pi b{font-size:20px}}
+
+/* V223 — 히어로 Key facts: 두께 숫자 바로 아래에 제품명 (다른 Key facts 의 값 아래 보조줄과 같은 간격·스타일) */
+.px-pair-f .px-pi em{margin-top:6px;font:300 clamp(12px,.95vw,14px)/1.45 var(--f);letter-spacing:0;text-transform:none;color:rgba(244,243,240,.72);text-shadow:0 1px 16px rgba(0,0,0,.5)}
+.px-pair-f .px-pi b{margin-top:clamp(8px,1vw,14px)}
+@media (max-width:760px){.px-top .px-pair-f .px-pi em{font:300 12px/1.45 var(--f);letter-spacing:0;text-transform:none}}
+
+/* V223 — Miracle M Why 캐러셀 (P.whyCarousel 이 있는 제품만 이 마크업을 만듭니다) */
+.px-wc{--sw:min(62vw,1040px);--g:clamp(8px,1.1vw,16px);padding:clamp(64px,8vw,128px) 0 clamp(64px,8vw,120px);overflow:hidden}
+.px-wc-hd h2{margin-top:clamp(12px,1.2vw,18px);max-width:18em;font-size:clamp(26px,2.7vw,42px);line-height:1.12;letter-spacing:-.03em;font-weight:300;color:var(--ink)}
+.px-wc-vp{position:relative;margin-top:clamp(28px,3.4vw,52px);outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.px-wc-vp:active{cursor:grabbing}
+.px-wc-tr{display:flex;gap:var(--g);margin:0;padding:0;list-style:none;will-change:transform;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.px-wc-sl{flex:0 0 var(--sw);aspect-ratio:16/9;position:relative;overflow:hidden;background:#d8d8d3;opacity:.38;transition:opacity .7s cubic-bezier(.22,.61,.36,1);cursor:pointer}
+.px-wc-sl.on{opacity:1;cursor:inherit}
+.px-wc-sl img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.px-wc-ar{position:absolute;top:50%;left:clamp(8px,1.6vw,24px);width:44px;height:44px;margin-top:-22px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;opacity:.7;transition:opacity .3s;z-index:2}
+.px-wc-ar.r{left:auto;right:clamp(8px,1.6vw,24px)}
+.px-wc-ar:hover{opacity:1}.px-wc-ar svg{width:22px;height:12px}
+.px-wc-pill{position:absolute;bottom:16px;left:calc((100% - var(--sw)) / 2 + 16px);display:flex;align-items:center;gap:4px;padding:4px;background:#fff;color:var(--ink);font:400 11px/1 var(--mono);letter-spacing:.08em;z-index:2}
+.px-wc-pill button{width:26px;height:26px;border:0;background:none;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.px-wc-pill button:hover{background:var(--ink);color:#fff}
+.px-wc-pill span{min-width:34px;text-align:center}
+.px-wc-cap{margin-top:clamp(20px,2.4vw,32px)}
+.px-wc-tx{width:var(--sw);margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);transition:opacity .22s,transform .22s}
+.px-wc-tx.swap{opacity:0;transform:translateY(8px)}
+.px-wc-tt{min-width:0}
+.px-wc-tt h3{font-size:clamp(22px,2.2vw,34px);line-height:1.12;letter-spacing:-.03em;font-weight:400;color:var(--ink)}
+.px-wc-tt p{margin-top:clamp(8px,.9vw,14px);max-width:36em;font-size:clamp(14px,1.1vw,17px);line-height:1.55;color:#555}
+.px-wc-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:14px 22px;background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:var(--fs-ui);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
+.px-wc-cta:hover{background:transparent;color:var(--ink)}
+.px-wc-cta svg{width:18px;height:10px}
+.px-wc-ar:focus-visible,.px-wc-pill button:focus-visible,.px-wc-cta:focus-visible,.px-wc-vp:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:760px){
+  .px-wc{--sw:84vw;--g:8px}
+  .px-wc-sl{aspect-ratio:4/5}
+  .px-wc-ar{display:none}
+  .px-wc-tx{flex-direction:column;gap:20px}
+  .px-wc-pill{left:calc((100% - var(--sw)) / 2 + 12px);bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.px-wc-tr,.px-wc-sl,.px-wc-tx{transition:none}}
+
+/* V223 — Miracle M 매트 전환 인터랙션: 크기 축소 + 박스 없이 배경에 녹이기 (.px-seq 는 M 에만 생성됨) */
+.px-seq{margin-top:clamp(12px,1.6vw,24px);display:flex;justify-content:center}
+.px-seq-st,.px-lt .px-seq-st{width:min(100%,920px);background:transparent}
+.px-seq-cv{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent);mask-composite:intersect}
+.px-cmp-s:has(.px-seq){padding-bottom:clamp(48px,6vw,96px)}
+@media (max-width:760px){.px-seq-st,.px-lt .px-seq-st{width:calc(100% + 2 * var(--gut,20px));margin-inline:calc(-1 * var(--gut,20px))}}
+
+/* V223 — 프레임이 배경 제거(투명)본이라 가장자리 페더 마스크는 더 이상 필요 없음 */
+.px-seq-cv{-webkit-mask-image:none;mask-image:none}
+
+/* V223 — 바닥 그림자는 프레임과 무관한 고정 이미지 레이어 (차량 캔버스 아래) */
+.px-seq-sh{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.px-seq-cv{position:relative}
+
+/* V223 — Miracle M "Gloss in. Stealth matte out." 모바일(≤760px): 라벨이 차량을 가리지 않도록 이미지 아래 한 줄로, 터치하기 쉬운 크기로. PC(>760px) 규칙은 그대로 (.px-seq 는 M 에만 있음) */
+@media (max-width:760px){
+  .px-seq-st,.px-lt .px-seq-st{overflow:visible;margin-bottom:calc(46px + 32px)}
+  .px-seq-op .px-tag,.px-lt .px-seq-op .px-tag{top:calc(100% + 16px);bottom:auto;width:calc(50% - var(--gut,20px) - 5px);min-height:46px;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;white-space:nowrap;background:transparent;color:var(--ink);border:1px solid rgba(17,17,17,.3);touch-action:manipulation}
+  .px-seq-op .px-seq-a{left:var(--gut,20px)}.px-seq-op .px-seq-b{right:var(--gut,20px)}
+  .px-seq-op .px-tag.is-on,.px-lt .px-seq-op .px-tag.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .px-cmp-s:has(.px-seq) #px-cmp-h{text-wrap:balance}
+  .px-cmp-s:has(.px-seq){padding-bottom:16px}
+}
+@media (max-width:370px){.px-seq-op .px-tag,.px-lt .px-seq-op .px-tag{font-size:10px;letter-spacing:.06em}}

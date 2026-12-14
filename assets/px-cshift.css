@@ -1,0 +1,36 @@
+/* V322 Miracle ColorShield — 3D 컬러 선택 (ColorShield 전용). 투명 WebGL 캔버스 + 이름/코드 표시 + 하단 스와치 */
+.cs{margin-top:clamp(20px,2.4vw,36px)}
+.cs-st{position:relative;width:min(100%,1040px);aspect-ratio:var(--cs-ar,16/8.4);margin:clamp(4px,1.2vw,18px) auto 0;-webkit-user-select:none;user-select:none}
+.cs-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent}
+.cs-cv.is-drag{cursor:grabbing}
+.cs-cv:focus-visible{outline:2px solid var(--ink,#111);outline-offset:-2px;border-radius:6px}
+.cs-ld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--ink2,#666);font-size:13px;letter-spacing:.02em;pointer-events:none;transition:opacity .45s}
+.cs-ld.is-done{opacity:0}
+.cs-ld[hidden]{display:none}
+.cs-bar{display:block;width:min(46%,220px);height:2px;background:rgba(10,10,11,.14);overflow:hidden}
+.cs-bar i{display:block;height:100%;width:6%;background:var(--ink,#111);transition:width .25s}
+.cs-er{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--ink2,#666);font-size:14px;text-align:center;padding:0 20px}
+.cs-er[hidden]{display:none}
+.cs-ui{display:flex;flex-direction:column;align-items:center;margin-top:clamp(18px,2.4vw,34px);text-align:center}
+.cs-cur{margin:0;display:flex;align-items:baseline;gap:12px;line-height:1.15;color:var(--ink,#111)}
+.cs-cur b{font-weight:300;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em}
+.cs-cd{font-size:13px;letter-spacing:.08em;color:var(--ink2,#777)}
+.cs-swx{overflow:hidden;margin:18px -6px 0;padding:4px 6px;box-sizing:content-box;transition:height .45s cubic-bezier(.2,.7,.2,1);max-width:720px}
+.cs-swx{width:100%}
+.cs-more{appearance:none;-webkit-appearance:none;border:0;background:none;margin:10px 0 0;padding:8px 14px;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2,#666);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cs-more:hover{color:var(--ink,#111)}
+.cs-more:focus-visible{outline:2px solid var(--ink,#111);outline-offset:2px}
+.cs-more[hidden]{display:none}
+.cs-hint span{display:block}
+.cs-hint span+span{margin-top:3px}
+.cs-sw{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin:0 auto;max-width:720px}
+.cs-s{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.cs-s i{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16);transition:transform .2s}
+.cs-s:hover i{transform:scale(1.08)}
+.cs-s::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--ink,#111);opacity:0;transform:scale(.88);transition:opacity .2s,transform .2s}
+.cs-s.is-on::after{opacity:1;transform:none}
+.cs-s:focus-visible{outline:2px solid var(--ink,#111);outline-offset:3px}
+.cs-hint{margin:18px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2,#777);max-width:520px}
+@media (max-width:820px){.cs-st{aspect-ratio:4/3.2}.cs-sw{max-width:420px}}
+@media (max-width:520px){.cs-st{aspect-ratio:1/0.8;width:calc(100% + 24px);margin-left:-12px}.cs-sw{max-width:330px;gap:4px 6px}.cs-s{width:40px;height:40px}.cs-s i{width:28px;height:28px}.cs-cur{flex-direction:column;align-items:center;gap:6px}}
+@media (prefers-reduced-motion:reduce){.cs-s i,.cs-s::after,.cs-ld,.cs-swx{transition:none}}

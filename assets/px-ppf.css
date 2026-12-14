@@ -1,0 +1,29 @@
+/* V223 Miracle Coat — PPF Coverage (Coat 페이지 전용) */
+.ppf{--pa:#60E0E1;position:relative;overflow-x:clip;margin-top:clamp(20px,3vw,40px)}
+.ppf-st{position:relative;width:100%;margin:0}
+.ppf-bs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:clamp(8px,1.6vw,20px) auto 0;max-width:860px}
+.ppf-bs .ppf-b{position:static;width:100%;justify-content:center;gap:8px;padding:0 8px}
+.ppf-clear{border-color:rgba(17,17,17,.14)!important;color:rgba(17,17,17,.62)!important}
+.ppf-clear:hover{color:#111!important}
+.ppf-clear i{font-size:14px!important;opacity:.6!important}
+.ppf-car{position:absolute;display:block;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ppf-cv{position:absolute;top:0;height:100%;pointer-events:none;z-index:1}
+.ppf-sh{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ppf-b{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;background:transparent;color:rgba(17,17,17,.72);border:1px solid rgba(17,17,17,.2);border-radius:3px;font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.1em;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .35s,color .35s,border-color .35s}
+.ppf-b i{font-style:normal;opacity:.5;font-size:11px;letter-spacing:.08em;transition:opacity .35s}
+.ppf-b:hover{border-color:rgba(17,17,17,.6);color:#111}
+.ppf-b:focus-visible{outline:2px solid #111;outline-offset:3px}
+.ppf-b.on{background:#111;color:#fff;border-color:#111}
+.ppf-sub{display:none;margin:6px 0 0;text-align:center;font-size:12.5px;font-weight:400;line-height:1.5;letter-spacing:.01em;opacity:.45}
+.ppf.has .ppf-sub{display:block}
+.ppf-b.on i{opacity:1;color:var(--pa)}
+.ppf-cap{margin:clamp(14px,2vw,24px) 0 0;text-align:center;font:400 14px/1.5 var(--sans,inherit);opacity:.62;min-height:1.5em}
+@media(max-width:899px){
+  .ppf{overflow-x:clip}
+  .ppf-bs{grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;max-width:420px}
+  .ppf-bs .ppf-clear{grid-column:1/-1}
+  .ppf-bs .ppf-b{min-height:42px;padding:0 10px;gap:8px;font-size:10.5px;letter-spacing:.08em}
+}
+@media(min-width:900px) and (max-width:1180px){.ppf-bs .ppf-b{font-size:10px;letter-spacing:.06em;gap:6px;padding:0 4px}}
+@media(max-width:419px){.ppf-bs .ppf-b{padding:0 8px;gap:6px;font-size:10px;letter-spacing:.05em}}
+@media(prefers-reduced-motion:reduce){.ppf-b,.ppf-b i{transition:none}}

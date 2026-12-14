@@ -1,0 +1,74 @@
+/* V223 Miracle Coat — "Six reasons" 가로 아코디언 (참고 영상 기준) · .sx 안에서만 적용
+   구조: .sx-ac(목록) > .sx-c(카드) > 제목 버튼(.sx-cb: 번호 + 세로 제목) + 패널(.sx-cp: 미디어 자리 .sx-am + 설명 .sx-cd)
+   · 펼친 카드(.is-act)는 flex-grow 5.2, 나머지는 1. 카드 높이는 모두 같음
+   · 미디어 자리 .sx-am = 카드 전체(inset:0). 파일이 들어오면 img/video 가 cover 로 가득 참 */
+.sx{--sx-k:var(--paper,#f2f1ee);--sx-t1:#f2f1ee;--sx-t2:rgba(242,241,238,.68);--sx-t3:rgba(242,241,238,.46);--sx-hair:rgba(255,255,255,.12);
+ background:var(--sx-k);color:var(--ink,#0a0a0b);padding:clamp(72px,8vw,128px) 0 clamp(20px,2vw,32px)}
+.sx-hd{width:var(--pw);margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sx-hd .px-eb{justify-content:center;color:rgba(10,10,11,.62);margin:0}
+.sx-hd h2{margin:clamp(18px,2vw,28px) 0 0;max-width:14em;text-wrap:balance;font-size:clamp(32px,3.6vw,56px);line-height:1.08;letter-spacing:-.04em;font-weight:300;color:var(--ink,#0a0a0b)}
+.sx-hd .px-pill{margin-top:clamp(22px,2.4vw,34px)}   /* V322: 배경이 밝아져 공통 .px-pill(밝은 배경용) 색을 그대로 사용 */
+.sx-ac{list-style:none;margin:clamp(40px,5vw,72px) auto 0;padding:0;display:flex;gap:10px;width:min(1120px,var(--pw));height:clamp(440px,38vw,540px);container-type:inline-size}
+.sx-c{--ea:cubic-bezier(.22,.8,.2,1);position:relative;flex:1 1 0;min-width:0;border-radius:12px;overflow:hidden;isolation:isolate;border:1px solid var(--sx-hair);
+ background:radial-gradient(130% 55% at 50% 102%,var(--tn),transparent 72%),linear-gradient(180deg,#1b1b1e,#111113);
+ transition:flex-grow .9s var(--ea),border-color .4s ease,opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.sx-c.is-act{flex-grow:5.2;border-color:rgba(255,255,255,.18)}
+.sx-c:not(.is-act):hover{border-color:rgba(255,255,255,.26)}
+.sx-ch{margin:0;font-weight:inherit}
+/* 제목 버튼: 접힘 = 카드 전체가 눌림 / 펼침 = 좌상단의 번호+제목 */
+.sx-cb{position:absolute;z-index:3;top:0;left:0;width:100%;height:100%;padding:22px 0 0 22px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;background:none;border:0;color:var(--sx-t2);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sx-c.is-act .sx-cb{width:auto;height:auto;max-height:calc(100% - 24px);cursor:default;color:var(--sx-t1)}
+.sx-c.is-act .sx-ct{opacity:0;visibility:hidden;transition:color .4s ease,opacity .1s ease,visibility 0s .1s}   /* 펼친 카드: 세로 제목은 사라지고, 같은 제목이 가로로 돌아서 설명 바로 위(.sx-ct2)에 나타남 */
+.sx-c:not(.is-act) .sx-cb:hover{color:var(--sx-t1)}
+.sx-cb:focus-visible{outline:2px solid var(--sx-t1);outline-offset:-4px;border-radius:12px}
+.sx-cn{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;color:var(--sx-t3)}
+.sx-ct{writing-mode:vertical-rl;font-size:clamp(16px,1.25vw,19px);line-height:1.2;letter-spacing:-.005em;font-weight:400;white-space:nowrap;padding-right:22px;transition:color .4s ease,opacity .3s ease .12s,visibility 0s .12s}
+.sx-ct2{display:block;margin:0 0 12px;font-size:clamp(16px,1.25vw,19px);line-height:1.2;letter-spacing:-.005em;font-weight:400;color:var(--sx-t1);opacity:0;transition:opacity .5s ease}   /* V236: 회전 없이 Fade 만 */
+.sx-c.is-act .sx-ct2{opacity:1;transition-delay:.3s}
+.sx-cx{display:none}
+/* 패널: 미디어 자리(카드 전체) + 아래쪽 설명 */
+.sx-cp{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}   /* V236: 이미지·설명 Fade */
+.sx-c.is-act .sx-cp{opacity:1;visibility:visible;transition:opacity .8s ease .2s,visibility 0s}
+.sx-cp::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,10,0) 42%,rgba(8,8,10,.8) 100%)}
+.sx-am{position:absolute;inset:0;overflow:hidden;background:radial-gradient(70% 55% at 62% 38%,rgba(255,255,255,.05),transparent 70%)}
+.sx-am.has{background:#151517}
+.sx-am img,.sx-am video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;user-select:none}
+.sx-in{position:absolute;z-index:2;left:clamp(22px,2vw,30px);bottom:clamp(22px,2vw,30px);width:min(28em,38cqw)}
+.sx-cd{margin:0;font-size:clamp(14px,1vw,15.5px);line-height:1.6;color:var(--sx-t2)}
+/* 스크롤 진입: 제목 → 카드가 아래에서 차례로 올라온 뒤 첫 카드가 펼쳐짐 */
+.sx-js .sx-rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.sx-js .sx-rv.in{opacity:1;transform:none}
+.sx-js .sx-rc{opacity:0;transform:translate3d(0,28px,0)}
+.sx-js .sx-rc.in{opacity:1;transform:none}
+@media (max-width:1100px) and (min-width:821px){.sx-ac{height:clamp(420px,52vw,500px)}}
+/* 모바일/세로: 카드가 위아래로 쌓이는 아코디언 — 접힘 68px, 펼침 4:5(폭 기준) */
+@media (max-width:820px){
+ .sx-ac{flex-direction:column;gap:8px;height:auto}
+ .sx-c{flex:none;height:68px;transition:height .9s var(--ea),border-color .4s ease,opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+ .sx-c.is-act{height:125cqw}
+ .sx-cb,.sx-c.is-act .sx-cb{width:100%;height:68px;max-height:none;padding:0 20px;flex-direction:row;align-items:center;gap:16px}
+ .sx-ct{writing-mode:horizontal-tb;white-space:normal;padding:0;font-size:17px}
+ .sx-cx{display:block;position:relative;flex:none;width:12px;height:12px;margin-left:auto}
+ .sx-cx::before,.sx-cx::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .5s var(--ea)}
+ .sx-cx::after{transform:rotate(90deg)}
+ .sx-c.is-act .sx-cx::after{transform:rotate(0)}
+ .sx-in{width:auto;right:22px;left:22px;bottom:22px}
+ .sx-ct2{display:none}
+ .sx-c.is-act .sx-ct{opacity:1;visibility:visible}
+}
+@media (prefers-reduced-motion:reduce){.sx-c,.sx-cp,.sx-cx::before,.sx-cx::after{transition:none!important}}
+
+/* V322 — Why 섹션 배경이 Gallery와 같은 #f2f1ee 가 되어, 이전의 검정→밝은색 그라디언트 전환(.sx + .px-gal 등)은 제거했습니다 */
+/* V223 — 사진이 들어간 카드: 세로(PC: 왼쪽 / 모바일: 위쪽) 제목이 사진 위에서도 읽히도록 가장자리만 살짝 어둡게 */
+.sx-am.has::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,10,.6) 0,rgba(8,8,10,.22) 20%,rgba(8,8,10,0) 42%)}
+@media (max-width:820px){.sx-am.has::after{background:linear-gradient(180deg,rgba(8,8,10,.6) 0,rgba(8,8,10,.2) 16%,rgba(8,8,10,0) 32%)}}
+
+/* V223 — 이미지가 없는 구성(Miracle M): 빈 공간이 커지지 않도록 카드 높이만 줄임 */
+.sx-nm .sx-ac{height:clamp(300px,26vw,360px)}
+@media (max-width:1100px) and (min-width:821px){.sx-nm .sx-ac{height:clamp(300px,34vw,360px)}}
+@media (max-width:820px){.sx-nm .sx-ac{height:auto}.sx-nm .sx-c.is-act{height:230px}}
+
+/* V224: 제품별 문구를 비운 섹션(.sx-bl) — 제목 영역 높이를 Miracle Coat 와 같게 유지(자리·여백 보존) */
+.sx-bl .sx-hd{min-height:238px}
+@media (max-width:1100px){.sx-bl .sx-hd{min-height:187px}}
+@media (max-width:820px){.sx-bl .sx-hd{min-height:162px}}

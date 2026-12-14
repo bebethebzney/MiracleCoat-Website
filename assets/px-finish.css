@@ -1,0 +1,10 @@
+/* V223 Miracle Phantom — SATIN/GLOSS (Phantom 전용). 스테이지·하단 버튼·모바일 배치는 product-page.css 의 .px-seq(Miracle M)를 사용. 여기서는 Phantom 이미지 비율과 버튼 선택 표시만 정의. 화살표·손잡이·카운터 없음 */
+.px-fin .px-seq-st{aspect-ratio:16/10}
+.px-fin .px-seq-sh img{display:block;width:100%;height:100%;object-fit:contain}
+.px-fin .px-seq-op .px-tag{transition:none;z-index:3}
+.px-fin .fn-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.px-lt .px-fin .px-seq-op .px-tag{background:rgba(241,240,236,.82);color:var(--ink,#111);border:1px solid var(--ink,#111)}
+.px-lt .px-fin .px-seq-op .px-tag.is-on{background:var(--ink,#111);color:#fff;border-color:var(--ink,#111)}
+.px-lt .px-fin .px-seq-op .px-tag:hover:not(.is-on){background:#fff}
+.px-fin .px-seq-st:focus-visible{outline:2px solid var(--ink,#111);outline-offset:4px}
+.px-fin .px-seq-kn{z-index:2;transition:none}

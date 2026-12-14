@@ -1,0 +1,32 @@
+/* V223 여섯 가지 이유 — 차량 좌측 끝 고정 + 우측 원호 배치. 스크롤 연동·순차 등장 없음(정적 레이아웃). */
+.pr{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--bd);--rw:clamp(84px,8vw,132px);--rx:calc(var(--rw) - 30px);--gp:clamp(16px,2.4vw,40px)}
+.pr-g{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center;padding-top:calc(var(--hh) + clamp(4px,1vw,16px))}
+.pr-m{margin:0;padding:0;justify-self:start;width:100%}
+.pr-m picture,.pr-m img{display:block;width:100%;height:auto}
+.pr-c{padding:clamp(12px,1.8vw,28px) var(--gut) clamp(24px,2.6vw,44px) clamp(28px,4vw,72px);max-width:calc(760px + var(--gut) + clamp(28px,4vw,72px))}
+.pr-hd{margin-bottom:clamp(12px,1.6vw,24px)}
+.pr h2{margin:clamp(14px,1.6vw,22px) 0 0;font:300 clamp(28px,3vw,46px)/1.08 var(--f);letter-spacing:-.03em;max-width:15em}
+.pr-ring{position:relative;padding-left:var(--rw)}
+.pr-arc{position:absolute;left:0;top:0;width:var(--rx);height:100%;overflow:visible;pointer-events:none}
+.pr-arc path{fill:none;stroke:var(--bd);stroke-width:1.2px}
+.pr-l{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(var(--n),1fr)}
+.pr-it{position:relative;display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);padding:clamp(5px,.7vw,9px) 0}
+.pr-dot{position:absolute;left:calc(var(--dx) * var(--rx) - var(--rw));top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink)}
+.pr-it::before{content:"";position:absolute;top:50%;left:calc(var(--dx) * var(--rx) - var(--rw));width:calc((1 - var(--dx)) * var(--rx) + 24px);height:1px;background:var(--bd)}
+.pr-no{flex:none;font:400 var(--fs-label)/1 var(--mono);letter-spacing:.16em;color:#555;font-variant-numeric:tabular-nums;width:2.2em}
+.pr-tx h3{margin:0 0 .3em;font:400 clamp(17px,1.4vw,21px)/1.25 var(--f);letter-spacing:-.01em}
+.pr-tx p{margin:0;max-width:34em;font-size:var(--fs-body);line-height:1.55;color:#444}
+.pr-tx mark{background:none;color:var(--ink);font-weight:500;box-shadow:inset 0 -1px 0 var(--ink)}
+@media (max-width:900px){
+ .pr-g{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--hh) + 8px)}
+ .pr-m{width:min(66vw,44svh*.716)}
+ .pr-c{padding:clamp(20px,5vw,32px) var(--gut) 44px}
+ .pr-ring{padding-left:0}
+ .pr-arc{display:none}
+ .pr-dot,.pr-it::before{display:none}
+ .pr-l{grid-template-rows:none}
+ .pr-it{padding:14px 0;border-top:1px solid var(--bd);align-items:flex-start}
+ .pr-it:last-child{border-bottom:1px solid var(--bd)}
+ .pr-no{padding-top:.25em}
+ .pr-tx p{font-size:14px;line-height:1.5}
+}

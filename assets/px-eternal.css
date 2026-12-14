@@ -1,0 +1,73 @@
+/* V322 Miracle Eternal — 이미지 자리 · Color cap sheet · Unlimited warranty. 이 파일은 Eternal 페이지에서만 불러옵니다. */
+.pe-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(16px,2vw,32px);border:1px dashed rgba(255,255,255,.2);background:radial-gradient(70% 55% at 62% 38%,rgba(255,255,255,.04),transparent 70%);color:rgba(242,241,238,.6);font-family:var(--mono,ui-monospace,monospace)}
+.pe-pi{display:flex;flex-direction:column;gap:8px;align-items:center}
+.pe-pi b{font-weight:400;font-size:11px;letter-spacing:.22em}
+.pe-pi em{font:300 clamp(15px,1.3vw,20px)/1.25 var(--f,inherit);font-style:normal;color:#f2f1ee}
+.pe-pi span{font-size:12px;letter-spacing:.04em}
+.pe-pi .pe-r{opacity:.7}
+.px-light .pe-ph,.pe-cap .pe-ph{border-color:rgba(255,255,255,.2)}
+.pe-hph{position:absolute;inset:0;background:#0b0b0d}
+.pe-hph .pe-ph{align-items:flex-start;justify-content:flex-end;border:0;padding-top:calc(var(--hh,68px) + 28px)}
+.pe-hph .pe-pi{align-items:flex-end;text-align:right}
+.pe-cap{background:#08080a;color:#f2f1ee;padding:clamp(64px,9vw,160px) 0}
+.pe-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center}
+.pe-tx h2{margin:14px 0 0;font-weight:300;font-size:clamp(32px,4.2vw,64px);line-height:1.02;letter-spacing:-.04em;text-transform:uppercase}
+.pe-b{margin:clamp(14px,1.6vw,24px) 0 0;max-width:30em;font-size:clamp(15px,1.2vw,18px);line-height:1.55;color:rgba(242,241,238,.7)}
+.pe-im{position:relative;margin:0;width:100%;background:#151517;overflow:hidden}
+.pe-43{aspect-ratio:4/3}
+.pe-war{background:#08080a;color:#f2f1ee;padding:clamp(64px,9vw,160px) 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.pe-war h2{margin:16px 0 0;font-weight:300;font-size:clamp(44px,8vw,132px);line-height:.98;letter-spacing:-.05em;text-transform:uppercase}
+.pe-war .pe-b{margin-bottom:clamp(22px,2.6vw,40px)}
+.px-gi .pe-ph{border-color:rgba(255,255,255,.18)}
+.sx-am .pe-ph{border:0}
+@media (max-width:820px){.pe-g{grid-template-columns:1fr}.pe-hph .pe-ph{justify-content:flex-start}.pe-hph .pe-pi{align-items:flex-start;text-align:left}}
+/* V322: 비교 슬라이더 안의 자리표시 문구가 손잡이에 가려지지 않도록 바깥쪽 아래로 정렬 */
+.px-cmp-a .pe-ph{align-items:flex-end;justify-content:flex-start;text-align:left}
+.px-cmp-b .pe-ph{align-items:flex-end;justify-content:flex-end;text-align:right}
+
+/* V322: Thickness 칸 안의 COLOR CAP SHEET INCLUDED(텍스트 버튼) + 단면 팝오버. 평면·1px 선만 사용(그림자·그라디언트·둥근 모서리 없음) */
+.px-fg{position:relative}
+.pe-capb{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:0 0 3px;border:0;border-bottom:1px solid var(--brand);background:none;color:var(--brand);font:400 var(--fs-label,12px)/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-align:left}
+.pe-capb i{position:relative;flex:none;width:9px;height:9px}
+.pe-capb i::before,.pe-capb i::after{content:"";position:absolute;left:0;top:4px;width:9px;height:1px;background:currentColor;transition:transform .2s ease}
+.pe-capb i::after{transform:rotate(90deg)}
+.pe-capb[aria-expanded="true"] i::after{transform:rotate(0)}
+.pe-capb:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.pe-capp{position:absolute;left:0;bottom:calc(100% + 12px);z-index:5;width:min(440px,100%);padding:20px;background:#0a0a0b;border:1px solid rgba(255,255,255,.28);color:var(--fg-d,#f4f3f0);opacity:0;transition:opacity .2s ease}
+.pe-capp[hidden]{display:none}
+.pe-capp.on{opacity:1}
+.pe-cs{display:block;width:100%;height:auto}
+.pe-cs-f{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.3);stroke-width:1;transition:opacity .2s ease}
+.pe-cs-c{fill:var(--brand);stroke:var(--brand);stroke-width:1}
+.pe-capp:not(.on) .pe-cs-f{opacity:1}
+.pe-capp.on .pe-cs-f{opacity:.45}
+.pe-cl{display:flex;justify-content:space-between;gap:16px;margin:10px 0 0;padding:0;list-style:none;font:400 var(--fs-label,12px)/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.pe-cl-f{color:var(--mute-d,rgba(255,255,255,.6))}
+.pe-cl-c{color:var(--brand)}
+.pe-capp p{margin:14px 0 0;font-size:var(--fs-ui,15px);line-height:1.55;color:var(--fg-d,#f4f3f0)}
+@media (max-width:820px){.pe-capp{width:100%;padding:16px}}
+@media (prefers-reduced-motion:reduce){.pe-capp,.pe-cs-f,.pe-capb i::before,.pe-capb i::after{transition:none}}
+
+/* V322: Eternal 히어로 영상 — 모바일(세로)에서 cover 로 차량이 잘리지 않게, 영상을 16:9 그대로 글/핵심정보 사이에 배치하고 위·아래 가장자리만 배경색으로 부드럽게 이어 붙임 */
+@media (max-width:760px){
+  .pe-vid .px-tp,.pe-vid .px-tv{height:auto;aspect-ratio:16/9;inset:auto 0 auto 0;top:38%;object-fit:cover;object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+}
+
+/* V322: COLOR CAP SHEET — 글자 + 배경 영상. 도형·박스·컬러 블록 없음 */
+.pe-cap{position:relative;isolation:isolate;overflow:hidden;min-height:min(78svh,820px);display:flex;align-items:center}
+.pe-cap>.px-in{position:relative;z-index:1}
+.pe-cap-bg{position:absolute;inset:0;z-index:-1;background:#08080a;pointer-events:none}
+.pe-cap-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;opacity:0;transition:opacity 1.2s ease}
+.pe-cap-bg video.on{opacity:.5}
+.pe-cap-sh{position:absolute;inset:0;background:rgba(8,8,10,.5)}
+.pe-cap h2{margin:0;font-weight:300;font-size:clamp(40px,8vw,132px);line-height:.98;letter-spacing:-.05em;text-transform:uppercase;color:#f2f1ee}
+.pe-cc{margin:clamp(20px,2.4vw,36px) 0 0;font-weight:300;font-size:clamp(22px,2.6vw,40px);line-height:1.15;letter-spacing:-.03em;color:#f2f1ee}
+.pe-cap .pe-b{max-width:32em;margin-top:clamp(16px,1.8vw,28px);color:rgba(242,241,238,.82)}
+.pe-cap h2,.pe-cap .pe-cc,.pe-cap .pe-b{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+@media (max-width:820px){.pe-cap{min-height:68svh}.pe-cap-bg video{object-position:78% 50%}}
+@media (prefers-reduced-motion:reduce){.pe-cap-bg video{display:none}}
+/* Eternal PPF Coverage: 컬러캡시트 범례 */
+.ppf-key{display:flex;justify-content:center;gap:24px;margin:10px 0 0;font:400 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(17,17,17,.62)}
+.ppf-key span{display:inline-flex;align-items:center;gap:8px}
+.ppf-key i{display:inline-block;width:14px;height:8px;border:1px solid #111}
+.ppf-key .k-c{background:#60E0E1;border-color:#60E0E1}

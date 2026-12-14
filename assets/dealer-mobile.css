@@ -1,0 +1,188 @@
+/* V322 — Dealer Portal mobile layer (≤960px). Desktop styles are untouched.
+   Reference: Polestar 4 mobile — slim header that tucks away on scroll, horizontal section tabs,
+   large display type, full-width imagery, one primary action per screen, sheet-style detail views. */
+.mtabs,.pn-tier-m{display:none}
+@media (max-width:960px){
+:root{--pn-h:56px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:112px}
+body{overflow-x:hidden}
+
+/* ── Header: slim bar + section tabs; tucks away while scrolling down ── */
+.pn{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.pn.pn--up{transform:translateY(-100%)}
+.pn-in{padding:0 8px 0 16px;gap:4px}
+.pn-i,.pn-burger{min-width:44px;min-height:44px}
+.pn-back{display:none!important}
+.pn .pn-tierbar{display:none!important}
+.pn-tier-m{display:block}
+.pn-tier-m .pn-tierbar{display:flex!important;margin:0}
+.mtabs{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 8px;border-top:1px solid var(--d-line2,#ecece9);background:#fff;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs a{flex:none;position:relative;display:flex;align-items:center;min-height:46px;padding:0 14px;font-size:15px;font-weight:500;color:var(--d-mute,#6b6b68);text-decoration:none;scroll-snap-align:center;-webkit-tap-highlight-color:transparent}
+.mtabs a[aria-current="page"]{color:var(--d-ink,#111);font-weight:600}
+.mtabs a[aria-current="page"]::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--d-ink,#111)}
+.mtabs a:active{background:#f3f3f1}
+.mtabs a:focus-visible{outline:2px solid #1a73e8;outline-offset:-2px}
+.pn-mob{height:calc(100vh - var(--pn-h) - 46px - 8px)}
+.pn-mob a,.pn-mob button{min-height:48px}
+.pn-tierbar{min-height:44px}
+.dstrip{font-size:11.5px;line-height:1.35;padding:6px 14px}
+.dstrip button{padding:6px 4px;min-height:32px}
+
+/* ── Page frame, type scale, rhythm ── */
+.dlay>.dmain,.dmain{padding:24px 20px 56px}
+.crumb,.crumb a{font-size:14px}
+.crumb a{display:inline-flex;align-items:center;min-height:36px}
+.crumb{margin-bottom:12px}
+.deyebrow,.pdp-eb,.k{font-size:12px;letter-spacing:.12em}
+.dh1{font-size:clamp(30px,8.6vw,38px);line-height:1.06;letter-spacing:-.03em;margin:4px 0 10px}
+.pg-sub{font-size:16px;line-height:1.55;color:var(--d-ink2,#444)}
+.dcard,.dpanel{border-radius:0}
+.sec h2,.h3s{font-size:22px;letter-spacing:-.02em}
+.dbtn{min-height:50px;font-size:16px}
+.dbtn.sm,.dbtn.line.sm{min-height:44px}
+.dinp,select.dinp,textarea.dinp,.dfield input,.dfield select,.dfield textarea{font-size:16px;min-height:50px}
+.dfield>span{font-size:13.5px}
+.dhelp,.hint{font-size:13.5px}
+.dlink{display:inline-flex;align-items:center;min-height:32px}
+.pf{padding-top:8px}.pf a{display:inline-flex;align-items:center;min-height:40px}
+.pf-in{padding:24px 20px}
+
+/* ── Filter / tab strips: one swipeable row with edge fade ── */
+.dchips,.snav,.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;margin-left:-20px;margin-right:-20px;padding:0 20px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.dchips::-webkit-scrollbar,.snav::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.dchips>*,.snav>*{flex:none;scroll-snap-align:start;min-height:44px;white-space:nowrap}
+.dchip{display:inline-flex;align-items:center;padding:0 14px}
+
+.dchips[data-k]{flex-wrap:wrap;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none;gap:8px}
+.dtog{min-height:44px;padding:0 14px}
+
+/* ── Shop: one large card per product (full-width image, price, action) ── */
+.pgrid{grid-template-columns:1fr!important;gap:40px!important}
+.pcard{padding:0!important}
+.pimg{aspect-ratio:4/3;margin-bottom:16px}
+.pimg img{object-fit:contain!important;padding:4%}
+.pcat{font-size:12px;letter-spacing:.1em;min-height:0!important}
+.pname{font-size:26px;line-height:1.12;letter-spacing:-.02em;margin:2px 0 4px}
+.pspec{font-size:15px}
+.pprice{font-size:26px}
+.pcard .dbtn{width:100%!important;min-width:0;align-self:stretch!important}
+
+/* ── Product detail: swipe gallery, sticky buy bar ── */
+.pdp{grid-template-columns:1fr;gap:24px}
+.pdp-main,.pdp-main.has-img{position:relative!important;top:auto;aspect-ratio:1/1;margin:0 -20px;border-radius:0}
+.pdp-main.has-img img{object-fit:contain;padding:3%}
+.pdp-th,.pdp-th.g{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:10px -20px 0;padding:0 20px;scroll-snap-type:x mandatory}
+.pdp-th::-webkit-scrollbar{display:none}
+.pdp-th>*{flex:0 0 26%;min-width:84px;scroll-snap-align:start}
+.pdp h1{font-size:clamp(34px,10vw,44px);line-height:1.04}
+.pdp-sub{font-size:19px}
+.pdp-price{margin:16px 0;padding-bottom:16px;flex-wrap:wrap;gap:6px 12px}
+.pdp-price b{font-size:40px}
+.pdp{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.buyrow{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--d-line,#d9d9d6);box-shadow:0 -8px 20px rgba(0,0,0,.06);gap:10px;max-width:none}
+body:has(.pdp .buyrow) #dtoast{bottom:96px}
+body.md-open .buyrow{display:none}
+.qty button{width:46px;height:50px}
+.buyrow .dbtn{min-height:52px;font-size:16px}
+.assure{grid-template-columns:1fr!important}
+.specs dt,.specs dd{font-size:15px}
+.speclinks a{min-height:44px;display:inline-flex;align-items:center}
+
+/* ── Cart / checkout ── */
+.qty.s button{width:44px;height:44px;font-size:18px}
+.sum .dbtn,.rw-sum .dbtn{width:100%}
+
+/* ── Orders / Warranty / Claims: tap a row → full-screen detail ("sheet") ── */
+.split{display:block}
+.split>*+*{margin-top:20px}
+.oback{display:inline-flex!important;min-height:48px;margin-bottom:6px}
+body.md-open .pn-tier-m{display:none}
+body.md-open #app>*:not(.md-path){display:none!important}
+body.md-open .md-path>*:not(.md-path):not(.md-target){display:none!important}
+body.md-open .md-target{border:0!important;padding:4px 0 24px!important;background:none!important}
+.dkpis,.dsum{grid-template-columns:1fr 1fr}
+
+/* ── Account ── */
+#ap{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+.lst .top{flex-wrap:wrap}
+.prev-c .a{display:flex;flex-wrap:wrap;gap:10px}.prev-c .a .dbtn{flex:1 1 120px}
+.acct{grid-template-columns:minmax(0,1fr)!important;gap:20px}
+.acct .prev,.acct>*{grid-column:auto!important}
+.acct .lst{padding:22px 18px}
+.snav{margin-top:6px}
+.prev-c .dph{height:180px}
+
+/* ── Forms ── */
+.rw{grid-template-columns:minmax(0,1fr)!important}.rw>*{min-width:0}
+.rw-sum{position:static!important}
+.rw-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:-12px}
+.rw-bar .dinp{flex:1 1 100%;min-width:0}.rw-bar .dbtn{flex:1 1 100%}
+.rw-step{padding:22px 18px}
+.rw-step h2{font-size:24px}
+.rw-step .g2,.g2{grid-template-columns:1fr!important}
+.dpick,.picks,.chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+}
+@media (max-width:640px){
+.mtabs a{padding:0 12px}
+.dmain .dtable td::before{font-size:12.5px}
+body[data-page=orders] .dmain .dtable tr{grid-template-columns:1fr auto;gap:6px 12px;padding:16px 16px}
+body[data-page=orders] .dmain .dtable td{text-align:left}
+body[data-page=orders] .dmain .dtable td::before{display:none}
+body[data-page=orders] .dmain .dtable td:nth-child(1){grid-column:1;grid-row:1;font-size:18px;font-weight:700}
+body[data-page=orders] .dmain .dtable td:nth-child(5){grid-column:2;grid-row:1;justify-content:flex-end}
+body[data-page=orders] .dmain .dtable td:nth-child(2){grid-column:1;grid-row:2;color:var(--d-mute,#6b6b68);font-size:13.5px}
+body[data-page=orders] .dmain .dtable td:nth-child(3){grid-column:1/-1;grid-row:3;font-size:15px}
+body[data-page=orders] .dmain .dtable td:nth-child(4){grid-column:2;grid-row:2;justify-content:flex-end;font-weight:600}
+body[data-page=orders] .dmain .dtable td:nth-child(6){display:none}
+}
+#cartN{font-size:12px}
+@media (max-width:640px){
+/* Warranty registrations */
+body[data-page=warranty] .dmain .dtable tr{grid-template-columns:1fr 1fr;gap:6px 12px;padding:16px;align-items:start}
+body[data-page=warranty] .dmain .dtable td{text-align:left;display:block}
+body[data-page=warranty] .dmain .dtable td::before{display:none}
+body[data-page=warranty] .dmain .dtable td:nth-child(1){grid-column:1/-1;font-size:17px;font-weight:700}
+body[data-page=warranty] .dmain .dtable td:nth-child(2){grid-column:1/-1;font-size:15px}
+body[data-page=warranty] .dmain .dtable td:nth-child(3),body[data-page=warranty] .dmain .dtable td:nth-child(4){font-size:14px;color:var(--d-ink2,#444)}
+body[data-page=warranty] .dmain .dtable td:nth-child(3)::before{display:block;content:"VIN";font-size:11.5px;letter-spacing:.08em;color:var(--d-mute,#6b6b68)}
+body[data-page=warranty] .dmain .dtable td:nth-child(4)::before{display:block;content:"INSTALLED";font-size:11.5px;letter-spacing:.08em;color:var(--d-mute,#6b6b68)}
+body[data-page=warranty] .dmain .dtable td:nth-child(5){grid-column:1/-1}
+/* Claims */
+body[data-page=claims] .dmain .dtable tr{grid-template-columns:1fr auto;gap:6px 12px;padding:16px}
+body[data-page=claims] .dmain .dtable td{text-align:left}
+body[data-page=claims] .dmain .dtable td::before{display:none}
+body[data-page=claims] .dmain .dtable td:nth-child(1){grid-column:1;grid-row:1;font-size:18px;font-weight:700}
+body[data-page=claims] .dmain .dtable td:nth-child(5){grid-column:2;grid-row:1;justify-content:flex-end;flex-wrap:wrap}
+body[data-page=claims] .dmain .dtable td:nth-child(2){grid-column:1;grid-row:2;color:var(--d-mute,#6b6b68);font-size:13.5px}
+body[data-page=claims] .dmain .dtable td:nth-child(4){grid-column:2;grid-row:2;justify-content:flex-end;color:var(--d-mute,#6b6b68);font-size:13.5px}
+body[data-page=claims] .dmain .dtable td:nth-child(3){grid-column:1/-1;grid-row:3;font-size:15px}
+/* Cart lines */
+body[data-page=cart] .dmain .dtable tr{position:relative;grid-template-columns:1fr auto;gap:10px 12px;padding:16px 52px 16px 4px}
+body[data-page=cart] .dmain .dtable td{text-align:left}
+body[data-page=cart] .dmain .dtable td:nth-child(1){grid-column:1/-1}
+body[data-page=cart] .dmain .dtable td:nth-child(2){grid-column:1}
+body[data-page=cart] .dmain .dtable td:nth-child(3){grid-column:2;justify-content:flex-end;font-weight:700}
+body[data-page=cart] .dmain .dtable td:nth-child(2)::before,body[data-page=cart] .dmain .dtable td:nth-child(3)::before{display:none}
+body[data-page=cart] .dmain .dtable td:nth-child(4){position:absolute;top:8px;right:0}
+body[data-page=cart] .rm{min-width:44px;min-height:44px;font-size:20px}
+}
+@media (max-width:960px){
+.pn-logo{min-height:44px;display:flex;align-items:center}
+.pname a{display:block;padding:4px 0}
+.bt-lk,.tc-link,.dmain .sec>a,.dmain .dh a.dlink{display:inline-flex;align-items:center;min-height:40px}
+}
+@media (max-width:380px){
+.buyrow{padding-left:16px;padding-right:16px}
+.pn-in{padding:0 4px 0 12px}
+.pn-i,.pn-burger{min-width:40px}
+.pn-logo img{max-width:118px;height:auto}
+.pn-tag{display:none}
+.dlay>.dmain,.dmain{padding-left:16px;padding-right:16px}
+.dchips,.snav,.tabs{margin-left:-16px;margin-right:-16px;padding:0 16px}
+.pdp-main,.pdp-main.has-img{margin-left:-16px;margin-right:-16px}
+.pdp-th,.pdp-th.g{margin-left:-16px;margin-right:-16px;padding:0 16px}
+.dh1{font-size:30px}
+}
+@media (max-width:340px){.pn-i,.pn-burger{min-width:36px}.pn-logo img{max-width:100px}.pn-in{gap:0}.pn-ico{gap:0}}
+@media (prefers-reduced-motion:reduce){.pn{transition:none}}

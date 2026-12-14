@@ -1,0 +1,135 @@
+/* V223 Miracle Coat 제품 상세 — 히어로 아래 디자인 시스템. 모든 규칙은 .pc-on(Miracle Coat 페이지)에만 적용
+   · 그리드: 폭 var(--pw)(히어로와 같은 좌우 여백) 12열 — 라벨/제목 1–4, 내용 5–12 (모든 섹션 공통)
+   · 타입 스케일: H2 · H3 · 본문 · 라벨 · 캡션 (4단계 + 본문), 같은 역할은 같은 스타일 */
+.pc-on{--k0:#08080a;--k1:#0f0f11;--k2:#151517;--k3:#1c1d20;--t1:#f2f1ee;--t2:rgba(242,241,238,.68);--t3:rgba(242,241,238,.46);--hair:rgba(255,255,255,.12);
+ --gp:clamp(16px,1.7vw,28px);--pcs:clamp(72px,8vw,128px);
+ --s-num:18px;--s-tb:16px;--s-img:clamp(24px,2.6vw,40px);
+ --h2:clamp(32px,3.6vw,56px);--h3:clamp(22px,1.9vw,30px);--bd:clamp(15px,1.1vw,17px);--bdl:clamp(17px,1.4vw,20px)}
+.pc-on h2,.pc-on h3{font-weight:300;color:var(--t1)}
+.pc-on [id^="pc-s"]{scroll-margin-top:calc(var(--hh) + 12px)}
+.pc-k0{background:var(--k0)}.pc-k1{background:var(--k1)}.pc-k2{background:var(--k2)}.pc-k3{background:var(--k3)}
+.pc-sec{color:var(--t1);padding:var(--pcs) 0}
+.pc-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gp);width:var(--pw);margin:0 auto}
+/* 타입 스케일 */
+.pc-h2,.pc-on .px-det-l h2{margin:0;font-size:var(--h2);line-height:1.08;letter-spacing:-.04em;font-weight:300}
+.pc-tx h3{margin:0;font-size:var(--h3);line-height:1.18;letter-spacing:-.025em;font-weight:300}
+.pc-tx p,.pc-on .px-fa p{margin:0;font-size:var(--bd);line-height:1.6;color:var(--t2);max-width:30em}
+.pc-tx h3+p{margin-top:var(--s-tb)}
+.pc-n,.pc-on .px-sr dt,.pc-on .px-faq h3{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;color:var(--t3)}
+.pc-n{display:block;margin-bottom:var(--s-num)}
+mark{background:none;color:var(--t1);font-weight:400;box-shadow:inset 0 -1px 0 rgba(255,255,255,.5)}
+/* 이미지 플레이스홀더 */
+.pc-im{margin:0;position:relative;aspect-ratio:var(--ar);background:rgba(255,255,255,.035);border:1px dashed rgba(255,255,255,.24);overflow:hidden}
+.r1610{--ar:16/10}.r219{--ar:21/9}.r45{--ar:4/5}.r43{--ar:4/3}
+.pc-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(16px,2vw,32px);font-family:var(--mono);color:var(--t3);overflow:hidden}
+.pc-ph b{font-weight:400;font-size:var(--fs-label);letter-spacing:.22em;color:var(--t2)}
+.pc-ph em{font:300 var(--bdl)/1.25 var(--f);font-style:normal;letter-spacing:-.01em;color:var(--t1)}
+.pc-ph dl{margin:6px 0 0;display:grid;gap:5px}
+.pc-ph dl div{display:flex;gap:10px;font-size:12px;line-height:1.4;letter-spacing:.03em}
+.pc-ph dt{flex:none;min-width:9.2em;color:var(--t3)}
+.pc-ph dd{margin:0;color:var(--t2)}
+/* V223: 이미지가 들어간 자리 — 틀(비율)은 그대로, 사진이 가득 차게(cover, 잘림 최소) */
+.pc-im.has{border:0;background:var(--k2)}
+.pc-im img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;user-select:none}
+/* 도입 */
+.pc-in .pc-lb{grid-column:1 / 5;margin:0;align-self:start;color:var(--t2)}
+.pc-in .pc-r{grid-column:5 / 13}
+.pc-in h2{max-width:14em}
+.pc-on .px-pill{margin-top:var(--s-img);background:rgba(255,255,255,.1);color:var(--t1);transition:background .3s}
+.pc-on .px-pill:hover{background:rgba(255,255,255,.2)}
+.pc-ix{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;border-top:1px solid var(--hair)}
+.pc-ix a{display:grid;grid-template-columns:clamp(40px,4.4vw,72px) minmax(0,1fr) 18px;align-items:center;gap:12px;padding:clamp(16px,1.7vw,24px) 0;border-bottom:1px solid var(--hair);color:var(--t2);text-decoration:none;font-size:var(--bdl);letter-spacing:-.01em;transition:color .3s,padding .4s var(--ease)}
+.pc-ix .pc-n{margin:0}
+.pc-ix svg{opacity:.5;transition:transform .4s var(--ease),opacity .3s}
+.pc-ix a:hover,.pc-ix a:focus-visible{color:var(--t1);padding-left:10px}
+.pc-ix a:hover svg{opacity:1;transform:translateX(4px)}
+/* 배치 ① 옆 배치 — 텍스트 1–4 / 이미지 5–12 */
+.pc-side .pc-tx{grid-column:1 / 5;align-self:start;padding-right:var(--gp)}
+.pc-side .pc-im{grid-column:5 / 13}
+/* 배치 ② 와이드 — 이미지 1–12, 아래에 제목 1–4 / 본문 5–10 (본문 첫 줄을 제목 줄에 맞춤) */
+.pc-wide .pc-im{grid-column:1 / 13}
+.pc-wide .pc-tx-a{grid-column:1 / 5;margin-top:var(--s-img)}
+.pc-wide .pc-tx-b{grid-column:5 / 11;margin-top:var(--s-img);padding-top:calc(var(--fs-label) + var(--s-num))}
+/* 배치 ③ 텍스트 1–4 / 세로 이미지 2장 (5–8, 9–12) */
+.pc-duo .pc-tx{grid-column:1 / 5;align-self:start;padding-right:var(--gp)}
+.pc-duo .pc-im:nth-of-type(1){grid-column:5 / 9}
+.pc-duo .pc-im:nth-of-type(2){grid-column:9 / 13}
+/* 배치 ④ 같은 구조 두 칸 — 이미지 위, 텍스트 아래 */
+.pc-cell{grid-column:span 6;display:flex;flex-direction:column;min-width:0}
+.pc-cell .pc-tx{margin-top:var(--s-img)}
+/* 아래 기존 섹션(Details · Installer · All films)을 같은 그리드·타입·간격으로 */
+.pc-on .px-det.px-light{background:var(--k0);color:var(--t1);--bd:var(--hair);padding:var(--pcs) 0}
+.pc-on .px-det .px-pdf,.pc-on .px-sr dd small{color:var(--t3);font-size:12px;letter-spacing:.03em}
+.pc-on .px-sr dd{font-size:var(--h3);line-height:1.18;letter-spacing:-.025em}
+.pc-on .px-fi>button{font-size:var(--bdl);letter-spacing:-.01em}
+.pc-on .px-det .px-ph{color:var(--t3)}
+.pc-on .px-det.px-light a:focus-visible,.pc-on .px-det.px-light button:focus-visible{outline-color:var(--brand)}
+@media (min-width:901px){
+ .pc-on .px-det-g{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gp);gap:0 var(--gp)}
+ .pc-on .px-det-l{grid-column:1 / 5}.pc-on .px-det-g>div:last-child{grid-column:5 / 13}
+ .pc-on .px-det-l h2{margin-top:var(--s-num)}
+}
+.pc-on .px-det-l .px-eb{color:var(--t2)}
+/* 등장 — 화면에 들어올 때 한 번: 페이드 인 + 아래에서 22px. 움직임 줄이기이면 JS 가 pc-js 를 붙이지 않아 적용되지 않음 */
+.pc-js .pc-rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.pc-js .pc-rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .pc-on .pc-im.m1610{--ar:16/10}.pc-on .pc-im.m219{--ar:21/9}
+ .pc-on{--pcs:clamp(56px,14vw,80px)}
+ /* 모바일: 모든 섹션이 같은 순서 — 텍스트 먼저, 이미지는 그 아래(같은 왼쪽 기준선) */
+ .pc-row{display:flex;flex-direction:column}
+ .pc-in .pc-lb{margin-bottom:var(--s-num)}
+ .pc-tx{order:1}
+ .pc-row>.pc-im{order:2;margin-top:var(--s-img)}
+ .pc-wide .pc-tx-a{order:1;margin-top:0}
+ .pc-wide .pc-tx-b{order:2;margin-top:var(--s-tb);padding-top:0}
+ .pc-wide .pc-im{order:3}
+ .pc-side .pc-tx,.pc-duo .pc-tx{padding-right:0}
+ .pc-cell+.pc-cell{margin-top:clamp(56px,14vw,80px)}
+ .pc-cell{display:flex;flex-direction:column}
+ .pc-cell .pc-tx{order:1;margin-top:0}.pc-cell .pc-im{order:2;margin-top:var(--s-img)}
+ .r1610,.r219{--ar:4/5}
+ .pc-ph dt{min-width:7.6em}
+}
+
+/* ===== V223 — Polestar 3 레퍼런스: 히어로 + 영상 아래 검정 인트로 + 섹션 구성 변화 ===== */
+.pc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 히어로: 영상 그대로, 문구는 왼쪽 아래의 짧은 헤드라인. 하단은 인트로 검정(#08080a)으로 자연스럽게 이어짐 */
+.pc-on .pc-hero{justify-content:flex-end;padding-top:calc(var(--hh) + 24px)}
+.pc-on .pc-hero::after{background:linear-gradient(180deg,rgba(8,8,10,.38) 0%,rgba(8,8,10,0) 26%,rgba(8,8,10,.18) 52%,rgba(8,8,10,.82) 86%,#08080a 100%)}
+.pc-on .pc-hin{padding-bottom:clamp(44px,6.5vw,104px)}
+.pc-on .pc-hero .px-eb{font-size:var(--fs-label)}
+.pc-on .pc-hn{margin:clamp(22px,2.6vw,40px) 0 0;font:300 var(--bdl)/1 var(--f);letter-spacing:-.01em;color:var(--t2);text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.pc-on .pc-hero h1{margin:clamp(10px,1.2vw,18px) 0 0;max-width:9.5em;text-wrap:balance;font-size:clamp(40px,6vw,96px);line-height:1;letter-spacing:-.045em;font-weight:300;color:var(--t1)}
+/* 인트로: 라벨(1–4) / 큰 문장(5–12) / Key facts(1–12) */
+.pc-intro .pc-lb{grid-column:1 / 5;margin:0;align-self:start;color:var(--t2)}
+.pc-intro .pc-st{grid-column:5 / 13;margin:0;font-size:var(--h2);line-height:1.12;letter-spacing:-.04em;font-weight:300;color:var(--t1);max-width:18em}
+.pc-fa{grid-column:1 / 13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gp);margin-top:clamp(56px,7vw,112px);border-top:1px solid var(--hair)}
+.pc-f{padding-top:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;gap:10px}
+.pc-f small{font:400 var(--fs-label)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--t3)}
+.pc-f strong{font-size:var(--h3);line-height:1.1;letter-spacing:-.025em;font-weight:300;color:var(--t1)}
+.pc-f span{font-size:13px;line-height:1.5;color:var(--t2)}
+.pc-f strong.px-ph{font-size:12px}
+/* 02 전폭 이미지(화면 끝까지) */
+.pc-bleed{display:flex;flex-direction:column}
+.pc-bleed>.pc-im{width:100%;order:0}
+.pc-bleed>.pc-row{width:var(--pw);margin:0 auto}
+/* 03 가는 선 */
+.pc-duo .pc-row::before{content:"";grid-column:1 / 13;border-top:1px solid var(--hair);margin-bottom:var(--s-img)}
+/* 06 좌우 반전 */
+@media (min-width:901px){
+ .pc-flip .pc-im{grid-column:1 / 9;grid-row:1}
+ .pc-flip .pc-tx{grid-column:9 / 13;grid-row:1;padding-right:0;padding-left:var(--gp)}
+}
+@media (max-width:900px){
+ .pc-fa{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(28px,8vw,40px);margin-top:clamp(40px,12vw,64px)}
+ .pc-intro .pc-lb{margin-bottom:var(--s-num)}
+ .pc-intro .pc-lb{order:1}
+ .pc-intro .pc-st{order:2}
+ .pc-intro .pc-fa{order:3}
+ .pc-on .pc-hero h1{font-size:clamp(38px,11vw,52px);max-width:8.5em}
+ .pc-bleed>.pc-row{order:1}
+ .pc-bleed>.pc-im{order:2;margin-top:var(--s-img)}
+ .pc-bleed .pc-wide .pc-tx-a,.pc-bleed .pc-tx-a{margin-top:0}
+ .pc-duo .pc-row::before{order:0;margin-bottom:var(--s-num)}
+}
